@@ -6729,8 +6729,8 @@ body[data-ap-baretext=on] .ac-live .ft-time{color:var(--chat-bare-fg,#fff);text-
 @media (max-height: 700px){.ac-ta-card{min-height:110px}}
 #apCardFam{margin:2px 0 0}
 #apCardFam .contact-chip{position:relative}
-#apCardFam .contact-chip[data-dot="1"]::after{content:'';position:absolute;top:3px;right:5px;width:5px;height:5px;border-radius:50%;background:rgba(var(--ink-rgb),.62)}
-#apCardFam .contact-chip.active[data-dot="1"]::after{background:rgba(var(--face-rgb),.82)}
+#apCardFam .contact-chip[data-dot="1"]::before{content:'';position:absolute;top:3px;right:5px;width:5px;height:5px;border-radius:50%;background:rgba(var(--ink-rgb),.62);pointer-events:none}
+#apCardFam .contact-chip.active[data-dot="1"]::before{background:rgba(var(--face-rgb),.82)}
 .ap-pv-n{margin-left:6px;font-style:normal;font-weight:400;font-size:var(--fs-xs);letter-spacing:.2px;color:var(--muted)}
 .ap-pv-list{display:flex;flex-direction:column}
 .ap-pv-list:empty{display:none}

@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.1.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.1.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.1.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.1.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.1.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.1.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.1.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.1.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.1.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.1.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.1.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.1.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.1.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.1.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.1.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.1.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.1.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.1.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.1.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.1.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.1.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.1.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.1.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.1.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.1.3.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.1.3.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.1.3.calendar.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.1.8.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.1.8.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.1.8.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.1.8.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.1.8.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.1.8.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.1.8.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.1.8.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.1.8.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.1.8.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.1.8.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.1.8.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.1.8.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.1.8.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.1.8.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.1.8.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.1.8.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.1.8.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.1.8.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.1.8.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.1.8.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.1.8.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.1.8.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.1.8.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.1.8.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.1.8.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.1.8.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -11787,14 +11787,31 @@ let _imkKeepKeys = new Set();
 function _imkSweepOrphans(st, refs) {
 try {
 try { if (typeof fxLog === 'function') fxLog('sweep', { refs: refs ? refs.size : -1, keep: _imkKeepKeys.size, armed: _imkSweepArmed === true ? 1 : 0 }, true); } catch (e) {}
+const orphans = [];
 const rq = st.openCursor();
 rq.onsuccess = () => {
+try {
 const c = rq.result;
-if (!c) return;
+if (!c) {
+for (let i = 0; i < orphans.length; i++) {
+const k = orphans[i];
+if (!refs.has(k) && !_imkKeepKeys.has(k)) {
+try {
+st.delete(k);
+_imkLanded.delete(k);
+if (typeof fxLog === 'function') fxLog('sweep-del', { k: k.slice(0, 16) }, true);
+} catch (eDel) {}
+}
+}
+return;
+}
 const k = String(c.key);
-if (!refs.has(k) && !_imkKeepKeys.has(k)) { c.delete(); _imkLanded.delete(String(c.key)); try { if (typeof fxLog === 'function') fxLog('sweep-del', { k: k.slice(0, 16) }, true); } catch (e) {} }
+if (!refs.has(k) && !_imkKeepKeys.has(k)) orphans.push(k);
 c.continue();
+} catch (eCursor) {
+}
 };
+rq.onerror = () => {};
 } catch (e) {}
 }
 const IMK_HY_CHUNK = 160;
@@ -12618,14 +12635,48 @@ return false;
 }
 let _txTimedOut = false;
 const ok = await new Promise(resolve => {
-let settled = false, timer = null;
-const fin = (v) => { if (settled) return; settled = true; if (timer) { clearTimeout(timer); timer = null; } resolve(v); };
+let settled = false, timer = null, grace = null;
+let _txHidden = false, _resumedAt = 0;
+const _visNow = () => { try { return document.visibilityState; } catch (e) { return 'visible'; } };
+const _visFn = () => {
+try {
+if (document.visibilityState === 'hidden') _txHidden = true;
+else if (_txHidden) _resumedAt = Date.now();
+} catch (e) {}
+};
+try {
+if (typeof document !== 'undefined') {
+if (document.visibilityState === 'hidden') _txHidden = true;
+document.addEventListener('visibilitychange', _visFn);
+}
+} catch (e) {}
+const fin = (v) => {
+if (settled) return; settled = true;
+if (timer) { clearTimeout(timer); timer = null; }
+if (grace) { clearTimeout(grace); grace = null; }
+try { if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', _visFn); } catch (e) {}
+resolve(v);
+};
+const _arm = (ms) => {
 timer = setTimeout(() => {
+timer = null;
+if (settled) return;
+if (_visNow() === 'hidden') { _txHidden = true; _arm(WRITE_TX_TIMEOUT_MS); return; }
+if (_resumedAt && Date.now() - _resumedAt < WRITE_TX_TIMEOUT_MS) {
+_arm(Math.max(1000, WRITE_TX_TIMEOUT_MS - (Date.now() - _resumedAt)));
+return;
+}
+grace = setTimeout(() => {
+grace = null;
+if (settled) return;
 _txTimedOut = true;
 console.error('保存超时：主库写事务 ' + Math.round(WRITE_TX_TIMEOUT_MS / 1000) + ' 秒没走完，已中止');
 fin(false);
 try { tx.abort(); } catch (e) {}
-}, WRITE_TX_TIMEOUT_MS);
+}, 120);
+}, ms);
+};
+_arm(WRITE_TX_TIMEOUT_MS);
 tx.oncomplete = () => fin(true);
 tx.onerror = () => { if (_txTimedOut) { fin(false); return; } console.error('保存失败:', _idbErrSafe(tx)); _lsSay('保存到本机主库失败：请检查本机的存储空间，并尽快在 更多→数据 导出一次备份'); fin(false); };
 tx.onabort = () => { if (_txTimedOut) { fin(false); return; } console.error('保存被中断:', _idbErrSafe(tx)); _lsSay('保存到本机主库时被中断：数据可能没存住，请检查存储空间并尽快导出备份'); fin(false); };
@@ -38675,7 +38726,7 @@ if (name === 'mailbox') requestAnimationFrame(renderMailbox);
 if (name === 'anniversary') requestAnimationFrame(renderAnniversary);
 if (name === 'stats') requestAnimationFrame(renderStats);
 if (name === 'letterstats') requestAnimationFrame(renderLetterStats);
-if (name === 'screen' && typeof renderScreenInfo === 'function') requestAnimationFrame(renderScreenInfo);
+if (name === 'screen' && typeof renderScreenInfo === 'function') requestAnimationFrame(function () { if (document.body && document.body.dataset.view === 'screen') { try { renderScreenInfo(); } catch (e0) {} } });
 if (name === 'avatarlib' && typeof renderAvatarlibPage === 'function') requestAnimationFrame(renderAvatarlibPage);
 if (name === 'voice' && typeof renderVoiceView === 'function') requestAnimationFrame(renderVoiceView);
 if (name === 'divine' && typeof openDivineView === 'function') requestAnimationFrame(openDivineView);
@@ -51032,18 +51083,18 @@ function stWalkImages(node, trail, depth, out, skip) {
 if (!node || depth > 7) return;
 const t = typeof node;
 if (t === 'string') {
-if (stIsImageSlot(node)) out.push({ trail: trail, bytes: node.length, anim: /^data:image\/gif/i.test(node), raw: node });
+if (stIsImageSlot(node)) out.push({ trail: trail.slice(), bytes: node.length, anim: /^data:image\/gif/i.test(node), raw: node });
 return;
 }
 if (t !== 'object') return;
 if (Array.isArray(node)) {
-for (let i = 0; i < node.length; i++) stWalkImages(node[i], trail.concat(i), depth + 1, out);
+for (let i = 0; i < node.length; i++) { trail.push(i); stWalkImages(node[i], trail, depth + 1, out); trail.pop(); }
 return;
 }
 const keys = Object.keys(node);
 for (let i = 0; i < keys.length; i++) {
 if (depth === 0 && skip && skip[keys[i]]) continue;
-stWalkImages(node[keys[i]], trail.concat(keys[i]), depth + 1, out, null);
+trail.push(keys[i]); stWalkImages(node[keys[i]], trail, depth + 1, out, null); trail.pop();
 }
 }
 function stAliasSkip(d) {
@@ -51190,6 +51241,7 @@ const assetStore = tx.objectStore(ASSET_STORE);
 if (assetStore) {
 const rqA = assetStore.openCursor();
 rqA.onsuccess = () => {
+try {
 const c = rqA.result;
 if (!c) return;
 out.assetN++;
@@ -51197,6 +51249,9 @@ if (out.assetN > ST_ASSET_CAP) { out.err = out.err || '图与语音的去重库�
 try { out.assets += (typeof c.value === 'string' ? c.value.length + 2 : stJsonBytes(c.value)); }
 catch (e) { out.err = out.err || String(e && e.message || e); }
 c.continue();
+} catch (eA) {
+out.err = out.err || String(eA && eA.message || eA);
+}
 };
 }
 } catch (e) {}
@@ -51229,9 +51284,10 @@ function storageScan() {
 try { window.__ltTag && window.__ltTag('存储页扫描'); } catch (e0) {}
 if (_stBusy) return Promise.resolve(_stLast);
 _stBusy = true;
+const scanRev = (typeof data !== 'undefined' && data) ? (Number(data._rev) || 0) : -1;
 const imgs = [];
 try { if (typeof data !== 'undefined' && data) stWalkImages(data, [], 0, imgs, stAliasSkip(data)); } catch (e) {}
-const mainBytes = (typeof data !== 'undefined' && data) ? stMainBytes(data) : 0;
+let mainBytes = 0;
 const bySection = {};
 imgs.forEach(it => {
 const n = stSectionName(it.trail);
@@ -51254,6 +51310,9 @@ imgs.forEach(it => { imgTotal += it.bytes; if (it.anim) { gifN++; gifBytes += it
 return Promise.all([stLsReport(), stFileGroups(), stEstimate(), stPersisted(), stMainDbBytes()]).then(res => {
 const ls = res[0], files = res[1], est = res[2], persisted = res[3], mainDb = res[4];
 const filesErr = (files && files.err) || '';
+if (!(mainDb && !mainDb.err) && typeof data !== 'undefined' && data) {
+try { mainBytes = stMainBytes(data); } catch (eMb) { mainBytes = 0; }
+}
 let lsOwn = 0;
 ls.rows.forEach(r => { lsOwn += r.bytes; });
 const legacyLs = ls.rows.filter(r => r.tag === '旧前缀');
@@ -51263,7 +51322,7 @@ files.legacy.forEach(k => { legacyIdb += (files.sizes[k] || 0); });
 files.rest.forEach(k => { keepalive += (files.sizes[k] || 0); });
 }
 _stLast = {
-at: Date.now(), mainBytes: mainBytes, mainDb: mainDb, est: est, persisted: persisted, ls: ls, lsOwn: lsOwn,
+at: Date.now(), rev: scanRev, mainBytes: mainBytes, mainDb: mainDb, est: est, persisted: persisted, ls: ls, lsOwn: lsOwn,
 legacyIdb: legacyIdb, keepalive: keepalive,
 lsErr: ls.err || '', filesErr: filesErr,
 legacyKeys: { ls: legacyLs.map(r => r.k), idb: filesErr ? [] : files.legacy, lsBytes: legacyLs.reduce((a, r) => a + r.bytes, 0) },
@@ -51897,6 +51956,12 @@ const done = () => { try { if (sum) sum.classList.remove('pick-wait'); } catch (
 _stQueued = true;
 const run = () => {
 _stQueued = false;
+try {
+const bv = document.body && document.body.dataset ? document.body.dataset.view : '';
+const card = document.querySelector('.setting-card[data-fold="storage"]');
+if (bv && bv !== 'data') { done(); return; }
+if (!card || !card.classList.contains('open')) { done(); return; }
+} catch (e) {}
 try { Promise.resolve(storageScan()).then(done, done); } catch (e) { done(); }
 };
 if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(run, 0));
@@ -51904,7 +51969,13 @@ else setTimeout(run, 0);
 }
 function storageViewShown() {
 const card = document.querySelector('.setting-card[data-fold="storage"]');
-if (card && card.classList.contains('open')) { _stScanBuffered(); return; }
+if (card && card.classList.contains('open')) {
+try {
+const curRev = (typeof data !== 'undefined' && data) ? (Number(data._rev) || 0) : -1;
+if (_stLast && _stLast.rev === curRev) { storageRender(); return; }
+} catch (e) {}
+_stScanBuffered(); return;
+}
 if (_stLast) { storageRender(); return; }
 const sum = $('#sumStorage');
 if (sum) sum.textContent = '展开后扫描';
@@ -52065,8 +52136,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.1.3';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.1.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
+window.APP_VER = 'v35.1.8';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.1.8' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -53157,9 +53228,9 @@ if (_ml) _ml.innerHTML = `<div class="empty" style="text-align:center;padding:40
 } catch (eML) {}
 }
 })();
-function _bkLayerBusy() {
+function _bkLayerBusy(skipGate) {
 const ag = document.getElementById('ageGate');
-if (ag && (ag.classList.contains('on') || ag.classList.contains('gone') ||
+if (!skipGate && ag && (ag.classList.contains('on') || ag.classList.contains('gone') ||
 document.documentElement.classList.contains('gate-early'))) return true;
 const un = document.getElementById('updNotice');
 if (un && !un.hidden) return true;
@@ -53567,8 +53638,36 @@ try { prev.focus({ preventScroll: true }); } catch (e) {}
 }
 }
 }
+var candSet = null;
+function cands() {
+if (!candSet) {
+candSet = new Set();
+try {
+var init = document.querySelectorAll(DIALOG_SEL);
+for (var i = 0; i < init.length; i++) candSet.add(init[i]);
+} catch (e) {}
+}
+return candSet;
+}
+function collectDialogs(root) {
+if (!isEl(root)) return false;
+var set = cands(), hit = false;
+try {
+if (root.matches && root.matches(DIALOG_SEL)) { if (!set.has(root)) { set.add(root); hit = true; } }
+if (root.querySelectorAll) {
+var sub = root.querySelectorAll(DIALOG_SEL);
+for (var i = 0; i < sub.length; i++) if (!set.has(sub[i])) { set.add(sub[i]); hit = true; }
+}
+} catch (e) {}
+return hit;
+}
 function sync() {
-var now = Array.prototype.slice.call(document.querySelectorAll(DIALOG_SEL)).filter(visible);
+var set = cands();
+var now = [];
+set.forEach(function (el) {
+if (!el.isConnected) { set.delete(el); return; }
+if (visible(el)) now.push(el);
+});
 now.forEach(function (el) {
 if (!stack.some(function (r) { return r.el === el; })) openRec(el);
 });
@@ -53712,19 +53811,35 @@ function boot() {
 try {
 sync(); syncTabs();
 var mo = new MutationObserver(function (muts) {
+var hit = false;
 for (var i = 0; i < muts.length; i++) {
 var mu = muts[i];
 if (mu.type === 'childList') {
-var ns = Array.prototype.slice.call(mu.addedNodes).concat(Array.prototype.slice.call(mu.removedNodes));
-for (var k = 0; k < ns.length; k++) {
-var nd = ns[k];
-if (nd && nd.nodeType === 1 && ((nd.matches && nd.matches(DIALOG_SEL)) || (nd.querySelector && nd.querySelector(DIALOG_SEL)))) { queueSync(); return; }
+for (var k = 0; k < mu.addedNodes.length; k++) {
+var nd = mu.addedNodes[k];
+if (nd && nd.nodeType === 1 && collectDialogs(nd)) hit = true;
+}
+for (var r = 0; r < mu.removedNodes.length; r++) {
+var rn = mu.removedNodes[r];
+if (!rn || rn.nodeType !== 1) continue;
+var inCand = candSet && candSet.has(rn);
+if (!inCand) {
+try { if (rn.matches && rn.matches(DIALOG_SEL)) inCand = true; else if (rn.querySelector && rn.querySelector(DIALOG_SEL)) inCand = true; } catch (e0) {}
+}
+if (inCand) { hit = true; break; }
 }
 } else {
 var t = mu.target;
-if (t && t.matches && t.matches(DIALOG_SEL)) { queueSync(); break; }
+if (isEl(t) && t.matches && t.matches(DIALOG_SEL)) {
+var set = cands();
+if (!set.has(t)) set.add(t);
+hit = true;
+break;
 }
 }
+if (hit) break;
+}
+if (hit) queueSync();
 });
 mo.observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class', 'style'], childList: true, subtree: true });
 } catch (e) {}
@@ -54441,8 +54556,8 @@ function gateUp() {
 const g = document.getElementById('ageGate');
 return !!(g && g.classList.contains('on') && !g.classList.contains('gone'));
 }
-function layerBusy() {
-try { if (typeof _bkLayerBusy === 'function' && _bkLayerBusy()) return true; } catch (e) {}
+function layerBusy(skipGate) {
+try { if (typeof _bkLayerBusy === 'function' && _bkLayerBusy(skipGate)) return true; } catch (e) {}
 return false;
 }
 function showRow(text) { btn.textContent = text; wrap.hidden = false; }
@@ -54618,7 +54733,12 @@ if (atSplash()) setSplashBlock(false);
 _upgpDone();
 goReload();
 };
-const send = function () { try { swc.postMessage({ type: 'UPD_PREFETCH', force: !!force }); } catch (e) {} };
+const send = function () {
+try {
+const c = navigator.serviceWorker && navigator.serviceWorker.controller;
+if (c) c.postMessage({ type: 'UPD_PREFETCH', force: !!force, want: lastOnline || '' });
+} catch (e) {}
+};
 const ping = setInterval(function () {
 if (doneSeen) { clearInterval(ping); return; }
 send();
@@ -54663,7 +54783,7 @@ failedReloads += 1;
 writeWait(d.ver, failedReloads);
 if (failedReloads >= RETRY_LIMIT) { showRow('刷了两轮还是旧包（网络不稳）· 点按换址强刷，或彻底关掉浏览器再重开'); setState('hard'); }
 else { showRow('刚才刷新没换到新版 · 线上仍是 ' + d.ver + ' · 点按再试'); setState('stale'); }
-} else if (!isRecheck && atSplash() && !document.hidden && !layerBusy()
+} else if (!isRecheck && atSplash() && !document.hidden && !layerBusy(true)
 && !(typeof callLiveOn === 'function' && callLiveOn())) {
 autoSwap(d.ver);
 } else {

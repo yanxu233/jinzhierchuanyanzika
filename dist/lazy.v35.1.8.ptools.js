@@ -171,7 +171,13 @@ const innerH = window.innerHeight, innerW = window.innerWidth;
 const fitW = diagFitWidth(innerW, vv && vv.width, vv && vv.scale);
 const wide = [];
 let wideTotal = 0;
+const _docOverY0 = de.scrollHeight - de.clientHeight;
+const _docOverX0 = de.scrollWidth - de.clientWidth;
+const _vvScale0 = vv ? (vv.scale || 1) : 1;
+const _needWideScan = fitW > 0 && (_docOverX0 > 2 || _docOverY0 > 2 ||
+Math.abs(_vvScale0 - 1) > 0.01 || Math.abs(fitW - innerW) > 2);
 try {
+if (_needWideScan) {
 const shEl = d.querySelector('.app-shell');
 const shq = shEl ? shEl.getBoundingClientRect() : null;
 const shL = shq ? shq.left : -9, shR = shq ? shq.right : -9;
@@ -179,7 +185,7 @@ const iwNow = window.innerWidth || 0;
 const all = b.querySelectorAll('main,section,div,input,textarea,button,img,table,pre,svg');
 wideTotal = all.length;
 const lim = Math.min(all.length, 8000);
-if (fitW > 0) for (let i = 0; i < lim; i++) {
+for (let i = 0; i < lim; i++) {
 const el = all[i];
 const r = el.getBoundingClientRect();
 if (r.width > 0 && r.right > fitW + 1) {
@@ -188,6 +194,7 @@ const full = (shR > 0 && Math.abs(r.left - shL) <= 2 && Math.abs(r.right - shR) 
 if (!full) {
 wide.push((el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : '') + ' 超宽' + Math.round(r.right - fitW) + 'px'));
 if (wide.length >= 3) break;
+}
 }
 }
 }
@@ -222,10 +229,10 @@ fsPage: (() => { try { return !!(document.fullscreenElement || document.webkitFu
 offValve: /[?&]iosfit=off\b/.test(String(location.search || '')),
 kbFixOff: b.dataset.kbFix === 'off',
 fit: fit, kb: !!(fit && fit.kb),
-scale: vv ? (vv.scale || 1) : 1, vvH: vv ? Math.round(vv.height) : 0,
+scale: _vvScale0, vvH: vv ? Math.round(vv.height) : 0,
 dy: vv ? Math.round(vv.offsetTop || 0) : 0,
 innerH: innerH, innerW: innerW,
-docOverY: de.scrollHeight - de.clientHeight, docOverX: de.scrollWidth - de.clientWidth,
+docOverY: _docOverY0, docOverX: _docOverX0,
 shellBottom: sr ? Math.round(sr.bottom) : 0, shellH: sr ? Math.round(sr.height) : 0, shellHidden: shellHidden,
 wide: wide, small: small, cvLeft: cvLeft,
 fitW: fitW, wideTotal: wideTotal, wideTrunc: wideTotal > 8000,
@@ -1170,7 +1177,15 @@ const cur = (typeof data !== 'undefined' && data && Array.isArray(data.messages)
 const listEl = document.getElementById('messageList');
 const domN = listEl ? listEl.querySelectorAll('.message').length : 0;
 let bytes = -1;
-try { bytes = (typeof _roughJsonBytes === 'function') ? _roughJsonBytes(data, 64 * 1024 * 1024) : -1; } catch (e2) { bytes = -1; }
+try {
+const _rev = (typeof data !== 'undefined' && data) ? (Number(data._rev) || 0) : -1;
+const _c = window.__roughBytesCache;
+if (_rev >= 0 && _c && _c.rev === _rev) bytes = _c.bytes;
+else {
+bytes = (typeof _roughJsonBytes === 'function') ? _roughJsonBytes(data, 64 * 1024 * 1024) : -1;
+if (_rev >= 0) { try { window.__roughBytesCache = { rev: _rev, bytes: bytes }; } catch (e3) {} }
+}
+} catch (e2) { bytes = -1; }
 out.push('会话: ' + chats + ' 本 · 当前会话: ' + cur + ' 条 · 屏上消息: ' + domN + ' 条');
 out.push('存档估算: ' + (bytes === -1 ? '>64MB（量到 64MB 就收手）' : (Math.round(bytes / 1048576 * 10) / 10) + 'MB')
 + ' · 分库: ' + (typeof _splitMode !== 'undefined' ? (_splitMode ? '开' : '关') : '未知'));

@@ -554,13 +554,19 @@ async function syncNew(key, freshRes, refs, text) {
   _syncSig = sig;
   _syncJob = (async () => {
     const code = await caches.open(CODE_CACHE);
-    const got = await Promise.all(refs.map((r) => {
+    const got = await Promise.all(refs.map(async (r) => {
       const abs = new URL(r, self.registration.scope).href;
-      return fetch(abs).then((res) => {
-        if (!res || !res.ok) return false;
-        // 2026-12-15：流式校验＋落盘（不再整份 res.clone().text() 转成 2.5MB 字符串压在 SW 堆上）
-        return streamValidatePut(code, canon(abs), res, SYNC_MIN);
-      }).catch(() => false);
+      const tryOne = async (u) => {
+        try {
+          const res = await fetch(u);
+          if (!res || !res.ok) return false;
+          // 2026-12-15：流式校验＋落盘（不再整份 res.clone().text() 转成 2.5MB 字符串压在 SW 堆上）
+          return await streamValidatePut(code, canon(abs), res, SYNC_MIN);
+        } catch (e) { return false; }
+      };
+      const mu = updMirrorUrl(abs, true);
+      if (mu && await tryOne(mu)) return true;
+      return await tryOne(abs);
     }));
     if (got.length && got.every(Boolean)) {
       const nav = await caches.open(NAV_CACHE);
@@ -745,7 +751,25 @@ async function codeCacheFirst(request, event) {
     }
   } catch (e) {}
   try {
-    const res0 = await fetch(request);
+    // 原版 github.io 站点的合并/分片件（内容寻址）先走 jsDelivr 镜像，失败再回源（#4979）。
+    let res0 = null;
+    const mu = updMirrorUrl(key, true);
+    if (mu) {
+      try {
+        const rm = await fetch(mu);
+        if (rm && rm.ok) {
+          const mb = await rm.arrayBuffer().catch(function () { return null; });
+          if (mb && _completeCodeBuf(key, mb, minLen)) {
+            const carrierM = { ok: true, status: rm.status, statusText: rm.statusText, headers: rm.headers,
+              arrayBuffer: function () { return Promise.resolve(mb); } };
+            const jobM = streamValidatePut(code, key, carrierM, minLen);
+            if (event && typeof event.waitUntil === 'function') { try { event.waitUntil(jobM); } catch (e) {} }
+            return pageGuardResponse(_codeResponseFromBuf(mb, rm), key, minLen);
+          }
+        }
+      } catch (e) {}
+    }
+    res0 = await fetch(request);
     if (res0 && res0.ok) {
       let buf = null;
       try { buf = await res0.arrayBuffer(); } catch (e) { buf = null; }
@@ -858,8 +882,36 @@ async function networkFirst(request) {
 //      / 与 /index.html 两键）。
 //   ③ 真字节进度：核心件走流式 reader，边下边把解码后的字节报给页面（与清单 sizes 同一把尺），
 //      不再等整件下完才跳一格；单件 90 秒硬超时，卡死的一件会如实报失败而不是拖到 150 秒。
+// 2026-12-26（用户「更新拉条总是没有反应，没有进度，也没有下载，没有更新」）：GitHub Pages 国内被限到
+// 0.6~3KB/s（#4961 实测同刻 jsDelivr 138KB/s），一次更新要拉入口＋合并 css/js 共 1MB 上下（gzip）＝
+// 旧路单件 90s 必超时、每点一次又从头再来＝**永远走不完**，进度条自然一直停在 0%。
+// 修＝原版站点（yanxu233.github.io/jinzhierchuanyanzika/）的更新预取与代码件改走 jsDelivr 同仓库镜像
+// （@main，路径与线上逐字一致）；分叉站／Netlify／本地照旧直连。镜像也要过原有全套校验（入口版号≥目标、
+// 核心件 __BOOT_OK__），不过就回源再试一次——镜像还没索引到新版时不拿假包，只是退回原路。
+const UPD_MIRROR_BASE = (function () {
+  try {
+    if (location.hostname.toLowerCase() !== 'yanxu233.github.io') return '';
+    if (location.pathname.indexOf('/jinzhierchuanyanzika/') !== 0) return '';
+    return 'https://cdn.jsdelivr.net/gh/yanxu233/jinzhierchuanyanzika@main/';
+  } catch (e) { return ''; }
+})();
+function updMirrorUrl(u, distOnly) {
+  if (!UPD_MIRROR_BASE) return '';
+  try {
+    const x = new URL(u, self.registration.scope);
+    if (x.origin !== location.origin) return '';
+    const base = new URL('./', self.registration.scope);
+    if (x.pathname.indexOf(base.pathname) !== 0) return '';
+    let rel = x.pathname.slice(base.pathname.length);
+    if (!rel) rel = 'index.html';
+    if (distOnly && !/^dist\/(?:app|lazy)\.v[0-9.]+(?:\.[a-z0-9-]+)?\.(?:css|js)$/.test(rel)) return '';
+    return UPD_MIRROR_BASE + rel;
+  } catch (e) { return ''; }
+}
+
 let _updFlight = null;
 const UPD_FETCH_MS = 90000;
+const UPD_MIRROR_MS = 60000;
 
 function _updAddSource(run, src) {
   if (!src) return false;
@@ -895,7 +947,7 @@ self.addEventListener('message', (e) => {
   }
   // 2026-12-19：force＝更新公告页「强制拉取」——跳过「账本里已有就不重下」那道捷径，
   // 导航与核心代码件一律带 cache:'reload' 从线上重拉（弱网/页面看着像旧的最后手段）。
-  const run = { sources: [], prog: null, force: !!data.force };
+  const run = { sources: [], prog: null, force: !!data.force, want: String(data.want || '') };
   _updAddSource(run, src);
   _updFlight = run;
   const base = new URL('./', self.registration.scope).href;
@@ -920,20 +972,53 @@ self.addEventListener('message', (e) => {
     // 否则「预取到的仍是边缘吐回来的上一版」会把这一条救命的通道也一起废掉。
     // saveNav 同时写 / 与 /index.html 两键，所以不用再拉第二遍。
     let man = null;
-    try {
-      const mf = await fetchBufSafe('./asset-manifest.json', 15000);
-      if (mf && mf.buf) man = await new Response(mf.buf).json();
-    } catch (x) { man = null; }
-    const coreList = (man && Array.isArray(man.files)) ? man.files.slice() : [];
+    const wantFromPage = verNum(run.want);
+    // 清单：目标版号已知（新版页面会带 want）时可先问镜像（快）；镜像分支缓存落后于目标版＝不认它、回源。
+    const parseMan = async (buf) => {
+      try { const m = await new Response(buf).json(); return (m && Array.isArray(m.files)) ? m : null; } catch (x) { return null; }
+    };
+    if (wantFromPage) {
+      const mu = updMirrorUrl('./asset-manifest.json', false);
+      if (mu) {
+        try {
+          const mf = await fetchBufSafe(mu, 12000);
+          if (mf && mf.buf) {
+            const mm = await parseMan(mf.buf);
+            if (mm && verNum(mm.ver) >= wantFromPage) man = mm;
+          }
+        } catch (x) {}
+      }
+    }
+    if (!man) {
+      try {
+        const mf = await fetchBufSafe('./asset-manifest.json', 15000);
+        if (mf && mf.buf) man = await parseMan(mf.buf);
+      } catch (x) { man = null; }
+    }
+    let coreList = (man && Array.isArray(man.files)) ? man.files.slice() : [];
+    // 清单两路都拿不到而目标版号已知：按站点固定形制补核心两件（app.<ver>.css／js），别让更新变成「只换了入口页」。
+    if (!coreList.length && /^v?\d+\.\d+\.\d+$/.test(run.want)) {
+      const wv = run.want.charAt(0) === 'v' ? run.want : ('v' + run.want);
+      coreList = ['dist/app.' + wv + '.css', 'dist/app.' + wv + '.js'];
+    }
     const coreTargets = coreList.map((f) => base + f);
     // 只更新核心三件（入口＋合并 css/js）；懒分片交给 LAZY_PREFETCH，不挡重开。
     const targets = navTargets.concat(coreTargets);
+    // 入口页版号守卫的目标：页面报的线上版号优先，没报（旧页面）才退回清单自己的版号。
+    const navWant = wantFromPage || verNum(man && man.ver) || 0;
     // #4818 四批：真字节账。sizes 由组装器写进 asset-manifest.json（相对路径 → 字节数）；
     // 老清单没有这张表＝totalBytes 0，页面退回「N/M 件」的老说法，不装懂。
     const sizes = (man && man.sizes && typeof man.sizes === 'object') ? man.sizes : {};
     const relOf = (u) => {
       try {
-        const p = new URL(u, self.registration.scope).pathname.replace(/^\/+/, '');
+        // 站点跑在子路径下（如 github.io/jinzhierchuanyanzika/）时，URL 的 pathname 带着
+        // scope 前缀；清单 sizes 的键是「相对 scope」的（dist/…·index.html），旧写法只剥前导斜杠
+        // 会把键拼成「jinzhierchuanyanzika/dist/…」→ 整张 sizes 永远查不到＝字节进度恒 0。
+        const x = new URL(u, self.registration.scope);
+        const b = new URL('./', self.registration.scope);
+        let p = x.pathname;
+        if (p.indexOf(b.pathname) === 0) p = p.slice(b.pathname.length);
+        p = p.replace(/^\/+/, '');
         return p || 'index.html';
       } catch (x) { return ''; }
     };
@@ -950,17 +1035,19 @@ self.addEventListener('message', (e) => {
       run.prog = { done, total: targets.length, okN, failed: failN, bytes, totalBytes };
       post({ type: 'UPD_PREFETCH_PROG', done, total: targets.length, okN, failed: failN, bytes, totalBytes });
     };
+    // 先回一条 0/total：清单里已有总字节，页面立刻从「已等 N 秒」切到真进度（哪怕第一块还没到）。
+    tick(true);
     const isNavUrl = (u) => /\.html(\?|$)/.test(u) || /\/$/.test(new URL(u, self.registration.scope).pathname);
-    const grab = (u, isNav) => new Promise(function (resolve) {
+    const grabOne = (url, u, isNav, ms, isMirror) => new Promise(function (resolve) {
       let fin = false, ac = null, seen = 0, tm = 0;
       const finish = (v) => { if (fin) return; fin = true; clearTimeout(tm); resolve(v); };
       try { if (typeof AbortController === 'function') ac = new AbortController(); } catch (x) {}
       tm = setTimeout(function () {
         try { if (ac) ac.abort(); } catch (x) {}
         finish({ ok: false, len: 0, seen: seen });
-      }, UPD_FETCH_MS);
+      }, ms);
       const opts = ac ? { cache: 'reload', signal: ac.signal } : { cache: 'reload' };
-      fetch(u, opts).then(function (res) {
+      fetch(url, opts).then(function (res) {
         if (!res || !res.ok) { finish({ ok: false, len: 0, seen: 0 }); return null; }
         // 真字节：优先读 Content-Length（部署侧都给），没有才退回清单 sizes／文本长度。
         let _cl = 0;
@@ -992,11 +1079,25 @@ self.addEventListener('message', (e) => {
           const minLen = SYNC_MIN;
           if (t.length < minLen) { finish({ ok: false, len: 0, seen: 0 }); return; }
           if (!/<\/html>\s*$/i.test(t.trim())) { finish({ ok: false, len: 0, seen: 0 }); return; }
+          // 镜像守卫：入口引的合并件版号都低于目标版＝镜像分支缓存还没跟上（旧页），不收也不落账，回源重试。
+          const v = htmlVer(t);
+          if (isMirror && navWant && v && v < navWant) { finish({ ok: false, len: 0, seen: 0 }); return; }
           await navVerSave(nav, canon(u), res, t);   // #614 与导航同一写手
           finish({ ok: true, len: _cl || t.length, seen: 0 });
         }, function () { finish({ ok: false, len: 0, seen: 0 }); });
       }).catch(function () { finish({ ok: false, len: 0, seen: seen }); });
     });
+    // 镜像优先（只对原版 github.io 站点生效）：镜像 404/慢/校验不过 → 退回原地址再拉一次。
+    // 第一发失败已计入的字节先扣回去，避免「镜像失败 + 回源重下」把账算成两倍。
+    const grab = async (u, isNav) => {
+      const mu = updMirrorUrl(u, !isNav);
+      if (mu) {
+        const r1 = await grabOne(mu, u, isNav, UPD_MIRROR_MS, true);
+        if (r1.ok) return r1;
+        if (r1.seen > 0) bytes = Math.max(0, bytes - r1.seen);
+      }
+      return await grabOne(u, u, isNav, UPD_FETCH_MS, false);
+    };
     // #4818 四批：**已经在账本里的件不再重下**（文件名带版号＝内容寻址，同一 URL 的内容永不变化）。
     // 弱网下点「再试一次」从「整包 5MB 重来」变成「只补缺的那几件」；正常更新也省掉重复件。
     // 导航那两发仍强制走网络（要看线上最新那一页）；核心合并件跳过前先验长度/收尾标记，防旧 SW 留下的残件。
@@ -1070,8 +1171,18 @@ self.addEventListener('message', (e) => {
         }
       } catch (x) {}
       try {
-        const res = await fetch(key, { cache: 'reload' });
-        if (res && res.ok) await streamValidatePut(code, key, res, 8000);
+        const mu = updMirrorUrl(key, true);
+        let done = false;
+        if (mu) {
+          try {
+            const rm = await fetch(mu, { cache: 'reload' });
+            if (rm && rm.ok) done = await streamValidatePut(code, key, rm, 8000);
+          } catch (x) {}
+        }
+        if (!done) {
+          const res = await fetch(key, { cache: 'reload' });
+          if (res && res.ok) await streamValidatePut(code, key, res, 8000);
+        }
       } catch (x) {}
     }
   };

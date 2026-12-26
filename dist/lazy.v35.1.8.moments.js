@@ -1212,7 +1212,8 @@ root.querySelectorAll('.moment-post').forEach(el => {
 if (!_mmSeenIds.has(String(el.dataset.mid))) el.classList.add('mm-in');
 });
 }
-const sigNow = _mmFilter + '|' + _mmBucket + '|' + q;
+const sigNow = [_mmFilter, _mmBucket, q, _mmQueryField, _mmQueryExact ? 1 : 0,
+_mmQueryTime, _mmQueryFrom, _mmQueryTo, _mmQueryAuthor].join('|');
 const topNow = list.length ? String(list[0].id) : '';
 const sigSame = (sigNow === _mmLastSig);
 let freshIds = [];
@@ -1221,8 +1222,8 @@ freshIds = list.filter(m => !_mmSeenIds.has(String(m.id))).map(m => String(m.id)
 }
 _mmLastSig = sigNow;
 _mmLastTopId = topNow;
-if (freshIds.length && _mmView && _mmPrevScroll > 120) {
-_mmView.scrollTop = _mmPrevScroll;
+if (_mmView && _mmPrevScroll > 0 && sigSame && (!freshIds.length || _mmPrevScroll > 120)) {
+try { _mmView.scrollTop = _mmPrevScroll; } catch (e) {}
 }
 _mmNewIds = freshIds;
 _mmSeenIds = new Set(list.map(m => String(m.id)));
