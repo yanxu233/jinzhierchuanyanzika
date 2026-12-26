@@ -1256,11 +1256,11 @@ if (ja && typeof ja.lines === 'function') { lines.push(''); ja.lines().forEach(l
 } catch (e) {}
 out.textContent = lines.join('\n');
 }
-const _diagSaveSay = (r, kind) => r === 'none'
+var _diagSaveSay = (r, kind) => r === 'none'
 ? '这个窗口存不了文件：点上面的「复制」把内容发出去，或到 Safari 里打开本站（地址相同）再导'
 : (r === 'share' ? '已打开系统分享面板：选「存储到「文件」」就收好了'
 : (r === 'native' ? '已存进「下载/言字卡」' : '已导出 ' + kind));
-const _diagDiagText = () => {
+var _diagDiagText = () => {
 try {
 const stale = !window._diagFPS || !window._diagFPSAt || (Date.now() - window._diagFPSAt > 600000);
 if (stale && typeof startFPSMeasure === 'function') startFPSMeasure();
@@ -1271,16 +1271,16 @@ const o = document.getElementById('diagOutput');
 if (o && t) o.textContent = t;
 return t || (o ? (o.textContent || '') : '');
 };
-const _diagScreenText = () => {
+var _diagScreenText = () => {
 try { if (typeof renderScreenInfo === 'function') renderScreenInfo(); } catch (e) {}
 const o = document.getElementById('screenOut');
 return o ? (o.textContent || '') : '';
 };
-const _diagStamp = () => {
+var _diagStamp = () => {
 const d = new Date(), p = (n) => String(n).length < 2 ? '0' + n : '' + n;
 return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
 };
-const _diagDocxExport = (text, fname) => {
+var _diagDocxExport = (text, fname) => {
 const run = () => {
 if (typeof docxBlobFromText !== 'function') { showToast('导不出来，网络好了再点一次'); return; }
 const blob = docxBlobFromText(text);
@@ -2285,7 +2285,7 @@ const vv0 = window.visualViewport ? window.visualViewport.height : window.innerH
 const in0 = window.innerHeight;
 try { showToast('点一下输入框，让键盘弹出来（8 秒内）'); } catch (e) {}
 const got = await new Promise(resolve => {
-if (document.activeElement === inp) { resolve(true); return; }
+if (inputBusy(inp)) { resolve(true); return; }
 let done = false;
 const on = () => { if (done) return; done = true; inp.removeEventListener('focus', on); resolve(true); };
 inp.addEventListener('focus', on, { once: true });

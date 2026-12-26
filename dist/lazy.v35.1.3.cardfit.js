@@ -102,9 +102,13 @@ if (!s.kao) add('颜文字', 0, '一张都没有，句尾不会出现');
 else if (!kp) add('颜文字', 0, `${s.kao} 张，但概率调成了 0%`);
 else add('颜文字', 2, `${s.kao} 张，${kp}% 挂在句尾`);
 const ep = _cfPct(bh.emojiProb);
-if (!s.emoji) add('emoji', 0, '一张都没有，句尾不会出现');
+const ebp = _cfPct((bh.emojiBigProb === undefined || bh.emojiBigProb === null || bh.emojiBigProb === '')
+? ((defaults.behavior && defaults.behavior.emojiBigProb) || 0) : bh.emojiBigProb);
+const ebm = Math.round(Number(bh.emojiBigMode) || 0);
+const emojiStyle = ebm === 1 ? '固定大表情（无气泡）' : (ebm === 2 ? '固定小表情（有气泡）' : `大表情 ${ebp}% · 小气泡 ${100 - ebp}%`);
+if (!s.emoji) add('emoji', 0, '一张都没有，不会单独发 emoji');
 else if (!ep) add('emoji', 0, `${s.emoji} 张，但概率调成了 0%`);
-else add('emoji', 2, `${s.emoji} 张，${ep}% 挂在句尾`);
+else add('emoji', 2, `${s.emoji} 张，${ep}% 单独发（${emojiStyle}）`);
 const g = _cfPresetGaps();
 if (!g.miss.length && !g.thin.length) add('系统自带的话', 2, `${g.total} 组都在`);
 else if (g.miss.length) {

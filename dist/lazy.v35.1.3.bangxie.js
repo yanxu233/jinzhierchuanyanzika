@@ -1051,8 +1051,11 @@ const el = document.getElementById('bxUsageLine');
 if (el) el.innerHTML = statHTML;
 const more = document.getElementById('bxUsageMore');
 if (more) more.innerHTML = moreHTML;
+const stTxt = _bxUsageSummaryText(c);
 const st = document.getElementById('sumBxUsage');
-if (st) st.textContent = _bxUsageSummaryText(c);
+if (st) st.textContent = stTxt;
+const stSet = document.getElementById('sumBxUsageSet');
+if (stSet) stSet.textContent = stTxt;
 const stLine = document.getElementById('bxUsageLineSt');
 if (stLine) stLine.innerHTML = statHTML + _bxUsageLastHTML(c);
 const stMore = document.getElementById('bxUsageMoreSt');
@@ -2332,7 +2335,7 @@ d._applyStream = (raw, ph) => {
 if (_bxDraftCur() !== d || !d.busy) return;
 d.groupPhase = ph === 'group' ? 'group' : '';
 const p = _bxPartialCards(raw, _bxBanReOf(d.cid))[0];
-if (p && p.text && document.activeElement !== ta) ta.value = p.text;
+if (p && p.text && !inputBusy(ta)) ta.value = p.text;
 };
 }
 const realTap = e => !(e && e.isTrusted === false);
@@ -3035,17 +3038,17 @@ const who = document.getElementById('bxDeskWho');
 if (who) who.innerHTML = contacts.map(c => '<button type="button" class="contact-chip' + (c.id === d.cid ? ' active' : '') + '" data-bx-dwho="' + escapeHTML(c.id) + '">' + escapeHTML(c.name || 'TA') + '</button>').join('');
 if (full) {
 const req = document.getElementById('bxDeskReq');
-if (req && document.activeElement !== req) req.value = d.req || '';
+if (req && !inputBusy(req)) req.value = d.req || '';
 const ml = document.getElementById('bxDeskMyLine');
-if (ml && document.activeElement !== ml) ml.value = d.myLine || '';
+if (ml && !inputBusy(ml)) ml.value = d.myLine || '';
 const n = document.getElementById('bxDeskN');
-if (n && document.activeElement !== n) n.value = d.n;
+if (n && !inputBusy(n)) n.value = d.n;
 const ctx = document.getElementById('bxDeskCtx');
 if (ctx) ctx.checked = !!d.ctx;
 const ag = document.getElementById('bxDeskAutoGroup');
 if (ag) ag.checked = !!d.autoGroup;
 const mt = document.getElementById('bxManualText');
-if (mt && document.activeElement !== mt) mt.value = d.manualText || '';
+if (mt && !inputBusy(mt)) mt.value = d.manualText || '';
 }
 const _on = (kind, id) => !!(d.inReq && d.inReq[kind + ':' + id]);
 const tp = document.getElementById('bxDeskTpl');
@@ -3301,9 +3304,9 @@ each.innerHTML = picked.length ? picked.map(x =>
 ).join('') : '<p class="bx-hint">先在上面勾类型，才能给每类定张数。</p>';
 }
 const totalN = document.getElementById('bxBatchTotalN');
-if (totalN && document.activeElement !== totalN) totalN.value = d.btTotal;
+if (totalN && !inputBusy(totalN)) totalN.value = d.btTotal;
 const kindsN = document.getElementById('bxBatchKinds');
-if (kindsN && document.activeElement !== kindsN) kindsN.value = d.btKinds || '';
+if (kindsN && !inputBusy(kindsN)) kindsN.value = d.btKinds || '';
 _bxTypeMgrPaint();
 const sum = document.getElementById('bxBatchSum');
 if (sum) sum.textContent = _bxBatchHint();
@@ -3898,7 +3901,7 @@ if (!root) return;
 const b = bxCfg();
 const cid = _bxWho();
 const mate = bxMate(cid);
-const setV = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
+const setV = (id, v) => { const el = document.getElementById(id); if (el && !inputBusy(el)) el.value = v; };
 const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
 setC('bxOn', b.on);
 const apiCid = _bxApiEditCid();

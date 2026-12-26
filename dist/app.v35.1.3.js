@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.1.1.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.1.1.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.1.1.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.1.1.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.1.1.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.1.1.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.1.1.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.1.1.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.1.1.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.1.1.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.1.1.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.1.1.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.1.1.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.1.1.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.1.1.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.1.1.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.1.1.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.1.1.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.1.1.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.1.1.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.1.1.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.1.1.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.1.1.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.1.1.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.1.1.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.1.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.1.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.1.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.1.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.1.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.1.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.1.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.1.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.1.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.1.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.1.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.1.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.1.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.1.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.1.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.1.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.1.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.1.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.1.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.1.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.1.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.1.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.1.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.1.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.1.3.update.js"}, {"id": "greply", "views": ["greply"], "url": "dist/lazy.v35.1.3.greply.js"}, {"id": "calendar", "views": ["calendar"], "url": "dist/lazy.v35.1.3.calendar.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -434,6 +434,17 @@ resolve(false);
 p.then(function (ok) { if (done) return; done = true; clearTimeout(t); resolve(ok); });
 });
 }
+const _EARLY_SAFE = { update: 1, calendar: 1 };
+function prefetchChunkEarly(id) {
+if (!id || _lazyOk[id]) return Promise.resolve(true);
+if (typeof featChunkOff === 'function' && featChunkOff(id)) return Promise.resolve(true);
+if (!_EARLY_SAFE[id]) return ensureChunk(id);
+if (_lazyP[id]) return _lazyP[id];
+const q = _lazyStartNow(id);
+_lazyP[id] = q;
+q.then(function (ok) { if (_lazyP[id] === q) _lazyP[id] = null; return ok; });
+return q;
+}
 let _healBusy = false;
 const _HEAL_GAP_MS = 10 * 60 * 1000;
 function _healWaitMark(remote) {
@@ -521,12 +532,18 @@ const id = chunkOfView(view);
 if (id && typeof featChunkOff === 'function' && featChunkOff(id)) return false;
 if (chunkReady(id)) return true;
 const from = document.body ? (document.body.dataset.view || '') : '';
+let slowT = setTimeout(function () {
+if (typeof showToast === 'function') showToast('正在载入这一页…', 1800);
+}, 450);
+const slowDone = function () { try { clearTimeout(slowT); } catch (e) {} };
 _dataReadyGate(25000).then(function (dataOk) {
 if (!dataOk) {
+slowDone();
 if (typeof showToast === 'function') showToast('数据还在读，稍等一下再点', 4200);
 return;
 }
 ensureChunk(id, 9000).then(function (ok) {
+slowDone();
 if (!ok) {
 if (typeof showToast === 'function') showToast('这一页没打开，网络好了再点一次');
 _chunkSelfHeal();
@@ -542,8 +559,8 @@ return false;
 (function () {
 try {
 if (/[?&](noprewarm|moperf=off)\b/.test(String(location.search || ''))) return;
-var ORDER = ['call', 'cjian', 'deal', 'cards', 'bangxie', 'beauty', 'shixun', 'moments', 'anniv', 'stats', 'lstats', 'ptools', 'update', 'games', 'divine', 'xinxun', 'cardfit', 'emoown', 'cardtidy', 'taask', 'player', 'couple', 'home', 'sleeproom'];
-var HOT = { call: 1, cjian: 1, deal: 1, cards: 1, bangxie: 1, beauty: 1, shixun: 1, moments: 1, anniv: 1 };
+var ORDER = ['call', 'calendar', 'cjian', 'deal', 'cards', 'bangxie', 'beauty', 'shixun', 'moments', 'anniv', 'stats', 'lstats', 'ptools', 'greply', 'update', 'games', 'divine', 'xinxun', 'cardfit', 'emoown', 'cardtidy', 'taask', 'player', 'couple', 'home', 'sleeproom'];
+var HOT = { call: 1, calendar: 1, cjian: 1, deal: 1, cards: 1, bangxie: 1, beauty: 1, shixun: 1, moments: 1, anniv: 1 };
 var DEFER = ['player', 'sleeproom', 'cardtidy', 'taask'];
 var ids = [];
 ORDER.forEach(function (id) {
@@ -562,7 +579,7 @@ if (DEFER.indexOf(id) >= 0) { setTimeout(step, 0); return; }
 var gap = HOT[id] ? 1200 : 6000;
 ensureChunk(id, 20000).then(function () { setTimeout(step, gap); });
 }
-function kick() { setTimeout(step, 2500); }
+function kick() { setTimeout(step, 800); }
 if (document.readyState === 'complete') kick();
 else window.addEventListener('load', kick, { once: true });
 } catch (e) {}
@@ -766,6 +783,39 @@ const PRESET_FEATURE_OF = {
 '已读不回的说法': '回话',
 };
 function presetFeatureOf(g) { return PRESET_FEATURE_OF[(g && g.name) || ''] || '其他'; }
+try {
+if (typeof Node === 'function' && Node.prototype && typeof Element === 'function' && Element.prototype) {
+const toEl = function (n) {
+while (n && n.nodeType !== 1) n = n.parentNode;
+return n || null;
+};
+if (!Node.prototype.closest) {
+Node.prototype.closest = function (sel) {
+const el = toEl(this);
+return el && typeof el.closest === 'function' ? el.closest(sel) : null;
+};
+}
+if (!Node.prototype.matches) {
+Node.prototype.matches = function (sel) {
+const el = toEl(this);
+return el && typeof el.matches === 'function' ? el.matches(sel) : false;
+};
+}
+}
+} catch (ePoly) {}
+function localDateTimeMs(dateStr, timeStr) {
+try {
+let raw = String(dateStr == null ? '' : dateStr).trim();
+if (timeStr != null && String(timeStr).trim() !== '') raw += ' ' + String(timeStr).trim();
+raw = raw.replace(/[年月]/g, '/').replace(/日/g, '').replace(/-/g, '/').replace(/\./g, '/');
+const m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})(?:[ T]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/.exec(raw);
+if (!m) return NaN;
+const y = +m[1], mo = +m[2], d = +m[3];
+if (mo < 1 || mo > 12 || d < 1 || d > 31) return NaN;
+const t = new Date(y, mo - 1, d, m[4] ? +m[4] : 0, m[5] ? +m[5] : 0, m[6] ? +m[6] : 0).getTime();
+return Number.isFinite(t) ? t : NaN;
+} catch (eLD) { return NaN; }
+}
 function focusNoScroll(el) {
 if (!el) return;
 try { el.focus({ preventScroll: true }); }
@@ -797,6 +847,7 @@ const AP_GLOB_KEYS = [
 'corner', 'light', 'phoneFit', 'widePane', 'uiFontScale',
 'deskBgVeil', 'deskBgWash', 'deskBgZoom', 'deskBgBlur', 'deskBgSize',
 'deskTabVeil', 'deskUiFace', 'deskUiBlur', 'deskBgPages', 'deskBgRest',
+'deskCardStyle', 'deskCardAlpha', 'deskCardBlur',
 'tabbarSkin', 'tabbarLine',
 'topbarSkin', 'topbarVeil', 'topbarRadius', 'topbarLine', 'tabbarVeil', 'tabbarRadius',
 'skin', 'cardface', 'dark', 'moreDesc',
@@ -1737,7 +1788,8 @@ dressUp: { on: true, prob: 55, float: false, stk: true, by: {} },
 apRand: { by: {} },
 behavior: {
 rsMin: 1, rsMax: 40, replyMin: 1, replyMax: 2,
-rnProb: 20, touchProb: 5, stickerProb: 10, emojiProb: 5,
+rnProb: 20, touchProb: 5, stickerProb: 10, emojiProb: 5, emojiBigProb: 30,
+emojiBigMode: 0,
 strayProb: 5,
 imageProb: 5, voiceProb: 5, kaomojiProb: 5, quoteProb: 30,
 rcProb: 25, rcRefix: 35,
@@ -1900,6 +1952,9 @@ topbarSkin: 'off', topbarVeil: 55, topbarRadius: 0, topbarLine: 'on',
 tabbarVeil: 55, tabbarRadius: 26,
 deskUiFace: 62,
 deskUiBlur: 14,
+deskCardStyle: 'glass',
+deskCardAlpha: 70,
+deskCardBlur: 12,
 deskPopup: true,
 deskPopRows: 2,
 deskPopSrc: { chat: true, shixun: true, mail: true, moment: true },
@@ -2984,6 +3039,10 @@ img.src = src;
 }
 function escapeHTML(v) {
 return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function inputBusy(el) {
+if (!el) return false;
+return (typeof window.inputFocused === 'function') ? !!window.inputFocused(el) : (document.activeElement === el);
 }
 function numInputText(raw) {
 return String(raw == null ? '' : raw)
@@ -4469,7 +4528,7 @@ if (hO) hO.textContent = _h + '°';
 if (sO) sO.textContent = _s + '%';
 if (lO) lO.textContent = _l + '%';
 if (chip) chip.style.background = _hex;
-if (hexIn && document.activeElement !== hexIn) hexIn.value = _hex;
+if (hexIn && !inputBusy(hexIn)) hexIn.value = _hex;
 if (sI) sI.style.setProperty('--cp-track', 'linear-gradient(90deg,hsl(' + _h + ',0%,' + _l + '%),hsl(' + _h + ',100%,' + _l + '%))');
 if (lI) lI.style.setProperty('--cp-track', 'linear-gradient(90deg,#000,hsl(' + _h + ',' + _s + '%,50%),#fff)');
 }
@@ -4986,7 +5045,7 @@ if (em) em.hidden = shown > 0;
 function renderFeatPage() {
 var host = document.getElementById('fmgPage');
 if (!host) return;
-var hadFocus = document.activeElement && document.activeElement.id === 'fmgSearch';
+var hadFocus = inputBusy(document.getElementById('fmgSearch'));
 var keepY = host.scrollTop || 0;
 var offs = [];
 for (var i = 0; i < FEAT_REGS.length; i++) if (featOff(FEAT_REGS[i].key)) offs.push(FEAT_REGS[i]);
@@ -5182,6 +5241,7 @@ if (!el || el.tagName !== 'INPUT' || el.getAttribute('type') !== 'file') return 
 if (el.disabled) return false;
 return (el.getAttribute('accept') || '').trim().toLowerCase().indexOf('image/') === 0;
 }
+function wantsMenu(el) { return isImgInput(el) && el.hasAttribute('data-srcmenu'); }
 function isImage(f) {
 if (!f) return false;
 if ((f.type || '').toLowerCase().indexOf('image/') === 0) return true;
@@ -5296,7 +5356,7 @@ if (mask) { mask.hidden = true; mask.style.display = 'none'; }
 function onClick(e) {
 if (!isCoarse()) return;
 if (passOnce) { if (passOnce === e.target) passOnce = null; return; }
-if (!isImgInput(e.target)) return;
+if (!wantsMenu(e.target)) return;
 if (!e.cancelable) return;
 e.preventDefault();
 open(e.target);
@@ -5306,7 +5366,7 @@ if (!document.body) { document.addEventListener('DOMContentLoaded', init, { once
 document.addEventListener('click', onClick, true);
 window.mochiImgSource = {
 open: open, close: close, isImage: isImage, deliver: deliver,
-isCoarse: isCoarse, isImgInput: isImgInput
+isCoarse: isCoarse, isImgInput: isImgInput, wantsMenu: wantsMenu
 };
 }
 init();
@@ -9448,6 +9508,11 @@ if (!(typeof a.deskBgBlur === 'number' && isFinite(a.deskBgBlur))) a.deskBgBlur 
 a.deskBgBlur = Math.min(40, Math.max(0, Math.round(a.deskBgBlur)));
 if (!(typeof a.deskBgVeil === 'number' && a.deskBgVeil >= 0 && a.deskBgVeil <= 90)) a.deskBgVeil = da.deskBgVeil;
 if (!(typeof a.deskBgWash === 'number' && a.deskBgWash >= 0 && a.deskBgWash <= 90)) a.deskBgWash = da.deskBgWash;
+if (a.deskCardStyle !== 'paper' && a.deskCardStyle !== 'glass') a.deskCardStyle = da.deskCardStyle;
+if (!(typeof a.deskCardAlpha === 'number' && isFinite(a.deskCardAlpha) && a.deskCardAlpha >= 30 && a.deskCardAlpha <= 100)) a.deskCardAlpha = da.deskCardAlpha;
+a.deskCardAlpha = Math.min(100, Math.max(30, Math.round(a.deskCardAlpha)));
+if (!(typeof a.deskCardBlur === 'number' && isFinite(a.deskCardBlur) && a.deskCardBlur >= 0 && a.deskCardBlur <= 24)) a.deskCardBlur = da.deskCardBlur;
+a.deskCardBlur = Math.min(24, Math.max(0, Math.round(a.deskCardBlur)));
 if (!(typeof a.deskBgZoom === 'number' && a.deskBgZoom >= 100 && a.deskBgZoom <= 200)) a.deskBgZoom = da.deskBgZoom;
 if (!(typeof a.deskTabVeil === 'number' && a.deskTabVeil >= 0 && a.deskTabVeil <= 100)) a.deskTabVeil = da.deskTabVeil;
 if (['off', 'glass', 'clear', 'liquid', 'frost', 'solid'].indexOf(a.tabbarSkin) < 0) a.tabbarSkin = da.tabbarSkin;
@@ -9480,6 +9545,7 @@ if (a.deskPopRows !== 1 && a.deskPopRows !== 2) a.deskPopRows = da.deskPopRows;
 if (typeof a.deskPopCloseBtn !== 'boolean') a.deskPopCloseBtn = da.deskPopCloseBtn;
 delete a.tileIcons;
 delete a.homePages;
+const _hadDeskPagesMigrated = raw._deskPagesMigrated === true;
 if (raw._deskPagesMigrated !== true) {
 if (a.deskBgAll === true) { a.deskBgPages = DESK_PAGES.slice(); a.deskBgRest = true; }
 a.deskBgAll = false;
@@ -9488,6 +9554,13 @@ raw._deskPagesMigrated = true;
 if (!Array.isArray(a.deskBgPages)) a.deskBgPages = ['chats'];
 a.deskBgPages = a.deskBgPages.filter((v, i, arr) => DESK_PAGES.indexOf(v) >= 0 && arr.indexOf(v) === i);
 if (typeof a.deskBgRest !== 'boolean') a.deskBgRest = false;
+if (_hadDeskPagesMigrated && raw._deskBgGlobalV1 !== true) {
+if (a.deskBg && a.deskBgPages.length === 1 && a.deskBgPages[0] === 'chats' && !a.deskBgRest) {
+a.deskBgPages = DESK_PAGES.slice();
+a.deskBgRest = true;
+}
+raw._deskBgGlobalV1 = true;
+}
 if (a.depth !== 'soft') a.depth = da.depth;
 if (!['airy', 'balanced', 'deep'].includes(a.light)) a.light = da.light;
 if (!['small', 'medium', 'large'].includes(a.corner)) a.corner = da.corner;
@@ -9995,7 +10068,7 @@ if (typeof m.vposter === 'string' && m.vposter) out.vposter = m.vposter;
 if (typeof m.vdur === 'number' && isFinite(m.vdur) && m.vdur > 0) out.vdur = m.vdur;
 if (m.pin === true && (m.author === 'me')) out.pin = true;
 if (out.ts === undefined && out.date) {
-const t = new Date(out.date + ' ' + (out.time || '12:00')).getTime();
+const t = localDateTimeMs(out.date, out.time || '12:00');
 if (isFinite(t)) out.ts = t;
 }
 (Array.isArray(m.comments) ? m.comments : []).forEach(c => {
@@ -10882,7 +10955,7 @@ mem: (function () { const o = {}; for (const cc in _wantOf) o[cc] = (result.chat
 _msgsAudit = { at: Date.now(), split: false };
 }
 try {
-const _imkMiss = await _imkHydrate(db, result);
+const _imkMiss = await _imkHydrate(db, result, { budget: IMK_BOOT_BUDGET });
 if (_imkMiss !== 0) {
 if (_imkMiss > 0) console.warn('[imk] ' + _imkMiss + ' 张图这一趟没并回（先按缺图显示，后台接着取）');
 else console.warn('[imk] 这一趟一张图都没读成（先按缺图显示，后台接着取）');
@@ -11727,6 +11800,7 @@ c.continue();
 const IMK_HY_CHUNK = 160;
 const IMK_HY_TIMEOUT = 5000;
 const IMK_HY_BUDGET = 20000;
+const IMK_BOOT_BUDGET = 6000;
 function _imkGetMany(db, keys, timeoutMs) {
 return new Promise(resolve => {
 let tx = null, done = false, err = false, timer = null;
@@ -11747,15 +11821,25 @@ tx.onerror = () => fin(null);
 tx.onabort = () => fin(null);
 });
 }
-async function _imkGetChunk(db, keys, depth) {
-let got = await _imkGetMany(db, keys);
+async function _imkGetChunk(db, keys, depth, deadline) {
+const leftMs = () => {
+if (!deadline) return IMK_HY_TIMEOUT;
+const left = deadline - Date.now();
+return left <= 1 ? 0 : Math.min(IMK_HY_TIMEOUT, left);
+};
+let tmo = leftMs();
+if (tmo === 0) return null;
+let got = await _imkGetMany(db, keys, tmo);
 if (got) return got;
-got = await _imkGetMany(db, keys);
+tmo = leftMs();
+if (tmo === 0) return null;
+got = await _imkGetMany(db, keys, tmo);
 if (got) return got;
 if ((depth || 0) >= 2 || keys.length <= 1) return null;
+if (deadline && Date.now() >= deadline) return null;
 const half = Math.ceil(keys.length / 2);
-const a = await _imkGetChunk(db, keys.slice(0, half), (depth || 0) + 1);
-const b = await _imkGetChunk(db, keys.slice(half), (depth || 0) + 1);
+const a = await _imkGetChunk(db, keys.slice(0, half), (depth || 0) + 1, deadline);
+const b = await _imkGetChunk(db, keys.slice(half), (depth || 0) + 1, deadline);
 if (!a && !b) return null;
 const out = new Map();
 if (a) a.forEach((v, k) => out.set(k, v));
@@ -11773,12 +11857,14 @@ const list = Array.from(keys);
 const got = new Map();
 let failed = false;
 const t0 = Date.now();
+const deadline = (budget > 0) ? (t0 + budget) : 0;
 for (let i = 0; i < list.length; i += IMK_HY_CHUNK) {
-if (budget > 0 && Date.now() - t0 > budget) { failed = true; break; }
-const part = await _imkGetChunk(db, list.slice(i, i + IMK_HY_CHUNK), 0);
+if (deadline && Date.now() >= deadline) { failed = true; break; }
+const part = await _imkGetChunk(db, list.slice(i, i + IMK_HY_CHUNK), 0, deadline);
 if (part) part.forEach((v, k) => got.set(k, v));
 else failed = true;
 if (onStep) { try { onStep(Math.min(i + IMK_HY_CHUNK, list.length), list.length); } catch (e) {} }
+if (deadline && Date.now() >= deadline) { failed = true; break; }
 }
 if (got.size) {
 _imkLanded = new Set();
@@ -13089,1108 +13175,6 @@ renderSilentPage();
 });
 const _silentEntryBtn = $('#silentEntry');
 if (_silentEntryBtn) _silentEntryBtn.addEventListener('click', () => { if (typeof showView === 'function') showView('silent'); });
-'use strict';
-(function () {
-const btn = document.querySelector('#calendarView .cal-ico-btn');
-const topbar = document.querySelector('header.topbar');
-if (btn && topbar) topbar.appendChild(btn);
-})();
-const CAL_MOODS = [
-{ k: 'tender',   e: '🤗', t: '温柔',   w: 9,  cat: '温暖' },
-{ k: 'happy',    e: '😊', t: '开心',   w: 11, cat: '温暖' },
-{ k: 'glad',     e: '😄', t: '愉快',   w: 10, cat: '温暖' },
-{ k: 'content',  e: '☺️', t: '满足',   w: 8,  cat: '温暖' },
-{ k: 'relaxed',  e: '😌', t: '放松',   w: 9,  cat: '温暖' },
-{ k: 'reassured',e: '🙂', t: '安心',   w: 8,  cat: '温暖' },
-{ k: 'calm',     e: '😶', t: '平静',   w: 9,  cat: '平静' },
-{ k: 'quiet',    e: '🌙', t: '安静',   w: 7,  cat: '平静' },
-{ k: 'focus',    e: '🧐', t: '专注',   w: 6,  cat: '平静' },
-{ k: 'thinking', e: '🤔', t: '思考中', w: 7,  cat: '平静' },
-{ k: 'miss',     e: '🥰', t: '想念',   w: 9,  cat: '想念' },
-{ k: 'waiting',  e: '⏳', t: '等待',   w: 5,  cat: '想念' },
-{ k: 'expect',   e: '🤩', t: '期待',   w: 8,  cat: '想念' },
-{ k: 'caring',   e: '💭', t: '牵挂',   w: 6,  cat: '想念' },
-{ k: 'weary',    e: '😪', t: '疲惫',   w: 8,  cat: '低落' },
-{ k: 'lonely',   e: '🌧️', t: '孤单',  w: 5,  cat: '低落' },
-{ k: 'vexed',    e: '😖', t: '烦恼',   w: 6,  cat: '低落' },
-{ k: 'energetic',e: '💪', t: '精神很好', w: 7, cat: '活跃' },
-{ k: 'thrilled', e: '🥳', t: '兴致高涨', w: 6, cat: '活跃' },
-{ k: 'driven',   e: '⚡', t: '充满动力', w: 6, cat: '活跃' }
-];
-const CAL_MOOD_OF = {};
-CAL_MOODS.forEach(m => { CAL_MOOD_OF[m.k] = m; });
-[['spark', '🤩', '满心期待'], ['busy', '😤', '忙翻了'],
-['tired', '😴', '好困'], ['down', '😔', '有点低落'], ['sick', '🤒', '不太舒服']]
-.forEach(a => { if (!CAL_MOOD_OF[a[0]]) CAL_MOOD_OF[a[0]] = { k: a[0], e: a[1], t: a[2] }; });
-const CAL_KINDS = [
-{ k: 'trip', t: '行程' },
-{ k: 'event', t: '事件' }
-];
-const CAL_KIND_OF = { memo: { k: 'memo', t: '备忘' } };
-CAL_KINDS.forEach(x => { CAL_KIND_OF[x.k] = x; });
-const CAL_BELL_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
-let _calY = 0, _calM = 0;
-let _calSel = '';
-let _calInited = false;
-let _calEditId = '';
-let _calNew = null;
-let _calEd = null;
-let _calNoteFor = '';
-let _calMyOpen = false;
-let _calTaFilter = '';
-function calKeyOf(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
-function calTodayKey() { const n = new Date(); return calKeyOf(n.getFullYear(), n.getMonth(), n.getDate()); }
-function calWeekdayCN(key) { return '日一二三四五六'[new Date(key + 'T12:00:00').getDay()]; }
-function calDayPeek(key) { return (data.calendar && data.calendar.days && data.calendar.days[key]) || null; }
-function calDayOf(key) {
-if (!data.calendar) data.calendar = { greet: {}, days: {} };
-if (!data.calendar.days) data.calendar.days = {};
-let d = data.calendar.days[key];
-if (!d) d = data.calendar.days[key] = { ta: {}, my: { k: '', e: '', t: '', note: '' }, items: [] };
-if (!d.ta) d.ta = {};
-if (!d.my) d.my = { k: '', e: '', t: '', note: '' };
-if (!Array.isArray(d.items)) d.items = [];
-return d;
-}
-const CAL_TIME_MODES = [['none', '不设'], ['at', '时刻'], ['range', '时段']];
-const CAL_REM_MODES = [['prob', '概率'], ['must', '必定'], ['off', '不提醒']];
-function calTimeModeOf(it) {
-if (!it || !it.tm) return 'none';
-return it.tmEnd ? 'range' : 'at';
-}
-function calTimeText(it) {
-if (!it || !it.tm) return '';
-return it.tmEnd ? (it.tm + '–' + it.tmEnd) : it.tm;
-}
-function _calKindRemDefault(kind) { return kind === 'memo' ? 'off' : 'prob'; }
-function calItemRem(it) {
-const g = calRemindCfg();
-const r = (it && it.rem && typeof it.rem === 'object' && !Array.isArray(it.rem)) ? it.rem : null;
-let mode;
-if (r) mode = (r.mode === 'must' || r.mode === 'off') ? r.mode : 'prob';
-else if (it && it.must) mode = 'must';
-else mode = _calKindRemDefault(it && it.kind);
-const ids = (r && Array.isArray(r.ids)) ? r.ids.filter(x => typeof x === 'string') : g.ids;
-return {
-mode: mode,
-prob: _calInt(r && r.prob, 0, 100, g.prob),
-scope: (r && r.scope === 'some') ? 'some' : ((r && r.scope === 'all') ? 'all' : g.scope),
-ids: ids,
-banner: (r && r.banner != null) ? (r.banner ? 1 : 0) : g.banner,
-sys: (r && r.sys != null) ? (r.sys ? 1 : 0) : g.sys
-};
-}
-function calRemindTag(it) {
-if (!it || !it.tm) return '';
-const r = calItemRem(it);
-if (r.mode === 'off') return '不提醒';
-return r.mode === 'must' ? '必定' : (r.prob + '%');
-}
-function _calNewDraft() {
-const g = calRemindCfg();
-const kind = CAL_KIND_OF[_calKind] ? _calKind : 'trip';
-return {
-mode: 'new', id: '', kind: kind, text: '', tmode: 'none', tm: '', tmEnd: '',
-rmode: _calKindRemDefault(kind), rtouched: false, prob: g.prob,
-scope: g.scope, ids: (g.ids || []).slice(), banner: g.banner, sys: g.sys
-};
-}
-function _calDraftFromItem(it) {
-const r = calItemRem(it);
-return {
-mode: 'edit', id: it.id, kind: it.kind || 'memo', text: it.text || '',
-tmode: calTimeModeOf(it), tm: it.tm || '', tmEnd: it.tmEnd || '',
-rmode: r.mode, rtouched: true, prob: r.prob,
-scope: r.scope, ids: (r.ids || []).slice(), banner: r.banner, sys: r.sys
-};
-}
-function _calRemOfDraft(d) {
-const g = calRemindCfg();
-const sameMode = d.rmode === _calKindRemDefault(d.kind);
-const sameIds = d.scope !== 'some' || (d.ids.length === g.ids.length && d.ids.every(x => g.ids.indexOf(x) >= 0));
-if (sameMode && d.prob === g.prob && d.scope === g.scope && d.banner === g.banner && d.sys === g.sys && sameIds) return null;
-return {
-mode: d.rmode === 'must' ? 'must' : (d.rmode === 'off' ? 'off' : 'prob'),
-prob: d.prob, scope: d.scope, ids: d.scope === 'some' ? d.ids.slice() : [],
-banner: d.banner ? 1 : 0, sys: d.sys ? 1 : 0
-};
-}
-function _calChipSet(kind, pairs, cur) {
-return pairs.map(a => '<button type="button" class="cal-fchip' + (String(cur) === String(a[0]) ? ' on' : '') +
-'" data-cal-' + kind + '="' + a[0] + '">' + a[1] + '</button>').join('');
-}
-function _calChip(kind, val, label, on) {
-return '<button type="button" class="cal-fchip' + (on ? ' on' : '') + '" data-cal-' + kind + '="' + val +
-'" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
-}
-let _calWheelFor = '';
-const CAL_TROW = 44;
-function _calPad2(n) { return (n < 10 ? '0' : '') + n; }
-function _calWheelClose() {
-_calWheelFor = '';
-const wheel = document.querySelector('[data-cal-twheel]');
-if (wheel) wheel.hidden = true;
-}
-function _calWheelOpen(mode, which) {
-const d = mode === 'edit' ? _calEd : _calNew;
-const wheel = document.querySelector('[data-cal-twheel]');
-if (!d || !wheel) return;
-_calWheelFor = which;
-const m = /^(\d{1,2}):(\d{2})$/.exec((which === '1' ? d.tm : d.tmEnd) || '');
-const h = m ? +m[1] : 9, mi = m ? +m[2] : 0;
-const build = (n, sel, attr) => {
-let s = '';
-for (let i = 0; i < n; i++) s += '<div class="cal-topt' + (i === sel ? ' on' : '') + '" data-cal-' + attr + '="' + i + '">' + _calPad2(i) + '</div>';
-return s;
-};
-const colH = wheel.querySelector('[data-cal-tcol="h"]'), colM = wheel.querySelector('[data-cal-tcol="m"]');
-if (!colH || !colM) return;
-wheel.hidden = false;
-colH.innerHTML = build(24, h, 'wh'); colM.innerHTML = build(60, mi, 'wm');
-colH.scrollTop = h * CAL_TROW; colM.scrollTop = mi * CAL_TROW;
-const cap = wheel.querySelector('[data-cal-twcap]');
-if (cap) cap.textContent = which === '1' ? '开始时刻' : '结束时刻';
-const apply = () => _calWheelApply(mode);
-colH.onscroll = apply; colM.onscroll = apply;
-_calWheelApply(mode);
-}
-function _calWheelApply(mode) {
-if (!_calWheelFor) return;
-const d = mode === 'edit' ? _calEd : _calNew;
-const wheel = document.querySelector('[data-cal-twheel]');
-if (!d || !wheel || wheel.hidden) return;
-const colH = wheel.querySelector('[data-cal-tcol="h"]'), colM = wheel.querySelector('[data-cal-tcol="m"]');
-if (!colH || !colM) return;
-const h = Math.min(23, Math.max(0, Math.round(colH.scrollTop / CAL_TROW)));
-const mi = Math.min(59, Math.max(0, Math.round(colM.scrollTop / CAL_TROW)));
-const v = _calPad2(h) + ':' + _calPad2(mi);
-const wasEmpty = _calWheelFor === '1' ? !d.tm : !d.tmEnd;
-if (_calWheelFor === '1') d.tm = v; else d.tmEnd = v;
-const host = document.querySelector('[data-cal-form="' + mode + '"]');
-const btn = host && host.querySelector('[data-cal-t="' + _calWheelFor + '"]');
-if (btn) { btn.textContent = v; btn.classList.remove('empty'); }
-colH.querySelectorAll('.cal-topt').forEach(el => el.classList.toggle('on', +el.dataset.calWh === h));
-colM.querySelectorAll('.cal-topt').forEach(el => el.classList.toggle('on', +el.dataset.calWm === mi));
-if (wasEmpty) _calFormPaint(mode);
-}
-function _calFormHTML(mode, d) {
-const isNew = mode === 'new';
-const list = ((data && data.contacts) || []).filter(c => c && c.id && c.kind !== 'group');
-let who = '<div class="cal-fwho" data-cal-wholist>';
-if (!list.length) who += '<p class="cal-fnone">还没有联系人——先去聊天页加一位。</p>';
-else list.forEach(c => {
-who += '<button type="button" class="cal-fchip' + (d.ids.indexOf(c.id) >= 0 ? ' on' : '') +
-'" data-cal-who="' + escapeHTML(c.id) + '">' + escapeHTML(chatNameOf(c) || 'TA') + '</button>';
-});
-who += '</div>';
-return '<div class="cal-form" data-cal-form="' + mode + '"' + (isNew ? '' : ' data-id="' + escapeHTML(d.id) + '"') + '>' +
-'<input type="text" class="cal-ftxt"' + (isNew ? ' id="calItemText"' : '') + ' maxlength="60" autocomplete="off" ' +
-'placeholder="写点什么（行程 · 事件）" value="' + escapeHTML(d.text || '') + '">' +
-'<div class="cal-fline"><span class="cal-fk">时间</span><div class="cal-fchips">' +
-_calChipSet('tmode', CAL_TIME_MODES, d.tmode) + '</div></div>' +
-'<div class="cal-ftimes" data-cal-times>' +
-'<button type="button" class="cal-tshow' + (d.tm ? '' : ' empty') + '" data-cal-t="1" aria-label="开始时刻">' + (d.tm ? escapeHTML(d.tm) : '--:--') + '</button>' +
-'<span class="cal-ftilde" data-cal-tilde>~</span>' +
-'<button type="button" class="cal-tshow' + (d.tmEnd ? '' : ' empty') + '" data-cal-t="2" aria-label="结束时刻">' + (d.tmEnd ? escapeHTML(d.tmEnd) : '--:--') + '</button>' +
-'</div>' +
-'<div class="cal-twheel" data-cal-twheel hidden>' +
-'<div class="cal-twhead"><span data-cal-twcap>时刻</span>' +
-'<button type="button" class="cal-twdone" data-cal-twdone>好</button></div>' +
-'<div class="cal-tcols"><div class="cal-tcol" data-cal-tcol="h"></div><div class="cal-tcol" data-cal-tcol="m"></div></div>' +
-'</div>' +
-'<div class="cal-fline" data-cal-rline><span class="cal-fk">提醒</span><div class="cal-fchips">' +
-_calChipSet('rmode', CAL_REM_MODES, d.rmode) + '</div></div>' +
-'<div class="cal-fprob" data-cal-probrow><span class="cal-fk">记性</span><div class="cal-fstep">' +
-'<button type="button" class="cal-fbtn" data-cal-probcut aria-label="概率减五">−</button>' +
-'<span class="cal-fnum" data-cal-probshow>' + d.prob + '</span>' +
-'<button type="button" class="cal-fbtn" data-cal-probadd aria-label="概率加五">＋</button>' +
-'</div><span class="cal-unit">%</span></div>' +
-'<div class="cal-fline" data-cal-who><span class="cal-fk">谁来</span><div class="cal-fchips">' +
-_calChipSet('scope', [['all', '全部联系人'], ['some', '指定']], d.scope) + '</div></div>' +
-who +
-'<div class="cal-fline" data-cal-chan><span class="cal-fk">弹窗</span><div class="cal-fchips">' +
-_calChip('chan', 'banner', '前台横幅', d.banner) + _calChip('chan', 'sys', '系统通知', d.sys) + '</div></div>' +
-'<p class="cal-fnote" data-cal-note></p>' +
-'<div class="cal-facts">' +
-'<button type="button" class="cal-add" data-cal-save' + (isNew ? ' id="calItemAdd"' : '') + '>' + (isNew ? '添加' : '保存') + '</button>' +
-(isNew ? '' : '<button type="button" class="cal-fcancel" data-cal-cancel>取消</button>') +
-'</div>' +
-'</div>';
-}
-function _calFormPaint(mode) {
-const d = mode === 'edit' ? _calEd : _calNew;
-const host = document.querySelector('[data-cal-form="' + mode + '"]');
-if (!d || !host) return;
-const q = s => host.querySelector(s);
-const pick = (sel, attr, val) => host.querySelectorAll(sel).forEach(b => {
-const yes = b.getAttribute(attr) === String(val);
-b.classList.toggle('on', yes);
-if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', yes ? 'true' : 'false');
-});
-pick('[data-cal-tmode]', 'data-cal-tmode', d.tmode);
-pick('[data-cal-rmode]', 'data-cal-rmode', d.rmode);
-pick('[data-cal-scope]', 'data-cal-scope', d.scope);
-host.querySelectorAll('[data-cal-who]').forEach(b => b.classList.toggle('on', d.ids.indexOf(b.dataset.calWho) >= 0));
-const t1 = q('[data-cal-t="1"]'), t2 = q('[data-cal-t="2"]'), tilde = q('[data-cal-tilde]'), times = q('[data-cal-times]');
-if (times) times.hidden = d.tmode === 'none';
-if (tilde) tilde.hidden = d.tmode !== 'range';
-if (t2) t2.hidden = d.tmode !== 'range';
-if (d.tmode === 'none' && _calWheelFor) _calWheelClose();
-if (t1) { t1.textContent = d.tm || '--:--'; t1.classList.toggle('empty', !d.tm); }
-if (t2) { t2.textContent = d.tmEnd || '--:--'; t2.classList.toggle('empty', !d.tmEnd); }
-const live = d.tmode !== 'none' && !!d.tm;
-const dim = el => { if (el) el.classList.toggle('cal-fdim', !live); };
-dim(q('[data-cal-rline]'));
-const probRow = q('[data-cal-probrow]'); if (probRow) probRow.hidden = d.rmode !== 'prob'; dim(probRow);
-const num = q('[data-cal-probshow]'); if (num) num.textContent = d.prob;
-const whoRow = q('[data-cal-who]'); if (whoRow) whoRow.hidden = false; dim(whoRow);
-const whoList = q('[data-cal-wholist]'); if (whoList) whoList.hidden = d.scope !== 'some';
-const chanRow = q('[data-cal-chan]'); if (chanRow) chanRow.hidden = false; dim(chanRow);
-const chB = q('[data-cal-chan="banner"]'), chS = q('[data-cal-chan="sys"]');
-[['banner', chB], ['sys', chS]].forEach(a => {
-if (!a[1]) return;
-const on = !!d[a[0]];
-a[1].classList.toggle('on', on); a[1].setAttribute('aria-pressed', on ? 'true' : 'false');
-});
-const note = q('[data-cal-note]');
-if (note) {
-const says = [];
-if (!live) says.push('没选时间＝只记一笔，不会提醒；先在「时间」里选时刻或时段，这些设定才会真的生效。');
-if (d.kind === 'memo' && live) says.push('备忘默认不提醒；调成「概率」或「必定」才会响。');
-if (d.tmode === 'range' && live) says.push('时段：到开始时刻提醒，「必定」会一直补到结束时刻。');
-if (live && d.scope === 'some' && !d.ids.length) says.push('指定名单一个都没选＝这条不会响。');
-if (live && !d.banner && !d.sys) says.push('两处弹窗都关了＝这条不会响。');
-note.textContent = says.join(' ');
-note.hidden = !says.length;
-}
-}
-function _calFormSync(mode) {
-const d = mode === 'edit' ? _calEd : _calNew;
-const host = document.querySelector('[data-cal-form="' + mode + '"]');
-if (!d || !host) return d;
-const ti = host.querySelector('.cal-ftxt');
-if (ti) d.text = ti.value;
-return d;
-}
-function _calKindChipsHTML(cur) {
-return '<div class="cal-kchips">' + CAL_KINDS.map(x =>
-'<button type="button" class="cal-kchip' + (x.k === cur ? ' on' : '') + '" data-cal-kind="' + x.k + '">' + x.t + '</button>'
-).join('') + '</div>';
-}
-function _calNoteOpen(mode, id) {
-const body = document.getElementById('calNoteBody'), mask = document.getElementById('calNoteMask');
-if (!body || !mask) return;
-if (mode === 'edit') {
-const day = calDayPeek(_calSel);
-const it = day && (day.items || []).find(x => x.id === id);
-if (!it) return;
-_calEd = _calDraftFromItem(it);
-_calEditId = it.id;
-_calNoteFor = it.id;
-body.innerHTML = _calFormHTML('edit', _calEd);
-} else {
-if (!_calNew) _calNew = _calNewDraft();
-_calNoteFor = 'new';
-body.innerHTML = _calKindChipsHTML(_calNew.kind) + _calFormHTML('new', _calNew);
-}
-const title = document.getElementById('calNoteTitle');
-if (title) title.textContent = mode === 'edit' ? '改这一笔' : '记一笔';
-mask.hidden = false;
-_calFormPaint(mode);
-const inp = body.querySelector('.cal-ftxt');
-if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
-}
-function _calNoteClose() {
-_calNoteFor = ''; _calEd = null; _calEditId = '';
-_calWheelClose();
-const body = document.getElementById('calNoteBody');
-if (body) body.innerHTML = '';
-const m = document.getElementById('calNoteMask');
-if (m) m.hidden = true;
-}
-function calPickMood() {
-const h = new Date().getHours();
-const pool = CAL_MOODS.map(m => ({ m, w: m.w * (((m.k === 'weary' || m.k === 'lonely') && (h >= 23 || h < 5)) ? 2 : 1) }));
-let sum = 0; pool.forEach(x => { sum += x.w; });
-let r = Math.random() * sum;
-for (const x of pool) { r -= x.w; if (r <= 0) return x.m; }
-return CAL_MOODS[0];
-}
-function calLineFor(mood) {
-if (!mood) return '';
-const label = (CAL_MOOD_OF[mood.k] || mood).t || '';
-const line = label && typeof presetSayPick === 'function' ? presetSayPick('日历留言', label) : '';
-if (!line) return '';
-const h = new Date().getHours();
-const hi = (h < 5) ? '还没睡呢' : (h < 11 ? '早上好' : (h < 14 ? '中午好' : (h < 18 ? '下午好' : '晚上好')));
-return hi + '，' + line;
-}
-const CAL_CARD_LO = 0, CAL_CARD_HI = 20;
-const CAL_P_HI = 100, CAL_P_STEP = 5;
-const CAL_CFG_DEF = { cardMin: 5, cardMax: 10, emoP: 60, kaoP: 50 };
-function _calInt(v, lo, hi, def) {
-if (v == null || v === '') return def;
-const n = Math.round(Number(v));
-return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : def;
-}
-function calCfg() {
-const c = (data && data.calendar && data.calendar.cfg) || {};
-let lo = _calInt(c.cardMin, CAL_CARD_LO, CAL_CARD_HI, CAL_CFG_DEF.cardMin);
-let hi = _calInt(c.cardMax, CAL_CARD_LO, CAL_CARD_HI, CAL_CFG_DEF.cardMax);
-if (lo > hi) { const t = lo; lo = hi; hi = t; }
-return {
-cardMin: lo, cardMax: hi,
-emoP: _calInt(c.emoP, 0, CAL_P_HI, CAL_CFG_DEF.emoP),
-kaoP: _calInt(c.kaoP, 0, CAL_P_HI, CAL_CFG_DEF.kaoP)
-};
-}
-function calCardsFor(cid) {
-if (typeof _categoryCards !== 'function') return [];
-const cfg = calCfg();
-if (!cfg.cardMax) return [];
-const mains = _categoryCards('主字卡', cid, '');
-if (!mains.length) return [];
-const kaos = _categoryCards('颜文字', cid, '');
-const emos = _categoryCards('emoji', cid, '');
-const max = Math.min(cfg.cardMax, mains.length), min = Math.min(cfg.cardMin, max);
-const n = min + Math.floor(Math.random() * (max - min + 1));
-const pEmo = cfg.emoP / 100, pKao = cfg.kaoP / 100;
-const pool = mains.slice(), out = [];
-for (let i = 0; i < n && pool.length; i++) {
-let t = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-const suf = [];
-if (emos.length && Math.random() < pEmo) suf.push(emos[Math.floor(Math.random() * emos.length)]);
-if (kaos.length && Math.random() < pKao) suf.push(kaos[Math.floor(Math.random() * kaos.length)]);
-if (suf.length) t = t + ' ' + suf.join(' ');
-out.push(t);
-}
-return out;
-}
-const CAL_GREET_FORM = 'card';
-function calMaybeGreet(cid) {
-if (typeof featOff === 'function' && featOff('calendar')) return;
-if (!data || !data.chats || !data.chats[cid]) return;
-const c = (data.contacts || []).find(x => x && x.id === cid);
-if (!c || c.kind === 'group') return;
-if (!data.calendar) data.calendar = { greet: {}, days: {} };
-if (!data.calendar.greet) data.calendar.greet = {};
-const today = calTodayKey();
-if (data.calendar.greet[cid] === today + '|' + CAL_GREET_FORM) return;
-data.calendar.greet[cid] = today + '|' + CAL_GREET_FORM;
-save();
-setTimeout(function () {
-if (!data.chats || !data.chats[cid] || !data.calendar) return;
-calGreetNow(cid);
-}, 700 + Math.floor(Math.random() * 900));
-}
-function calGreetNow(cid) {
-if (typeof featOff === 'function' && featOff('calendar')) return;
-const mood = calPickMood();
-const note = calLineFor(mood);
-const cards = calCardsFor(cid);
-const day = calDayOf(calTodayKey());
-const at = Date.now();
-const m1 = { id: nextId(), from: 'partner', text: '', unread: true, src: 'calendar', cal: { k: mood.k, e: mood.e, t: mood.t, note: note, cards: cards, at: at } };
-if (typeof _deliverToChat === 'function') { _deliverToChat(m1, cid); }
-else {
-const st = data.chats[cid].msgs;
-m1.time = time();
-st.push(m1);
-if (typeof renderMessages === 'function') renderMessages();
-}
-day.ta[cid] = { k: mood.k, e: mood.e, t: mood.t, note: note, cards: cards, at: at, mid: m1.id };
-save();
-if (document.body.dataset.view === 'calendar') renderCalendarPage();
-}
-function _calClock(at) {
-const n = new Date(at);
-return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
-}
-function _calCardText(m) {
-const d = (m && m.cal) || null;
-if (!d) return '';
-const mood = d.t ? '心情：' + (d.e || '') + d.t : '';
-const cards = (d.cards || []).join('  ');
-return mood + (d.note ? (mood ? ' · ' : '') + d.note : '') + (cards ? (mood || d.note ? ' · ' : '') + cards : '');
-}
-function _calCardHTML(m) {
-const d = (m && m.cal) || {};
-let html = '<div class="bubble cal-card" data-cal-card="' + escapeHTML(String(m.id)) + '">' +
-'<div class="calc-hd"><span class="calc-t">日历留言</span>' +
-(d.at ? '<span class="calc-at">' + escapeHTML(_calClock(d.at)) + '</span>' : '') + '</div>' +
-'<div class="calc-bd">';
-if (d.t) html += '<div class="calc-mood"><span class="calc-emj">' + escapeHTML(d.e || '') + '</span>' +
-'<span class="calc-mword">今天的心情是「' + escapeHTML(d.t) + '」</span></div>';
-if (d.note) html += '<p class="calc-note">' + escapeHTML(d.note) + '</p>';
-(d.cards || []).forEach(c => { html += '<p class="calc-note calc-cardline">' + escapeHTML(c) + '</p>'; });
-return html + '</div></div>';
-}
-function _calBar(id, lo, hi, min, max, floor) {
-const el = document.getElementById(id);
-if (!el) return;
-const span = Math.max(1, max - min);
-const w = Math.max(floor || 0, (hi - lo) / span * 100);
-const l = Math.min((lo - min) / span * 100, 100 - w);
-el.style.transform = 'translateX(' + l + '%) scaleX(' + (w / 100) + ')';
-}
-function _calCfgRef() {
-if (!data.calendar) data.calendar = { greet: {}, days: {}, cfg: {} };
-if (!data.calendar.cfg || typeof data.calendar.cfg !== 'object' || Array.isArray(data.calendar.cfg)) data.calendar.cfg = {};
-return data.calendar.cfg;
-}
-function _calCfgBump(field, delta) {
-const n = calCfg();
-let lo = n.cardMin, hi = n.cardMax, emo = n.emoP, kao = n.kaoP;
-if (field === 'cardMin') { lo = _calInt(lo + delta, CAL_CARD_LO, CAL_CARD_HI, lo); if (lo > hi) hi = lo; }
-else if (field === 'cardMax') { hi = _calInt(hi + delta, CAL_CARD_LO, CAL_CARD_HI, hi); if (hi < lo) lo = hi; }
-else if (field === 'emoP') emo = _calInt(emo + delta, 0, CAL_P_HI, emo);
-else if (field === 'kaoP') kao = _calInt(kao + delta, 0, CAL_P_HI, kao);
-else return;
-const ref = _calCfgRef();
-ref.cardMin = lo; ref.cardMax = hi; ref.emoP = emo; ref.kaoP = kao;
-save();
-_calPaintSet();
-}
-function _calCfgReset() {
-const ref = _calCfgRef();
-ref.cardMin = CAL_CFG_DEF.cardMin; ref.cardMax = CAL_CFG_DEF.cardMax;
-ref.emoP = CAL_CFG_DEF.emoP; ref.kaoP = CAL_CFG_DEF.kaoP;
-save();
-_calPaintSet();
-if (typeof showToast === 'function') showToast('已恢复出厂：5 ~ 10 张 ∶ emoji 60% ∶ 颜文字 50%');
-}
-function _calPrevCID() {
-const list = ((data && data.contacts) || []).filter(c => c && c.id && c.kind !== 'group');
-if (!list.length) return '';
-return (data.activeChat && list.some(c => c.id === data.activeChat)) ? data.activeChat : list[0].id;
-}
-function _calPrevPaint() {
-const host = document.getElementById('calSetPrev');
-if (!host) return;
-const cid = _calPrevCID();
-const c = ((data && data.contacts) || []).find(x => x && x.id === cid) || {};
-const mood = calPickMood();
-const cards = cid ? calCardsFor(cid) : [];
-const d = { k: mood.k, e: mood.e, t: mood.t, note: calLineFor(mood), cards: cards, at: Date.now() };
-const av = '<span class="mini-avatar">' + ((typeof avatarHTML === 'function')
-? avatarHTML((typeof chatAvatarOf === 'function') ? chatAvatarOf(c) : '') : '') + '</span>';
-host.innerHTML = (cid ? av : '') + '<span class="bubble-wrap">'
-+ _calCardHTML({ id: 'cal-set-prev', from: 'partner', cal: d }) + '</span>';
-const note = document.getElementById('calSetPrevNote');
-if (note) {
-note.textContent = !cid ? '还没有一位联系人，这张预览只有心情和留言——先去聊天页加一位。'
-: (!cards.length ? '这位现在抽不出字卡（TA 能用的「主字卡」那一池是空的，或最多那张被调到了 0）——卡上就只剩心情和一句留言。' : '');
-}
-}
-function _calPaintSet() {
-const cfg = calCfg();
-const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-put('calCardLoShow', cfg.cardMin); put('calCardHiShow', cfg.cardMax);
-put('calCardSum', cfg.cardMin + ' ~ ' + cfg.cardMax + ' 张');
-put('calEmoShow', cfg.emoP); put('calEmoSum', cfg.emoP + '%');
-put('calKaoShow', cfg.kaoP); put('calKaoSum', cfg.kaoP + '%');
-const dis = (id, v) => { const el = document.getElementById(id); if (el) el.disabled = !!v; };
-dis('calCardLoCut', cfg.cardMin <= CAL_CARD_LO); dis('calCardLoAdd', cfg.cardMin >= CAL_CARD_HI);
-dis('calCardHiCut', cfg.cardMax <= CAL_CARD_LO); dis('calCardHiAdd', cfg.cardMax >= CAL_CARD_HI);
-dis('calEmoCut', cfg.emoP <= 0); dis('calEmoAdd', cfg.emoP >= CAL_P_HI);
-dis('calKaoCut', cfg.kaoP <= 0); dis('calKaoAdd', cfg.kaoP >= CAL_P_HI);
-_calBar('calCardBar', cfg.cardMin, cfg.cardMax, CAL_CARD_LO, CAL_CARD_HI, 6);
-_calBar('calEmoBar', 0, cfg.emoP, 0, CAL_P_HI, 0);
-_calBar('calKaoBar', 0, cfg.kaoP, 0, CAL_P_HI, 0);
-_calPrevPaint();
-_calRemindPaint();
-}
-function _calOpenSet() {
-_calPaintSet();
-const m = document.getElementById('calSetMask');
-if (m) m.hidden = false;
-}
-function _calCloseSet() { const m = document.getElementById('calSetMask'); if (m) m.hidden = true; }
-function _calRemindRef() {
-const cfg = _calCfgRef();
-if (!cfg.remind || typeof cfg.remind !== 'object' || Array.isArray(cfg.remind)) cfg.remind = {};
-return cfg.remind;
-}
-function _calRemindSet(field, val) {
-const ref = _calRemindRef();
-if (field === 'banner' || field === 'sys') ref[field] = val ? 1 : 0;
-else if (field === 'scope') ref.scope = val === 'some' ? 'some' : 'all';
-else return;
-save(); _calRemindPaint();
-}
-function _calRemindBump(d) {
-const ref = _calRemindRef();
-ref.prob = _calInt(calRemindCfg().prob + d, 0, 100, CAL_REMIND_DEF.prob);
-save(); _calRemindPaint();
-}
-function _calRemindPermNote() {
-const el = document.getElementById('calRemPermNote');
-const btn = document.getElementById('calRemPermBtn');
-if (!el) return;
-let perm = 'unsupported';
-try { perm = ('Notification' in window) ? Notification.permission : 'unsupported'; } catch (e) {}
-if (perm === 'granted') { el.textContent = '系统通知权限已批，后台也弹得出。页面被系统整个关掉时两处都弹不了（与后台听歌同一条边界）。'; if (btn) btn.hidden = true; }
-else if (perm === 'denied') { el.textContent = '系统通知权限被拒了——去系统设置里给这台浏览器开通知，这里才弹得出；前台横幅不受影响。'; if (btn) btn.hidden = true; }
-else if (perm === 'default') { el.textContent = '系统通知还没批过权限——批一次，后台也能弹。'; if (btn) btn.hidden = false; }
-else { el.textContent = '这台浏览器不支持系统通知，前台横幅不受影响。'; if (btn) btn.hidden = true; }
-}
-function _calRemindPaint() {
-const cfg = calRemindCfg();
-const tg = (id, on) => { const el = document.getElementById(id); if (el) { el.classList.toggle('off', !on); el.setAttribute('aria-pressed', on ? 'true' : 'false'); } };
-tg('calRemBanner', cfg.banner); tg('calRemSys', cfg.sys);
-const scopeRow = document.getElementById('calRemScope');
-if (scopeRow) scopeRow.querySelectorAll('.contact-chip').forEach(b => b.classList.toggle('active', (b.dataset.calRemscope || 'all') === cfg.scope));
-const who = document.getElementById('calRemWho');
-if (who) {
-const list = ((data && data.contacts) || []).filter(c => c && c.id && c.kind !== 'group');
-let html = '';
-list.forEach(c => {
-const on = cfg.ids.indexOf(c.id) >= 0;
-html += '<button type="button" class="contact-chip' + (on ? ' active' : '') + '" data-cal-remwho="' + escapeHTML(c.id) + '">' + escapeHTML(chatNameOf(c) || 'TA') + '</button>';
-});
-who.innerHTML = html || '<p class="sx-rng" style="margin:2px 0 0">还没有联系人——先去聊天页加一位。</p>';
-who.hidden = cfg.scope !== 'some';
-}
-const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-put('calProbShow', cfg.prob); put('calProbSum', cfg.prob + '%');
-const dis = (id, v) => { const el = document.getElementById(id); if (el) el.disabled = !!v; };
-dis('calProbCut', cfg.prob <= 0); dis('calProbAdd', cfg.prob >= 100);
-_calBar('calProbBar', 0, cfg.prob, 0, 100, 0);
-_calRemindPermNote();
-}
-function calAnnOf(key) {
-const list = (typeof annList === 'function') ? annList() : [];
-if (!list.length) return [];
-const md = String(key).slice(5);
-const out = [];
-list.forEach(a => {
-if (!a || !a.date) return;
-if (a.yearly) { if (String(a.date).slice(-5) === md) out.push(a); }
-else if (String(a.date) === key) out.push(a);
-});
-return out;
-}
-function _calAnnWho(a) {
-if (!a.contactId) return '通用';
-const c = (data.contacts || []).find(x => x && x.id === a.contactId);
-if (!c) return '已删除的联系人';
-return (typeof fixedNameOf === 'function') ? fixedNameOf(c) : (chatNameOf(c) || 'TA');
-}
-function _calAnnLine(a) {
-if (a.yearly) {
-const p = String(a.date).split('-');
-return '每年 ' + (+p[p.length - 2]) + ' 月 ' + (+p[p.length - 1]) + ' 日';
-}
-const d0 = new Date(a.date + 'T00:00:00');
-if (isNaN(d0.getTime())) return '';
-const diff = Math.round((new Date(calTodayKey() + 'T00:00:00') - d0) / 864e5);
-if (diff === 0) return '就是今天';
-return diff > 0 ? '第 ' + (diff + 1) + ' 天' : '还有 ' + (-diff) + ' 天';
-}
-function calJumpToDay(key) {
-const dt = new Date(key + 'T12:00:00');
-if (isNaN(dt.getTime())) return;
-_calY = dt.getFullYear(); _calM = dt.getMonth(); _calSel = key; _calInited = true;
-if (typeof showView === 'function') showView('calendar');
-else renderCalendarPage();
-}
-const CAL_REMIND_DEF = { banner: 1, sys: 1, scope: 'all', ids: [], prob: 80 };
-function calRemindCfg() {
-const c = (data && data.calendar && data.calendar.cfg && data.calendar.cfg.remind) || {};
-return {
-banner: c.banner === 0 ? 0 : 1,
-sys: c.sys === 0 ? 0 : 1,
-scope: c.scope === 'some' ? 'some' : 'all',
-ids: Array.isArray(c.ids) ? c.ids.filter(x => typeof x === 'string') : [],
-prob: _calInt(c.prob, 0, 100, CAL_REMIND_DEF.prob)
-};
-}
-function calRemindParticipants(cfg) {
-let list = ((data && data.contacts) || []).filter(c => c && c.id && c.kind !== 'group');
-if (cfg.scope === 'some') list = list.filter(c => cfg.ids.indexOf(c.id) >= 0);
-return list;
-}
-function _calRemindFire(cfg, it, parts) {
-const who = parts[Math.floor(Math.random() * parts.length)] || {};
-const name = (typeof chatNameOf === 'function') ? chatNameOf(who) : 'TA';
-const label = (CAL_KIND_OF[it.kind] || {}).t || '';
-const say = label && typeof presetSayPick === 'function' ? presetSayPick('到点提醒', label) : '';
-if (!say) return;
-const text = say.replace(/\{t\}/g, () => it.text || '');
-if (cfg.banner && typeof showDeskPopup === 'function') {
-showDeskPopup({
-uid: 'calrem:' + it.id, name: name,
-avatar: (typeof chatAvatarOf === 'function') ? chatAvatarOf(who) : '',
-text: text, onClick: function () { calJumpToDay(calTodayKey()); }
-});
-}
-if (cfg.sys && typeof window.sysNotifySend === 'function') {
-try { window.sysNotifySend(name, { body: text, tag: 'calrem-' + it.id, icon: (typeof chatAvatarOf === 'function') ? chatAvatarOf(who) : '' }); } catch (e) {}
-}
-}
-function calRemindTick() {
-try { window.__ltTag && window.__ltTag('日历节拍'); } catch (e0) {}
-if (typeof featOff === 'function' && featOff('calendar')) return;
-if (!data || !data.calendar) return;
-const day = calDayPeek(calTodayKey());
-if (!day || !Array.isArray(day.items) || !day.items.length) return;
-const n = new Date();
-const cur = n.getHours() * 60 + n.getMinutes();
-let dirty = false;
-day.items.forEach(it => {
-if (!it || it.done || it.notified) return;
-if (it.kind !== 'trip' && it.kind !== 'event') return;
-const cfg = calItemRem(it);
-if (cfg.mode === 'off') return;
-if (!cfg.banner && !cfg.sys) return;
-const parts = calRemindParticipants(cfg);
-if (!parts.length) return;
-const p = /^(\d{1,2}):(\d{2})$/.exec(it.tm);
-if (!p) return;
-const tm = (+p[1]) * 60 + (+p[2]);
-if (cur < tm) return;
-if (it.must) { _calRemindFire(cfg, it, parts); it.notified = 1; dirty = true; return; }
-if (cur - tm > 1) { it.notified = 2; dirty = true; return; }
-if (Math.random() * 100 < cfg.prob) { _calRemindFire(cfg, it, parts); it.notified = 1; }
-else it.notified = 2;
-dirty = true;
-});
-if (dirty) save();
-}
-if (typeof document !== 'undefined') {
-setTimeout(calRemindTick, 2500);
-hb30Add(function () { if (document.hidden) return; calRemindTick(); });
-document.addEventListener('visibilitychange', function () { if (!document.hidden) calRemindTick(); });
-}
-function renderCalendarPage() {
-if (!_calInited) {
-const n = new Date();
-_calY = n.getFullYear(); _calM = n.getMonth(); _calSel = calTodayKey(); _calInited = true;
-}
-_calRenderMonth();
-_calRenderDay();
-}
-function _calRenderMonth() {
-const title = document.getElementById('calMonthTitle');
-if (title) title.textContent = _calY + '年' + (_calM + 1) + '月';
-const grid = document.getElementById('calGrid');
-if (!grid) return;
-const first = new Date(_calY, _calM, 1);
-const lead = first.getDay();
-const nDays = new Date(_calY, _calM + 1, 0).getDate();
-const today = calTodayKey();
-const n = new Date();
-const isCur = (_calY === n.getFullYear() && _calM === n.getMonth());
-let html = '';
-let sumTa = 0, sumMy = 0, sumItems = 0;
-for (let i = 0; i < lead; i++) html += '<span class="cal-cell cal-blank"></span>';
-for (let d = 1; d <= nDays; d++) {
-const key = calKeyOf(_calY, _calM, d);
-const day = calDayPeek(key);
-let marks = '';
-const annN = calAnnOf(key).length;
-if (day) {
-const taKeys = Object.keys(day.ta || {});
-if (taKeys.length) {
-marks += '<i class="cal-mk">' + escapeHTML(day.ta[taKeys[0]].e || '') + '</i>';
-if (taKeys.length > 1) marks += '<i class="cal-mk">' + escapeHTML((day.ta[taKeys[1]].e || '')) + '</i>';
-if (taKeys.length > 2) marks += '<i class="cal-mk cal-mk-more">+' + (taKeys.length - 2) + '</i>';
-sumTa++;
-}
-if (day.my && day.my.k && CAL_MOOD_OF[day.my.k]) { marks += '<i class="cal-mk cal-mk-me">' + escapeHTML(CAL_MOOD_OF[day.my.k].e) + '</i>'; sumMy++; }
-const dots = { trip: 0, event: 0 };
-(day.items || []).forEach(it => { if (dots[it.kind] != null) dots[it.kind]++; });
-sumItems += dots.trip + dots.event;
-let ds = '';
-if (annN) ds += '<i class="cal-dot cal-d-ann"></i>';
-if (dots.trip) ds += '<i class="cal-dot cal-d-trip"></i>';
-if (dots.event) ds += '<i class="cal-dot cal-d-event"></i>';
-if (ds) marks += '<span class="cal-dots">' + ds + '</span>';
-}
-html += '<button type="button" class="cal-cell' + (key === today ? ' is-today' : '') + (key === _calSel ? ' is-sel' : '') + '" data-cal-day="' + key + '">' +
-'<b>' + d + '</b><span class="cal-mks">' + marks + '</span></button>';
-}
-grid.innerHTML = html;
-const back = document.getElementById('calBackToday');
-if (back) back.hidden = isCur;
-const mrow = document.getElementById('calMonths');
-if (mrow) mrow.querySelectorAll('.cal-mon').forEach(b => b.classList.toggle('on', +b.dataset.calMon === _calM));
-const sum = document.getElementById('calSummary');
-if (sum) {
-const parts = [];
-if (sumTa) parts.push('TA 来过 ' + sumTa + ' 天');
-if (sumMy) parts.push('你记了 ' + sumMy + ' 天心情');
-if (sumItems) parts.push('记了 ' + sumItems + ' 笔事');
-sum.textContent = parts.length ? ('这个月 · ' + parts.join(' · ')) : '这个月还没有记下什么。';
-}
-}
-function _calRenderDay() {
-const box = document.getElementById('calDayPanel');
-if (!box) return;
-const key = _calSel || calTodayKey();
-const day = calDayPeek(key) || { ta: {}, my: { k: '', e: '', t: '', note: '' }, items: [] };
-const dt = new Date(key + 'T12:00:00');
-const dNum = dt.getDate(), isToday = key === calTodayKey();
-let html = '';
-html += '<div class="cal-dhead"><b>' + (dt.getMonth() + 1) + '月' + dNum + '日</b><span>星期' + calWeekdayCN(key) + '</span>' + (isToday ? '<i class="cal-dtoday">今天</i>' : '') + '</div>';
-const anns = calAnnOf(key);
-if (anns.length) {
-html += '<div class="cal-sec"><div class="cal-st">纪念日</div>';
-anns.forEach(a => {
-const line = _calAnnLine(a);
-html += '<div class="cal-ann"><b>' + escapeHTML(a.name || '纪念日') + '</b>' +
-'<span>' + escapeHTML(_calAnnWho(a)) + '</span>' + (line ? '<i>' + escapeHTML(line) + '</i>' : '') + '</div>';
-});
-html += '</div>';
-}
-const taKeys = Object.keys(day.ta || {}).sort((a, b) => (day.ta[a].at || 0) - (day.ta[b].at || 0));
-if (_calTaFilter && taKeys.indexOf(_calTaFilter) < 0) _calTaFilter = '';
-const showKeys = _calTaFilter ? taKeys.filter(k => k === _calTaFilter) : taKeys;
-html += '<div class="cal-sec"><div class="cal-st">TA 的心情 · 留言</div>';
-if (taKeys.length > 1) {
-html += '<div class="cal-tafilter">';
-html += '<button type="button" class="cal-taf' + (_calTaFilter === '' ? ' on' : '') + '" data-cal-taf="">全部</button>';
-taKeys.forEach(cid => {
-const c = (data.contacts || []).find(x => x && x.id === cid) || {};
-html += '<button type="button" class="cal-taf' + (_calTaFilter === cid ? ' on' : '') + '" data-cal-taf="' + escapeHTML(cid) + '">' + escapeHTML(chatNameOf(c) || 'TA') + '</button>';
-});
-html += '</div>';
-}
-if (!showKeys.length) {
-html += '<p class="cal-none">这一天还没有 TA 的心情——去和 TA 说说话，当天第一面收到的那句会记在这里。</p>';
-} else {
-showKeys.forEach(cid => {
-const c = (data.contacts || []).find(x => x && x.id === cid) || {};
-const t = day.ta[cid] || {};
-const cards = (t.cards || []).map(x => '<p class="cal-tacard">' + escapeHTML(x) + '</p>').join('');
-const canGo = !!t.mid && data.chats && data.chats[cid];
-html += '<div class="cal-ta' + (canGo ? ' cal-ta-go' : '') + '"' + (canGo ? ' data-cal-goto="' + escapeHTML(cid) + '" data-cal-mid="' + escapeHTML(String(t.mid)) + '" title="去聊天里看这张卡"' : '') + '>' +
-'<span class="cal-tav">' + avatarHTML(chatAvatarOf(c)) + '</span>' +
-'<div class="cal-tamain"><div class="cal-taname">' + escapeHTML(chatNameOf(c) || 'TA') +
-'<i class="cal-tamood">' + escapeHTML(t.e || '') + ' ' + escapeHTML(t.t || '') + '</i></div>' +
-(t.note ? '<p class="cal-tanote">' + escapeHTML(t.note) + '</p>' : '') +
-(cards ? '<div class="cal-tacards">' + cards + '</div>' : '') + '</div></div>';
-});
-}
-html += '</div>';
-const my = day.my || {};
-const myMood = (my.k && CAL_MOOD_OF[my.k]) || null;
-const myHas = !!(myMood || my.note);
-html += '<div class="cal-sec"><div class="cal-st">我的心情 · 留言</div>';
-if (!_calMyOpen) {
-const face = myMood ? myMood.e
-: '<svg class="cal-mypen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
-html += '<button type="button" class="cal-myrow" data-cal-myopen>' +
-'<span class="cal-myface">' + face + '</span>' +
-'<span class="cal-mymain"><span class="cal-myk">' + (myMood ? escapeHTML(myMood.t) : '还没记今天的心情') + '</span>' +
-(my.note ? '<span class="cal-mynotep">' + escapeHTML(my.note) + '</span>' : '') + '</span>' +
-'<i class="cal-mygo">' + (myHas ? '改一改' : '写留言') + '</i></button>';
-} else {
-html += '<div class="cal-mchips">';
-CAL_MOODS.forEach(m => {
-html += '<button type="button" class="cal-mchip' + (my.k === m.k ? ' on' : '') + '" data-cal-mood="' + m.k + '">' + m.e + ' ' + m.t + '</button>';
-});
-html += '</div><textarea class="cal-mnote" id="calMyNote" rows="2" maxlength="120" placeholder="给今天留一句话（可空）">' + escapeHTML(my.note || '') + '</textarea>' +
-'<button type="button" class="cal-mydone" id="calMyDone">收起</button>';
-}
-html += '</div>';
-html += '<div class="cal-sec"><div class="cal-st">记一笔</div>' +
-'<button type="button" class="cal-myrow" data-cal-noteopen="1">' +
-'<span class="cal-myface">＋</span>' +
-'<span class="cal-mymain"><span class="cal-myk">行程 · 事件</span>' +
-'<span class="cal-mynotep">写一句要记的事 · 定时间 · 设提醒</span></span>' +
-'<i class="cal-mygo">添加</i></button>';
-const items = (day.items || []).filter(x => x && x.kind !== 'memo').sort((a, b) => {
-if (!!a.done !== !!b.done) return a.done ? 1 : -1;
-if (a.tm !== b.tm) return (a.tm || '99:99') < (b.tm || '99:99') ? -1 : 1;
-return (a.id > b.id ? 1 : -1);
-});
-if (!items.length) html += '<p class="cal-none">这一天还没有记的事。</p>';
-else {
-html += '<div class="cal-items">';
-items.forEach(it => {
-const kd = CAL_KIND_OF[it.kind] || CAL_KIND_OF.memo;
-html += '<div class="cal-item' + (it.done ? ' done' : '') + '">' +
-'<button type="button" class="cal-chk" data-cal-chk="' + it.id + '" aria-label="完成">' + (it.done ? '✓' : '') + '</button>' +
-'<i class="cal-kind cal-k-' + it.kind + '">' + kd.t + '</i>' +
-'<span class="cal-txt" data-cal-edit="' + it.id + '">' + escapeHTML(it.text || '') + '</span>';
-const tm = calTimeText(it);
-html += (tm ? '<span class="cal-tm">' + tm + '</span>' : '');
-const canRemind = (it.kind === 'trip' || it.kind === 'event') && !!it.tm;
-const remMode = canRemind ? calItemRem(it).mode : 'off';
-const tag = canRemind ? calRemindTag(it) : '';
-html += (tag ? '<button type="button" class="cal-rtag' + (remMode === 'must' ? ' is-must' : '') + '" data-cal-edit="' + it.id + '" aria-label="这条的提醒设置" title="改时间与提醒">' + tag + '</button>' : '') +
-(canRemind ? '<button type="button" class="cal-bell' + (remMode === 'must' ? ' on' : '') + '" data-cal-must="' + it.id + '" aria-label="到点必定提醒" aria-pressed="' + (remMode === 'must' ? 'true' : 'false') + '" title="必定提醒（不看概率）">' + CAL_BELL_SVG + '</button>' : '') +
-'<button type="button" class="cal-x" data-cal-del="' + it.id + '" aria-label="删除">×</button></div>';
-});
-html += '</div>';
-}
-html += '</div>';
-box.innerHTML = html;
-}
-let _calKind = 'trip';
-function _calFormClick(e) {
-if (_calWheelFor && !e.target.closest('[data-cal-twheel]') && !e.target.closest('.cal-tshow')) _calWheelClose();
-const kindBtn = e.target.closest('[data-cal-kind]');
-if (kindBtn) {
-_calKind = kindBtn.dataset.calKind;
-if (!_calNew) _calNew = _calNewDraft();
-_calNew.kind = _calKind;
-if (!_calNew.rtouched) _calNew.rmode = _calKindRemDefault(_calKind);
-const nb = document.getElementById('calNoteBody');
-if (nb) nb.querySelectorAll('.cal-kchip').forEach(b => b.classList.toggle('on', b.dataset.calKind === _calKind));
-_calFormPaint('new');
-return;
-}
-const fhost = e.target.closest('[data-cal-form]');
-if (!fhost) return;
-const mode = fhost.dataset.calForm;
-const d = mode === 'edit' ? _calEd : _calNew;
-if (!d) return;
-const tsb = e.target.closest('.cal-tshow');
-if (tsb) {
-const which = tsb.getAttribute('data-cal-t');
-if (_calWheelFor === which) _calWheelClose(); else _calWheelOpen(mode, which);
-return;
-}
-if (e.target.closest('[data-cal-twdone]')) { _calWheelClose(); return; }
-const tb = e.target.closest('[data-cal-tmode]');
-if (tb) { _calFormSync(mode); d.tmode = tb.dataset.calTmode; if (d.tmode === 'at') d.tmEnd = ''; _calFormPaint(mode); return; }
-const rb = e.target.closest('[data-cal-rmode]');
-if (rb) { d.rmode = rb.dataset.calRmode; d.rtouched = true; _calFormPaint(mode); return; }
-const sb = e.target.closest('[data-cal-scope]');
-if (sb) { d.scope = sb.dataset.calScope; _calFormPaint(mode); return; }
-const wb = e.target.closest('[data-cal-who]');
-if (wb) { const i = d.ids.indexOf(wb.dataset.calWho); if (i >= 0) d.ids.splice(i, 1); else d.ids.push(wb.dataset.calWho); _calFormPaint(mode); return; }
-const cb = e.target.closest('[data-cal-chan]');
-if (cb) { if (cb.dataset.calChan === 'banner') d.banner = d.banner ? 0 : 1; else d.sys = d.sys ? 0 : 1; _calFormPaint(mode); return; }
-if (e.target.closest('[data-cal-probcut]')) { d.prob = Math.max(0, d.prob - CAL_P_STEP); _calFormPaint(mode); return; }
-if (e.target.closest('[data-cal-probadd]')) { d.prob = Math.min(100, d.prob + CAL_P_STEP); _calFormPaint(mode); return; }
-if (e.target.closest('[data-cal-save]')) { _calSaveDraft(mode); return; }
-if (e.target.closest('[data-cal-cancel]')) { _calNoteClose(); }
-}
-function _calBindOnce() {
-const grid = document.getElementById('calGrid');
-if (grid) grid.addEventListener('click', e => {
-const cell = e.target.closest('[data-cal-day]');
-if (!cell) return;
-_calSel = cell.dataset.calDay;
-_calEditId = '';
-_calRenderMonth(); _calRenderDay();
-});
-const prev = document.getElementById('calPrev'), next = document.getElementById('calNext');
-if (prev) prev.addEventListener('click', () => { _calM--; if (_calM < 0) { _calM = 11; _calY--; } _calRenderMonth(); _calRenderDay(); });
-if (next) next.addEventListener('click', () => { _calM++; if (_calM > 11) { _calM = 0; _calY++; } _calRenderMonth(); _calRenderDay(); });
-const monthsRow = document.getElementById('calMonths');
-if (monthsRow && !monthsRow.childElementCount) {
-let mh = '';
-for (let i = 0; i < 12; i++) mh += '<button type="button" class="cal-mon" data-cal-mon="' + i + '">' + (i + 1) + '月</button>';
-monthsRow.innerHTML = mh;
-}
-if (monthsRow) monthsRow.addEventListener('click', e => {
-const b = e.target.closest('[data-cal-mon]');
-if (!b) return;
-_calM = +b.dataset.calMon;
-_calRenderMonth(); _calRenderDay();
-});
-if (grid) {
-let swx = 0, swy = 0, swOn = false;
-grid.addEventListener('touchstart', e => {
-const t = e.changedTouches && e.changedTouches[0];
-if (!t) return;
-swx = t.clientX; swy = t.clientY; swOn = true;
-}, { passive: true });
-grid.addEventListener('touchend', e => {
-if (!swOn) return;
-swOn = false;
-const t = e.changedTouches && e.changedTouches[0];
-if (!t) return;
-const dx = t.clientX - swx, dy = t.clientY - swy;
-if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-_calM += dx < 0 ? 1 : -1;
-if (_calM > 11) { _calM = 0; _calY++; }
-if (_calM < 0) { _calM = 11; _calY--; }
-_calRenderMonth(); _calRenderDay();
-}, { passive: true });
-}
-const back = document.getElementById('calBackToday');
-if (back) back.addEventListener('click', () => { const n = new Date(); _calY = n.getFullYear(); _calM = n.getMonth(); _calSel = calTodayKey(); _calRenderMonth(); _calRenderDay(); });
-const panel = document.getElementById('calDayPanel');
-if (!panel) return;
-panel.addEventListener('click', e => {
-const taf = e.target.closest('[data-cal-taf]');
-if (taf) {
-_calTaFilter = taf.dataset.calTaf || '';
-_calRenderDay();
-return;
-}
-const go = e.target.closest('[data-cal-goto]');
-if (go) {
-const cid = go.dataset.calGoto, mid = go.dataset.calMid || '';
-if (data.chats && data.chats[cid]) {
-if (typeof switchChat === 'function') switchChat(cid);
-if (typeof showView === 'function') showView('chat');
-if (mid && typeof jumpToMessage === 'function') setTimeout(function () { jumpToMessage(mid); }, 350);
-}
-return;
-}
-const bell = e.target.closest('[data-cal-must]');
-if (bell) {
-const day = calDayOf(_calSel);
-const it = (day.items || []).find(x => x.id === bell.dataset.calMust);
-if (it) {
-const cur = calItemRem(it).mode === 'must';
-it.must = cur ? 0 : 1;
-if (it.rem && typeof it.rem === 'object' && !Array.isArray(it.rem)) {
-if (!cur) it.rem.mode = 'must';
-else if (it.rem.mode === 'must') it.rem.mode = 'prob';
-}
-save(); _calRenderDay();
-}
-return;
-}
-if (e.target.closest('[data-cal-myopen]')) {
-_calMyOpen = true;
-_calRenderDay();
-const ta0 = document.getElementById('calMyNote');
-if (ta0) { ta0.focus(); ta0.setSelectionRange(ta0.value.length, ta0.value.length); }
-return;
-}
-if (e.target.closest('#calMyDone')) {
-_calMyOpen = false;
-_calRenderDay(); _calRenderMonth();
-return;
-}
-const moodBtn = e.target.closest('[data-cal-mood]');
-if (moodBtn) {
-const day = calDayOf(_calSel);
-const k = moodBtn.dataset.calMood;
-day.my.k = (day.my.k === k) ? '' : k;
-const m = CAL_MOOD_OF[day.my.k] || {};
-day.my.e = m.e || ''; day.my.t = m.t || '';
-save(); _calRenderDay(); _calRenderMonth();
-return;
-}
-if (e.target.closest('[data-cal-noteopen]')) { _calNoteOpen('new'); return; }
-const chk = e.target.closest('[data-cal-chk]');
-if (chk) {
-const day = calDayOf(_calSel);
-const it = (day.items || []).find(x => x.id === chk.dataset.calChk);
-if (it) { it.done = it.done ? 0 : 1; save(); _calRenderDay(); _calRenderMonth(); }
-return;
-}
-const del = e.target.closest('[data-cal-del]');
-if (del) {
-const day = calDayOf(_calSel);
-day.items = (day.items || []).filter(x => x.id !== del.dataset.calDel);
-if (_calEditId === del.dataset.calDel) _calEditId = '';
-save(); _calRenderDay(); _calRenderMonth();
-return;
-}
-const edit = e.target.closest('[data-cal-edit]');
-if (edit) { _calNoteOpen('edit', edit.dataset.calEdit); return; }
-});
-panel.addEventListener('input', e => {
-if (e.target && e.target.id === 'calMyNote') {
-calDayOf(_calSel).my.note = e.target.value.slice(0, 120);
-save();
-}
-});
-const noteMask = document.getElementById('calNoteMask'), noteBody = document.getElementById('calNoteBody');
-const noteClose = document.getElementById('calNoteClose');
-if (noteClose) noteClose.addEventListener('click', _calNoteClose);
-if (noteMask) noteMask.addEventListener('click', e => {
-if (e.target === noteMask) { _calNoteClose(); return; }
-_calFormClick(e);
-});
-if (noteBody) noteBody.addEventListener('keydown', e => {
-if (e.key !== 'Enter' || !(e.target && e.target.classList && e.target.classList.contains('cal-ftxt'))) return;
-e.preventDefault();
-_calSaveDraft(_calNoteFor === 'new' ? 'new' : 'edit');
-});
-const setBtn = document.getElementById('calSetBtn');
-const setMask = document.getElementById('calSetMask');
-if (setBtn) setBtn.addEventListener('click', _calOpenSet);
-const setClose = document.getElementById('calSetClose');
-if (setClose) setClose.addEventListener('click', _calCloseSet);
-if (setMask) setMask.addEventListener('click', e => { if (e.target === setMask) _calCloseSet(); });
-[['calCardLoCut', 'cardMin', -1], ['calCardLoAdd', 'cardMin', 1],
-['calCardHiCut', 'cardMax', -1], ['calCardHiAdd', 'cardMax', 1],
-['calEmoCut', 'emoP', -CAL_P_STEP], ['calEmoAdd', 'emoP', CAL_P_STEP],
-['calKaoCut', 'kaoP', -CAL_P_STEP], ['calKaoAdd', 'kaoP', CAL_P_STEP]].forEach(a => {
-const el = document.getElementById(a[0]);
-if (el) el.addEventListener('click', () => _calCfgBump(a[1], a[2]));
-});
-const cfgReset = document.getElementById('calCfgReset');
-if (cfgReset) cfgReset.addEventListener('click', _calCfgReset);
-const remBanner = document.getElementById('calRemBanner');
-if (remBanner) remBanner.addEventListener('click', () => _calRemindSet('banner', calRemindCfg().banner ? 0 : 1));
-const remSys = document.getElementById('calRemSys');
-if (remSys) remSys.addEventListener('click', () => _calRemindSet('sys', calRemindCfg().sys ? 0 : 1));
-const permBtn = document.getElementById('calRemPermBtn');
-if (permBtn) permBtn.addEventListener('click', () => {
-if (typeof window.nbAskPerm === 'function') window.nbAskPerm(function () { _calRemindPermNote(); });
-});
-const scopeRow = document.getElementById('calRemScope');
-if (scopeRow) scopeRow.addEventListener('click', e => {
-const chip = e.target.closest('[data-cal-remscope]');
-if (chip) { _calRemindSet('scope', chip.dataset.calRemscope); }
-});
-const whoRow = document.getElementById('calRemWho');
-if (whoRow) whoRow.addEventListener('click', e => {
-const chip = e.target.closest('[data-cal-remwho]');
-if (!chip) return;
-const cfg = calRemindCfg();
-const ids = cfg.ids.slice();
-const i = ids.indexOf(chip.dataset.calRemwho);
-if (i >= 0) ids.splice(i, 1); else ids.push(chip.dataset.calRemwho);
-_calRemindRef().ids = ids;
-save(); _calRemindPaint();
-});
-const probCut = document.getElementById('calProbCut'), probAdd = document.getElementById('calProbAdd');
-if (probCut) probCut.addEventListener('click', () => _calRemindBump(-CAL_P_STEP));
-if (probAdd) probAdd.addEventListener('click', () => _calRemindBump(CAL_P_STEP));
-}
-function _calSaveDraft(mode) {
-const d = _calFormSync(mode);
-if (!d) return;
-const text = (d.text || '').trim();
-if (!text) { if (typeof showToast === 'function') showToast('先写一句要记的事'); return; }
-if (d.tmode !== 'none' && !d.tm) { if (typeof showToast === 'function') showToast('选个时刻，或者把时间拨回「不设」'); return; }
-if (d.tmode === 'range') {
-if (!d.tmEnd) { if (typeof showToast === 'function') showToast('时段要有结束时刻'); return; }
-if (d.tmEnd <= d.tm) { if (typeof showToast === 'function') showToast('结束要晚于开始'); return; }
-}
-const rem = _calRemOfDraft(d);
-const day = calDayOf(_calSel);
-if (mode === 'edit') {
-const it = (day.items || []).find(x => x.id === d.id);
-if (it) {
-it.text = text;
-it.tm = d.tmode === 'none' ? '' : d.tm;
-it.tmEnd = d.tmode === 'range' ? d.tmEnd : '';
-if (rem) it.rem = rem; else delete it.rem;
-it.must = (rem && rem.mode === 'must') ? 1 : 0;
-it.notified = 0;
-}
-_calEd = null; _calEditId = '';
-} else {
-const it = {
-id: 'ci' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
-kind: d.kind, text: text,
-tm: d.tmode === 'none' ? '' : d.tm,
-tmEnd: d.tmode === 'range' ? d.tmEnd : '',
-done: 0
-};
-if (rem) it.rem = rem;
-day.items.push(it);
-_calNew = _calNewDraft();
-}
-save();
-_calNoteClose();
-_calRenderDay(); _calRenderMonth();
-}
-if (typeof document !== 'undefined' && document.getElementById('calGrid')) _calBindOnce();
 'use strict';
 var _memoEditId = '';
 function _memoIdTime(id) {
@@ -15588,7 +14572,7 @@ cardDetail = dead.length
 ? `<div class="bubble card-recall-detail" data-card-detail hidden style="display:none!important">${dead.map(o => `<span class="card-recall-row">（已撤回）${escapeHTML(screenSafeText(o.s))}</span>`).join('')}</div>`
 : '';
 } else {
-body = `<div class="bubble${m.emojiBig ? ' emoji-big' : ''}">${kaomojiHTML(screenSafeText(m.text))}</div>`;
+body = `<div class="bubble${m.emojiBig ? ' emoji-big' : ''}${(m.emojiOnly && !m.emojiBig) ? ' emoji-only' : ''}">${kaomojiHTML(screenSafeText(m.text))}</div>`;
 }
 }
 if (!body) body = _cardEmptyNote();
@@ -15656,6 +14640,7 @@ const actions = `<div class="msg-actions" hidden>${copyBtn}${playBtn}${recallBtn
 const el = document.createElement('article');
 el.className = 'message ' + (m.from === 'me' ? 'mine' : '');
 el.dataset.id = m.id;
+el.setAttribute('tabindex', '0');
 const _ts = _msgTsOf(m);
 if (_ts) el.dataset.ts = String(_ts);
 const miniP = m.from !== 'me' && m.sender && typeof _isGroupChat === 'function' && _isGroupChat() && typeof _memberAvatarHTML === 'function' ? _memberAvatarHTML(m.sender, 'mini-avatar', true) : miniPartner;
@@ -16319,7 +15304,7 @@ return { freq: freq, gapMs: Math.min(600, Math.max(1, Math.round(raw))) * 60000 
 }
 function _msgTsOf(m) {
 if (!m || !m.time) return 0;
-const t = new Date(String(m.date || '').replace(/-/g, '/') + ' ' + m.time).getTime();
+const t = localDateTimeMs(m.date || '', m.time);
 return isFinite(t) ? t : 0;
 }
 function _applyTimeFreq(fromIdx) {
@@ -16414,10 +15399,23 @@ if (md !== lastDate) { frag.appendChild(_buildDaySeparator(m.date || '')); lastD
 frag.appendChild(_markMsgIdx(_buildMessageHTML(m, miniImg, miniMine, miniPartner), i));
 }
 const _ftFrom = list.children.length;
+const _prevMsgCount = _lastMsgCount;
 const _added = Array.from(frag.children);
 _ftSkipMo = true;
 list.appendChild(frag);
 _lastMsgCount = end;
+if (!_searchQuery && typeof a11ySay === 'function') {
+try {
+const _newMsgs = data.messages.slice(_prevMsgCount, end).filter(x => x && x.from === 'partner');
+const _lm = _newMsgs[_newMsgs.length - 1];
+if (_lm) {
+const _who = (typeof chatPartnerName === 'function' && chatPartnerName()) || '';
+const _tx = String(_lm.text || '').trim();
+const _body = _tx ? _tx.slice(0, 80) : ((_lm.sticker || _lm.img || _lm.imgSrc) ? '发来一张图' : '发来一条消息');
+a11ySay(_who ? (_who + '：' + _body) : _body);
+}
+} catch (eSay) {}
+}
 _applyTimeFreq(_ftFrom);
 _trimTopToCap();
 initLazyImages(list, _added);
@@ -16701,14 +15699,16 @@ $('#myAvatarButton').innerHTML = avatarHTML(chatMyAvatar(), firstChar(chatMyName
 const _nameEl = $('#nameInput');
 if (_nameEl) {
 const _memScopeName = (typeof _mateScopeOn === 'function') && _mateScopeOn() && _cp && _cp.id;
+if (!inputBusy(_nameEl)) {
 _nameEl.value = _memScopeName
 ? ((typeof groupNickOf === 'function' ? groupNickOf(data.activeChat, _mateScope) : '') || chatNameOf(_cp) || '')
 : (chatNameOf(_cp) || '');
+}
 _nameEl.placeholder = _cpGroup ? '群名' : (_memScopeName ? '群里的名字' : '名字');
 _nameEl.setAttribute('aria-label', _cpGroup ? '群名' : (_memScopeName ? 'TA 在这个群里的名字' : 'TA 的名字'));
 }
 if (typeof fitMateName === 'function') setTimeout(fitMateName, 0);
-const _fx = $('#fixedNameInput'); if (_fx) _fx.value = (typeof _cp.fixedName === 'string') ? _cp.fixedName : '';
+const _fx = $('#fixedNameInput'); if (_fx && !inputBusy(_fx)) _fx.value = (typeof _cp.fixedName === 'string') ? _cp.fixedName : '';
 const _gRow = $('#mateGenderRow');
 if (_gRow) _gRow.hidden = !_cp || !_cp.id || _cpGroup;
 const _gBox = $('#mateGenderChips');
@@ -16720,12 +15720,12 @@ b.classList.toggle('active', on);
 b.setAttribute('aria-pressed', on ? 'true' : 'false');
 });
 }
-$('#myNameInput').value = chatMyName();
+{ const _mn = $('#myNameInput'); if (_mn && !inputBusy(_mn)) _mn.value = chatMyName(); }
 const _mCap = $('#mateMineCap');
 if (_mCap) _mCap.textContent = (_mRow && _mRow.kind === 'group') ? '我的形象 · 只在本群生效' : '我的形象 · 只在这一位这里生效';
 const _vt = (typeof _mateVoiceTarget === 'function') ? _mateVoiceTarget() : { obj: _cp, following: false, mem: false };
 const _vo = _vt.obj || _cp;
-const _mxt = $('#mxContactTimbre'); if (_mxt) _mxt.value = (typeof _vo.mmTimbre === 'string') ? _vo.mmTimbre : '';
+const _mxt = $('#mxContactTimbre'); if (_mxt && !inputBusy(_mxt)) _mxt.value = (typeof _vo.mmTimbre === 'string') ? _vo.mmTimbre : '';
 const _mxsb = $('#mxSpeakBtn'); if (_mxsb) _mxsb.checked = _vo.mmSpeakBtn !== false;
 const _mxts = $('#mxTtsCards'); if (_mxts) _mxts.checked = _vo.mmTtsCards !== false;
 const _vinRow = $('#mateVoiceIndRow'); if (_vinRow) _vinRow.hidden = !_vt.mem;
@@ -16755,7 +15755,8 @@ _setNum('#pyProb', bh.pyProb); _setNum('#pyMin', bh.pyMin); _setNum('#pyMax', bh
 _setChk('#pyPunctEnabled', bh.pyPunctEnabled);
 _setChk('#csNormal', bh.csNormal); _setChk('#csTriggerName', bh.csTriggerName);
 _setNum('#touchProb', bh.touchProb); _setNum('#stickerProb', bh.stickerProb);
-_setNum('#emojiProb', bh.emojiProb); _setNum('#kaomojiProb', bh.kaomojiProb);
+_setNum('#emojiProb', bh.emojiProb); _setNum('#emojiBigProb', bh.emojiBigProb); _setNum('#kaomojiProb', bh.kaomojiProb);
+{ const _ebm = $('#emojiBigMode'); if (_ebm) _ebm.value = String([1, 2].indexOf(Number(bh.emojiBigMode)) >= 0 ? Number(bh.emojiBigMode) : 0); }
 _setNum('#imageProb', bh.imageProb); _setNum('#voiceProb', bh.voiceProb);
 _setNum('#quoteProb', bh.quoteProb); _setNum('#rcProb', bh.rcProb); _setNum('#rcRefix', bh.rcRefix);
 const _asb = (typeof mateAsTarget === 'function') ? mateAsTarget().book : bh;
@@ -16787,6 +15788,7 @@ if (typeof renderUnderstandCard === 'function') { try { renderUnderstandCard(); 
 if (typeof renderWishBackCard === 'function') { try { renderWishBackCard(); } catch (e) {} }
 _setChk('#recallEnable', !bh.recallEnabled);
 _setChk('#delMsgOn', data.delMsgOn === true);
+if (typeof renderFoldSummaries === 'function') { try { renderFoldSummaries(); } catch (e0) {} }
 const _fsRow = $('#floatScopeRow');
 if (_fsRow) _fsRow.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', c.dataset.v === (data.floatScope || 'chat')));
 if (typeof callFloatFM === 'function') {
@@ -16826,7 +15828,6 @@ if (typeof renderMateCollect === 'function') renderMateCollect();
 if (typeof renderMateCjCard === 'function') renderMateCjCard();
 renderGameSfx();
 if (typeof renderTapSfx === 'function') renderTapSfx();
-if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 }
 function avatarShapeOf(scope) {
 if (scope === 'moments') return data.momentsAvatarShape || 'circle';
@@ -16847,15 +15848,17 @@ if (dateStr instanceof Date) {
 return isNaN(dateStr.getTime()) ? 'raw:' : dateStr.getFullYear() + '/' + (dateStr.getMonth() + 1) + '/' + dateStr.getDate();
 }
 const raw = String(dateStr || '').trim();
-const d = new Date(raw.replace(/[年月]/g, '/').replace(/日/g, '').replace(/-/g, '/'));
-if (isNaN(d.getTime())) return 'raw:' + raw;
+const ts = localDateTimeMs(raw);
+if (!Number.isFinite(ts)) return 'raw:' + raw;
+const d = new Date(ts);
 return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
 }
 function formatDateLabel(dateStr) {
 const key = d => d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
 const raw = String(dateStr || '').trim();
-const d = new Date(raw.replace(/-/g, '/'));
-if (isNaN(d.getTime())) return raw;
+const ts = localDateTimeMs(raw);
+if (!Number.isFinite(ts)) return raw;
+const d = new Date(ts);
 const now = new Date();
 const k = key(d);
 if (k === key(now)) return '今天';
@@ -17547,7 +16550,8 @@ if (nHit) {
 const kOf = n => {
 const h = hits[n], g = h.g;
 if (h.self) return _sysOwnRowHTML(h.gi, g, h.self, h.cidx);
-return _cardItemHTML(h.gi, h.ci, g.cards[h.ci], `${h.gi}:${h.ci}`, false, h.src, g.name, null, presetOnly ? true : !!g.preset, q);
+const _sb = batch && !g.preset ? true : false;
+return _cardItemHTML(h.gi, h.ci, g.cards[h.ci], `${h.gi}:${h.ci}`, _sb, h.src, g.name, null, presetOnly ? true : !!g.preset, q);
 };
 pending = { count: nHit, at: kOf };
 }
@@ -17655,7 +16659,7 @@ const addAllHtml = (!sel && !batch && !presetOnly)
 : '';
 const _smOff = document.getElementById('cardsSearchMeta');
 if (_smOff && !searching) _smOff.hidden = true;
-const _batchToggleHtml = (!presetOnly && !searching)
+const _batchToggleHtml = (!presetOnly)
 ? `<button type="button" class="cards-select-btn${batch ? ' on' : ''}" data-cards-batch-toggle>${batch ? '退出批量' : '选择'}</button>`
 : '';
 const deckHtml = presetOnly ? '' : `<div class="cards-filterbar">${_batchToggleHtml}${scopesHtml}${_whoBarHtml}</div>`;
@@ -17687,7 +16691,7 @@ root.innerHTML = presetOnly
 ? (_presetSpecial && !searching
 ? _sysCatHtml
 : `${_sysCatHtml}${searching ? listHtml : chipsHtml + listHtml + _sysOwnHtml}`)
-: searching ? `${scopesHtml}${listHtml}`
+: searching ? `${deckHtml}${scopesHtml}${listHtml}`
 : `${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${evHintHtml}${chipsHtml}${listHtml}${addAllHtml}`;
 if (!presetOnly) {
 const _te = root.querySelector('.cards-tabs');
@@ -18124,7 +17128,7 @@ return can[Math.floor(Math.random() * can.length)];
 }
 const GBH_KEYS = [
 'rnProb', 'strayProb', 'referProb', 'meantProb', 'rsMin', 'rsMax', 'replyMin', 'replyMax',
-'pyProb', 'pyMin', 'pyMax', 'tsMin', 'tsMax', 'touchProb', 'stickerProb', 'emojiProb',
+'pyProb', 'pyMin', 'pyMax', 'tsMin', 'tsMax', 'touchProb', 'stickerProb', 'emojiProb', 'emojiBigProb', 'emojiBigMode',
 'kaomojiProb', 'imageProb', 'voiceProb', 'quoteProb', 'rcProb', 'rcRefix',
 'rnOn', 'strayOn', 'rnByState', 'pyEnabled', 'pyPunctEnabled', 'csNormal', 'csTriggerName',
 'tsEnabled', 'recallEnabled',
@@ -18134,7 +17138,7 @@ const GBH_RANGE = {
 rnProb: [0, 100], strayProb: [0, 100], referProb: [0, 100], meantProb: [0, 100],
 rsMin: [1, 3600], rsMax: [1, 3600], replyMin: [1, 10], replyMax: [1, 10],
 pyProb: [0, 100], pyMin: [1, 20], pyMax: [1, 20], tsMin: [1, 10], tsMax: [1, 10],
-touchProb: [0, 100], stickerProb: [0, 100], emojiProb: [0, 100], kaomojiProb: [0, 100],
+touchProb: [0, 100], stickerProb: [0, 100], emojiProb: [0, 100], emojiBigProb: [0, 100], emojiBigMode: [0, 2], kaomojiProb: [0, 100],
 imageProb: [0, 100], voiceProb: [0, 100], quoteProb: [0, 100], rcProb: [0, 100], rcRefix: [0, 100]
 };
 const GBH_BOOLS = [
@@ -18375,7 +17379,7 @@ const ch = (data.chats && data.chats[c.id]) || {};
 const msgs = ch.msgs || [];
 const m = msgs[msgs.length - 1];
 if (!m) return 0;
-const t = new Date(`${m.date || ''} ${m.time || ''}`).getTime();
+const t = localDateTimeMs(m.date || '', m.time || '');
 return isFinite(t) ? t : 0;
 }
 function _msgLineText(m) {
@@ -18415,7 +17419,7 @@ const y = +p[1], mo = +p[2], d = +p[3];
 const now = new Date();
 const diff = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate())
 - new Date(y, mo - 1, d)) / 86400000);
-if (diff === 0) return m.time || '刚刚';
+if (diff === 0) return String(m.time || '').replace(/^(\d{1,2}:\d{2}):\d{2}$/, '$1') || '刚刚';
 if (diff === 1) return '昨天';
 return y === now.getFullYear() ? `${mo}月${d}日` : `${y}年${mo}月${d}日`;
 }
@@ -18446,7 +17450,7 @@ const silentTag = (typeof chatSilentOn === 'function' && chatSilentOn(c.id))
 const av = c.kind === 'group'
 ? `<span class="avatar chat-row-avatar">${groupAvatarHTML(c)}</span>`
 : `<span class="avatar chat-row-avatar">${avatarHTML(chatAvatarOf(c))}</span>`;
-return `<div class="chat-row${c.pin ? ' chat-row-pinned' : ''}${c.archived ? ' chat-row-archived' : ''}" data-chat="${escapeHTML(c.id)}">${av}<div class="chat-row-main"><div class="chat-row-top"><b>${escapeHTML(chatNameOf(c))}</b>${c.pin ? '<span class="chat-pin-tag">置顶</span>' : ''}${silentTag}<span class="chat-row-time">${escapeHTML(pv.time)}</span></div><div class="chat-row-preview">${escapeHTML(pv.text)}</div></div>${badge}</div>`;
+return `<div class="chat-row${c.pin ? ' chat-row-pinned' : ''}${c.archived ? ' chat-row-archived' : ''}" data-chat="${escapeHTML(c.id)}" role="button" tabindex="0">${av}<div class="chat-row-main"><div class="chat-row-top"><b>${escapeHTML(chatNameOf(c))}</b>${c.pin ? '<span class="chat-pin-tag">置顶</span>' : ''}${silentTag}<span class="chat-row-time">${escapeHTML(pv.time)}</span></div><div class="chat-row-preview">${escapeHTML(pv.text)}</div></div>${badge}</div>`;
 }
 function renderChatsList() {
 try { window.__ltTag && window.__ltTag('首页会话列表'); } catch (e0) {}
@@ -19608,6 +18612,14 @@ if (!row) return;
 e.preventDefault();
 _askDeleteChat(row.dataset.chat);
 });
+_chatsList.addEventListener('keydown', e => {
+const row = e.target && e.target.closest ? e.target.closest('.chat-row') : null;
+if (!row) return;
+if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+e.preventDefault();
+_askDeleteChat(row.dataset.chat);
+}
+});
 }
 const _soloPeekBox = $('#soloPeek');
 if (_soloPeekBox) _soloPeekBox.addEventListener('click', () => {
@@ -20003,11 +19015,15 @@ const open = document.querySelector('.msg-actions:not([hidden])');
 if (open) { open.hidden = true; open.closest('.message').classList.remove('show-actions'); }
 activeMsg = null;
 }
-function openMsgActions(el) {
+function openMsgActions(el, fromKb) {
 closeMsgActions();
 const act = el.querySelector('.msg-actions');
 if (act) {
 act.hidden = false; el.classList.add('show-actions'); activeMsg = el;
+if (fromKb) {
+const fb = act.querySelector('button');
+if (fb) { try { fb.focus({ preventScroll: true }); } catch (e) { try { fb.focus(); } catch (e2) {} } }
+}
 }
 }
 function pressDown(e) {
@@ -20026,6 +19042,12 @@ clearTimeout(pressTimer);
 pressedMsg = null;
 }
 function _rand(p) { return (Math.random() * 100) < (p === undefined ? 0 : p); }
+function _emojiBigNow(bh) {
+const mode = Math.round(Number(bh && bh.emojiBigMode) || 0);
+if (mode === 1) return true;
+if (mode === 2) return false;
+return _rand(bh && bh.emojiBigProb);
+}
 function _categoryCardBooks(cat, chatId, speakerName) {
 const out = { preset: [], public: [], own: [] };
 data.groups.forEach(g => {
@@ -21171,7 +20193,8 @@ const P = cache[who] || (cache[who] = _speakerPool(origin, who));
 const k = (!multi && kindOk('voice') && _rand(_voiceChance(bh, P.voices.length, _ttsCount(P)))) ? 'voice'
 : (!multi && kindOk('image') && P.images.length && _rand(bh.imageProb)) ? 'image'
 : (!multi && kindOk('sticker') && P.stickers.length && _rand(bh.stickerProb)) ? 'sticker'
-: (!multi && kindOk('poke') && _rand(bh.touchProb)) ? 'poke' : 'text';
+: (!multi && kindOk('poke') && _rand(bh.touchProb)) ? 'poke'
+: (!multi && kindOk('emoji') && P.emojis.length && _rand(bh.emojiProb)) ? 'emoji' : 'text';
 kinds.push(k);
 senders.push(who);
 pools.push(P);
@@ -21231,11 +20254,14 @@ _attachSticker(msg, kind === 'image' ? images : stickers, bh);
 if (bh.tsEnabled && mainCards.length) {
 let t = _pickMainCard(P, originChat, who);
 const suf = [];
-if (_rand(bh.emojiProb) && emojis.length) suf.push(emojis[Math.floor(Math.random() * emojis.length)]);
 if (_rand(bh.kaomojiProb) && kaomos.length) suf.push(kaomos[Math.floor(Math.random() * kaomos.length)]);
 if (suf.length) t = t + ' ' + suf.join(' ');
 msg.text = t;
 }
+} else if (kind === 'emoji' && emojis.length) {
+const emo = emojis[Math.floor(Math.random() * emojis.length)];
+msg = { id: nextId(), from: 'partner', text: emo, emojiOnly: 1, unread: true };
+if (_emojiBigNow(bh)) msg.emojiBig = 1;
 } else if (kind === 'poke') {
 const base = pokes.length ? pokes[Math.floor(Math.random() * pokes.length)] : '拍了拍我';
 const _pkCfg = (typeof _pokeFmtCfg === 'function') ? _pokeFmtCfg() : { fmt: 'std', tpl: '' };
@@ -21258,7 +20284,6 @@ text = pyJoinCards(parts, bh);
 text = _pickMainCard(P, originChat, who);
 }
 const suf = [];
-if (_rand(bh.emojiProb) && emojis.length) suf.push(emojis[Math.floor(Math.random() * emojis.length)]);
 if (_rand(bh.kaomojiProb) && kaomos.length) suf.push(kaomos[Math.floor(Math.random() * kaomos.length)]);
 if (suf.length) text = text + ' ' + suf.join(' ');
 msg = { id: nextId(), from: 'partner', text, unread: true };
@@ -21621,6 +20646,7 @@ roll = roll || _rand;
 if ((p.voices || p.tts) && roll(_voiceChance(bh, p.voices, p.tts))) return 'voice';
 if (p.images && roll(bh.imageProb)) return 'image';
 if (p.stickers && roll(bh.stickerProb)) return 'sticker';
+if (p.emojis && roll(bh.emojiProb)) return 'emoji';
 if (p.main) return 'text';
 return 'none';
 }
@@ -21713,12 +20739,13 @@ const _vcOk = k => !_vcNow || (typeof vcKindOn !== 'function') || vcKindOn(cid, 
 const stickers = _vcOk('sticker') ? P.stickers : [];
 const images = _vcOk('image') ? P.images : [];
 const voices = _vcOk('voice') ? P.voices : [];
+const emojis = P.emojis || [];
 const favMsgs = (!isGrp && !((typeof vcCardNarrow === 'function') && vcCardNarrow(cid))) ? _maybeFavEchoMsgs(cid) : [];
-if (!mainCards.length && !stickers.length && !images.length && !voices.length && !favMsgs.length) return;
+if (!mainCards.length && !stickers.length && !images.length && !voices.length && !emojis.length && !favMsgs.length) return;
 const _cLo = Math.max(1, Math.round(Number(bh.asCountMin) || defaults.behavior.asCountMin));
 const _cHi = Math.max(_cLo, Math.round(Number(bh.asCountMax) || defaults.behavior.asCountMax));
 const n = Math.max(1, Math.min(10, _ri(_cLo, _cHi)));
-const _asShapes = { voices: voices.length, images: images.length, stickers: stickers.length, main: mainCards.length, tts: _vcOk('voice') ? _ttsCount(P) : 0 };
+const _asShapes = { voices: voices.length, images: images.length, stickers: stickers.length, emojis: emojis.length, main: mainCards.length, tts: _vcOk('voice') ? _ttsCount(P) : 0 };
 const msgs = [];
 for (let i = 0; i < n; i++) {
 let msg = null;
@@ -21737,6 +20764,10 @@ _ttsVoiceFor(msg, pick.owner || P.ttsOwner);
 msg = { id: nextId(), from: 'partner', text: '[表情包]', unread: true };
 _attachSticker(msg, _kind === 'image' ? images : stickers, bh);
 if (bh.tsEnabled && mainCards.length) msg.text = _pickMainCard(P, to, speaker);
+} else if (_kind === 'emoji') {
+const emo = emojis[Math.floor(Math.random() * emojis.length)];
+msg = { id: nextId(), from: 'partner', text: emo, emojiOnly: 1, unread: true };
+if (_emojiBigNow(bh)) msg.emojiBig = 1;
 } else if (_kind === 'text') {
 msg = { id: nextId(), from: 'partner', text: _pickMainCard(P, to, speaker), unread: true };
 if (bh.tsEnabled && images.length && _rand(bh.imageProb)) _attachSticker(msg, images, bh);
@@ -21865,11 +20896,16 @@ if (_selMode) return;
 if (typeof featOff === 'function' && featOff('calendar')) { if (typeof showView === 'function') showView('calendar'); return; }
 const calId = calcard.getAttribute('data-cal-card');
 const cm = (data.messages || []).find(x => String(x.id) === String(calId));
-if (cm && cm.cal && typeof calJumpToDay === 'function') {
+if (cm && cm.cal) {
+const _calClickGo = function () {
+if (typeof calJumpToDay !== 'function') return false;
 const cd = new Date(cm.cal.at || Date.now());
 if (!isNaN(cd.getTime())) {
 calJumpToDay(cd.getFullYear() + '-' + String(cd.getMonth() + 1).padStart(2, '0') + '-' + String(cd.getDate()).padStart(2, '0'));
 }
+return true;
+};
+if (!_calClickGo() && typeof ensureChunk === 'function') ensureChunk('calendar').then(_calClickGo);
 }
 return;
 }
@@ -21885,7 +20921,23 @@ if (!el) return;
 if (_selMode) { e.preventDefault(); return; }
 if (e.target.closest('.mini-avatar')) { e.preventDefault(); return; }
 e.preventDefault();
-openMsgActions(el);
+openMsgActions(el, e.target === el && e.detail === 0);
+});
+msgList.addEventListener('keydown', e => {
+if (e.target && e.target.closest && e.target.closest('.msg-actions button')) return;
+const el = e.target && e.target.closest ? e.target.closest('.message') : null;
+if (!el || _selMode) return;
+if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10') || (e.target === el && (e.key === 'Enter' || e.key === ' '))) {
+e.preventDefault();
+openMsgActions(el, true);
+}
+});
+document.addEventListener('keydown', e => {
+if (e.key === 'Escape' && activeMsg) {
+const m = activeMsg;
+closeMsgActions();
+if (m && m.focus) { try { m.focus({ preventScroll: true }); } catch (e2) {} }
+}
 });
 let _pokePress = null;
 let _pokeSuppressClick = false;
@@ -22248,7 +21300,7 @@ if (!data.activeChat) return;
 if (mode === 'delete' && !data.delMsgOn) { showToast('删除消息在设置里开启后才能用'); closeMsgActions(); return; }
 if (mode === 'collect' && typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); closeMsgActions(); return; }
 closeMsgActions();
-try { const ae = document.activeElement; if (ae && ae.id === 'messageInput') ae.blur(); } catch (e) {}
+try { const _mi = document.getElementById('messageInput'); if (inputBusy(_mi)) _mi.blur(); } catch (e) {}
 if (typeof closeStickerDrawer === 'function') closeStickerDrawer();
 _selMode = mode; _selIds.clear();
 const d = _selDom();
@@ -23673,7 +22725,11 @@ if (!keepPanes) _stPaneClear();
 else if (root.__stKey) _stPaneSave(root, root.__stKey);
 _stGridToken++;
 _stViewCards = [];
-tabs.forEach(b => b.classList.toggle('active', b.dataset.stickerTab === _stab));
+tabs.forEach(b => {
+const _on = b.dataset.stickerTab === _stab;
+b.classList.toggle('active', _on);
+b.setAttribute('aria-selected', _on ? 'true' : 'false');
+});
 const tabPublic = $('#stickerTabs [data-sticker-tab="public"]');
 const tabPartner = $('#stickerTabs [data-sticker-tab="partner"]');
 const tabMine = $('#stickerTabs [data-sticker-tab="mine"]');
@@ -23704,7 +22760,7 @@ const bar = $('#stickerGroups');
 if (bar) {
 bar.innerHTML = groups.map(g => `<button type="button" class="sticker-g-chip${g.key === _sgCur[_stab] ? ' sel' : ''}" data-sgroup="${escapeHTML(g.key)}">${escapeHTML(g.label)}<i>${g.cards.length}</i></button>`).join('')
 + (_stab === 'mine' ? '<button type="button" class="sticker-g-chip sticker-g-add" id="stickerGroupAdd">＋ 分组</button>' : '');
-bar.hidden = !groups.length && _stab !== 'mine';
+bar.hidden = _stab !== 'mine' && groups.length <= 1;
 bar.scrollLeft = _stGScrollGet();
 }
 const batchBar = $('#stickerBatch');
@@ -23801,7 +22857,7 @@ return `<button type="button" class="sticker-text-mode st-mode-chip sticker-big$
 const secActs = (modeBtn || bigBtn) ? `<span class="st-sec-acts">${modeBtn}${bigBtn}</span>` : '';
 root.innerHTML = unboundHtml
 + `<div class="st-sec${secActs ? ' st-sec-mode' : ''}"><span class="st-sec-t">${escapeHTML(cur.label)} · ${cur.cards.length} 条</span>${secActs}</div>`
-+ `<div class="sticker-txt-grid${_sBatch ? ' batch' : ''}">${cur.cards.map((t, i) => {
++ `<div class="sticker-txt-grid${_sBatch ? ' batch' : ''}${_scat === 'emoji' ? ' is-emoji' : ''}">${cur.cards.map((t, i) => {
         const k = _stMineTextKey(cur.key, i);
         return `<button type="button" class="sticker-txt${_sSel.has(k) ? ' sel' : ''}" data-skey="${escapeHTML(k)}" data-stxt="${escapeHTML(t)}">${escapeHTML(t)}</button>`;
       }).join('')}</div>`;
@@ -24375,7 +23431,7 @@ if (onOne) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-
 const row = $('#pokeFmtTplRow');
 if (row) row.hidden = cfg.fmt !== 'tpl';
 const inp = $('#pokeFmtTpl');
-if (inp && document.activeElement !== inp) inp.value = String((typeof data !== 'undefined' && data && data.pokeTpl) || '');
+if (inp && !inputBusy(inp)) inp.value = String((typeof data !== 'undefined' && data && data.pokeTpl) || '');
 }
 function closePokePanel() { $('#pokeMask').hidden = true; _panelSyncChrome(''); }
 function _sendPoke(action) {
@@ -34134,7 +33190,7 @@ const a = aidvCfg();
 const on = _aidvEl('aidvOn');
 if (on) on.checked = a.on;
 const def = _aidvEl('aidvInstrDef');
-if (def && document.activeElement !== def) def.value = a.instruction || '';
+if (def && !inputBusy(def)) def.value = a.instruction || '';
 const defNote = _aidvEl('aidvInstrDefNote');
 if (defNote) defNote.textContent = (a.instruction || '').length + ' / ' + AIDV_INSTR_MAX + ' 字' + (a.instruction ? '' : '（空＝用出厂那份）');
 const cid = _aidvWhoOf();
@@ -34150,7 +33206,7 @@ const ownCk = _aidvEl('aidvInstrOwn');
 if (ownCk) ownCk.checked = own;
 const box = _aidvEl('aidvInstr');
 if (box) {
-if (document.activeElement !== box) box.value = own ? (book.instruction || '') : '';
+if (!inputBusy(box)) box.value = own ? (book.instruction || '') : '';
 box.readOnly = !own;
 box.classList.toggle('is-inh', !own);
 box.placeholder = own ? '留空＝跟全站那份走' : '这一位跟全站那份走：勾上上面那枚才能单独改';
@@ -34170,8 +33226,8 @@ const pta = _aidvEl('aidvPersonaTa'), hta = _aidvEl('aidvHabitTa');
 if (pta || hta) {
 const p = aidvPersonaOf(cid);
 const lock = !cid || p.group;
-if (pta && document.activeElement !== pta) { pta.value = lock ? '' : p.persona; pta.readOnly = lock; pta.classList.toggle('is-inh', lock); }
-if (hta && document.activeElement !== hta) { hta.value = lock ? '' : p.habit; hta.readOnly = lock; hta.classList.toggle('is-inh', lock); }
+if (pta && !inputBusy(pta)) { pta.value = lock ? '' : p.persona; pta.readOnly = lock; pta.classList.toggle('is-inh', lock); }
+if (hta && !inputBusy(hta)) { hta.value = lock ? '' : p.habit; hta.readOnly = lock; hta.classList.toggle('is-inh', lock); }
 const pn = _aidvEl('aidvPersonaNote');
 if (pn) pn.textContent = !cid ? '还没有联系人：先去首页建一位。'
 : (p.group ? '这一群按成员名单读（名单在【帮写字卡 → 人设】里改），这两格不生效。'
@@ -34652,7 +33708,6 @@ db.onclose = function () { if (_keepDbP === p) _keepDbP = null; };
 });
 return p;
 }
-function _idbErrSafe(x) { try { return x && x.error ? x.error : null; } catch (e) { return null; } }
 function _keepReq(mode, build) {
 return _keepDb().then(function (db) {
 return new Promise(function (resolve, reject) {
@@ -37802,7 +36857,7 @@ var c = tapSfxCfg();
 var on = $('#tapSfxOn');
 if (on) on.checked = !!c.on;
 var vol = $('#tapSfxVol');
-if (vol && document.activeElement !== vol) vol.value = c.vol;
+if (vol && !inputBusy(vol)) vol.value = c.vol;
 var chips = $('#tapSfxPresets');
 if (chips) {
 var act = tapSfxActive();
@@ -39461,6 +38516,20 @@ return true;
 }
 function showView(name) {
 try { window.__ltTag && window.__ltTag('切页'); } catch (e0) {}
+if (typeof data === 'undefined' || !data) {
+if (window.__bootDataReady) {
+if (typeof showToast === 'function') showToast('数据没能读出来，刷新页面重试一次', 3200);
+return;
+}
+try {
+document.addEventListener('ordinal-data-ready', function _showViewOnce() {
+document.removeEventListener('ordinal-data-ready', _showViewOnce);
+if (typeof data !== 'undefined' && data && typeof showView === 'function') showView(name);
+}, { once: true });
+} catch (e0) {}
+if (typeof showToast === 'function') showToast('数据还在载入，稍等一下', 2200);
+return;
+}
 if (typeof featOff === 'function' && featOff(name)) {
 if (typeof showToast === 'function') showToast('这个功能已经关闭了——在「更多 → 功能管理」里打开（更多 → 数据 → 功能管理 也有）', 4200);
 return;
@@ -39515,8 +38584,24 @@ const _tabShow = _tabKey;
 $$('[data-view]').forEach(b => {
 if (b.id === 'backChatsBtn' || b.id === 'topbarTitle') return;
 b.classList.toggle('active', b.dataset.view === _tabShow);
+if (b.closest && b.closest('#mainTabbar')) {
+if (b.dataset.view === _tabShow) b.setAttribute('aria-current', 'page');
+else b.removeAttribute('aria-current');
+}
 });
 document.body.dataset.view = name;
+try {
+const _av = document.getElementById(actual);
+const _ae = document.activeElement;
+const _inDialog = !!(_ae && _ae.closest && _ae.closest('[role="dialog"],[id$="Mask"],.fs-sheet-mask,.sheet-mask,.bk-mask,.up-mask,.upd-mask'));
+const _inNew = !!(_av && _ae && _av.contains(_ae));
+if (_av && !_inNew && !_inDialog) {
+if (!_av.hasAttribute('tabindex')) _av.setAttribute('tabindex', '-1');
+_av.focus({ preventScroll: true });
+}
+} catch (eA) {}
+try { if (typeof _a11ySync === 'function') _a11ySync(); if (typeof _a11ySyncTabs === 'function') _a11ySyncTabs(); } catch (eA) {}
+setTimeout(function () { try { if (typeof _a11ySyncTabs === 'function') _a11ySyncTabs(); } catch (eA2) {} }, 160);
 try {
 document.body.dataset.apDeskrest = ((((data && data.appearance) || {}).deskBgRest === true) && name && DESK_PAGES.indexOf(name) < 0) ? 'on' : 'off';
 } catch (e0) {}
@@ -39563,7 +38648,13 @@ if (typeof updateChatHeadSlot === 'function') updateChatHeadSlot();
 if (typeof renderChatEmptyBar === 'function') renderChatEmptyBar();
 const ch = data.chats && data.chats[data.activeChat];
 if (ch && ch.unread) { ch.unread = 0; save(); }
-if (typeof calMaybeGreet === 'function' && data.activeChat) calMaybeGreet(data.activeChat);
+if (data.activeChat) {
+const _greetCid = data.activeChat;
+if (typeof calMaybeGreet === 'function') calMaybeGreet(_greetCid);
+else if (typeof ensureChunk === 'function') ensureChunk('calendar').then(function () {
+if (typeof calMaybeGreet === 'function' && _greetCid) calMaybeGreet(_greetCid);
+});
+}
 if (typeof mbMaybePushOpen === 'function') { try { mbMaybePushOpen(data.activeChat); } catch (e) {} }
 if (typeof dressDailyTick === 'function' && data.activeChat) dressDailyTick(data.activeChat);
 if (prevView !== 'chat' && CHAT_SUB_VIEWS.indexOf(prevView) < 0) {
@@ -39677,6 +38768,7 @@ const tt = $('#topbarTitleText');
 const cht = $('#chatHeadNameText');
 const finalName = topbarName(name);
 if (tt) tt.textContent = finalName;
+try { document.title = finalName ? (finalName + ' · 言字卡') : '言字卡'; } catch (e0) {}
 if (cht) {
 const _nm = (name === 'chat') ? chatPartnerName() : '';
 if (cht.textContent !== _nm) {
@@ -40209,6 +39301,8 @@ bh.csTriggerName = $('#csTriggerName').checked;
 bh.touchProb = num('#touchProb', 0, 100);
 bh.stickerProb = num('#stickerProb', 0, 100);
 bh.emojiProb = num('#emojiProb', 0, 100);
+bh.emojiBigProb = num('#emojiBigProb', 0, 100);
+if (has('#emojiBigMode')) bh.emojiBigMode = Math.max(0, Math.min(2, Math.round(Number($('#emojiBigMode').value) || 0)));
 bh.kaomojiProb = num('#kaomojiProb', 0, 100);
 bh.imageProb = num('#imageProb', 0, 100);
 bh.voiceProb = num('#voiceProb', 0, 100);
@@ -40264,7 +39358,7 @@ if (typeof rescheduleActiveSend === 'function') rescheduleActiveSend(_as.cid);
 if (typeof _syncBatchBtn === 'function') _syncBatchBtn();
 if (typeof _syncVoiceBtn === 'function') _syncVoiceBtn();
 if (typeof _syncVideoBtn === 'function') _syncVideoBtn();
-renderProfile();
+try { renderProfile(); } catch (eRp) {}
 return (_mem ? _replyChanged : (JSON.stringify(bh) !== _bhBefore)) || JSON.stringify(_as.book) !== _asBefore
 || (!_mem && !!data.batchSend !== _batchBefore) || (!_mem && (data.voiceSend === true) !== _voiceBefore)
 || (!_mem && (data.videoSend === true) !== _videoBefore);
@@ -40363,8 +39457,9 @@ const queue = e => {
 if (containerSel === '#mateCallCard' && e && e.target && e.target.closest && e.target.closest('#callLookView')) return;
 clearTimeout(timer);
 timer = setTimeout(async () => {
-const changed = await saveFn();
-if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+let changed = false;
+try { changed = await saveFn(); } catch (eSv) {}
+if (typeof renderFoldSummaries === 'function') { try { renderFoldSummaries(); } catch (eFs) {} }
 if (changed) autoSaveToast(savedText);
 }, 400);
 };
@@ -40415,7 +39510,7 @@ function renderTopicWillCard() {
 if (typeof data === 'undefined' || !data) return;
 const tw = data.topicWill || {};
 const onEl = $('#topicWillOn'); if (onEl) onEl.checked = tw.on !== false;
-const prEl = $('#topicWillProb'); if (prEl) prEl.value = String(_twNum(tw.prob, 8));
+const prEl = $('#topicWillProb'); if (prEl && !inputBusy(prEl)) prEl.value = String(_twNum(tw.prob, 8));
 const scope = tw.scope === 'ids' ? 'ids' : 'all';
 const group = (tw.group === 'all' || tw.group === 'each') ? tw.group : 'reply';
 document.querySelectorAll('#twScopeRow [data-tw-scope]').forEach(c => c.classList.toggle('active', c.dataset.twScope === scope));
@@ -40475,7 +39570,7 @@ function renderReplySatCard() {
 if (typeof data === 'undefined' || !data) return;
 const rs = data.replySat || {};
 const onEl = $('#replySatOn'); if (onEl) onEl.checked = rs.on !== false;
-const prEl = $('#replySatProb'); if (prEl) prEl.value = String(_twNum(rs.prob, 8));
+const prEl = $('#replySatProb'); if (prEl && !inputBusy(prEl)) prEl.value = String(_twNum(rs.prob, 8));
 const group = (rs.group === 'all' || rs.group === 'each') ? rs.group : 'reply';
 const row = $('#rsGroupRow');
 if (row) row.querySelectorAll('[data-rs-group]').forEach(c => c.classList.toggle('active', c.dataset.rsGroup === group));
@@ -40521,7 +39616,7 @@ function renderUnderstandCard() {
 if (typeof data === 'undefined' || !data) return;
 const ud = data.understand || {};
 const onEl = $('#understandOn'); if (onEl) onEl.checked = ud.on !== false;
-const prEl = $('#understandProb'); if (prEl) prEl.value = String(_twNum(ud.prob, 8));
+const prEl = $('#understandProb'); if (prEl && !inputBusy(prEl)) prEl.value = String(_twNum(ud.prob, 8));
 const group = (ud.group === 'all' || ud.group === 'each') ? ud.group : 'reply';
 const row = $('#udGroupRow');
 if (row) row.querySelectorAll('[data-ud-group]').forEach(c => c.classList.toggle('active', c.dataset.udGroup === group));
@@ -40597,7 +39692,7 @@ if (e.target && e.target.id !== 'wishBackOn' && ids.indexOf(e.target.id) >= 0) _
 function renderWishBackCard() {
 if (typeof data === 'undefined' || !data) return;
 const wb = data.wishBack || {};
-const setV = (sel, v) => { const el = $(sel); if (el && document.activeElement !== el) el.value = String(v); };
+const setV = (sel, v) => { const el = $(sel); if (el && !inputBusy(el)) el.value = String(v); };
 const onEl = $('#wishBackOn'); if (onEl) onEl.checked = wb.on !== false;
 const gProb = _twNum(wb.prob, 20);
 setV('#wishBackProb', gProb);
@@ -40607,7 +39702,7 @@ const by = (_wishByBook()[cid] && typeof _wishByBook()[cid] === 'object') ? _wis
 WISH_BY_FIELDS.forEach(([sel, key]) => {
 const el = $(sel); if (!el) return;
 const has = (typeof by[key] === 'number' && isFinite(by[key]));
-if (document.activeElement !== el) el.value = has ? String(by[key]) : '';
+if (!inputBusy(el)) el.value = has ? String(by[key]) : '';
 el.placeholder = '跟随 ' + (key === 'prob' ? gProb : _twNum(wb[key], 33)) + '%';
 });
 const who = $('#wishBackWho');
@@ -44573,10 +43668,7 @@ if (m.from === 'system') return '';
 return String(m.sender || name || 'TA');
 }
 function _chatIoStamp(m) {
-const d = String((m && m.date) || '').trim().replace(/-/g, '/');
-if (!d) return NaN;
-const t = String((m && m.time) || '').trim();
-return Date.parse(d + (t ? ' ' + t : ''));
+return localDateTimeMs((m && m.date) || '', (m && m.time) || '');
 }
 function _chatIoPicKey(s) {
 const v = String(s || '');
@@ -46152,7 +45244,10 @@ var note = document.getElementById('replySetGroupNote');
 if (note) note.hidden = !grp;
 var body = document.getElementById('replySetBody');
 if (body) body.hidden = grp;
-if (!grp && typeof renderProfile === 'function') { try { renderProfile(); } catch (e) {} }
+if (!grp) {
+if (typeof renderProfile === 'function') { try { renderProfile(); } catch (e) {} }
+if (typeof renderFoldSummaries === 'function') { try { renderFoldSummaries(); } catch (e2) {} }
+}
 }
 (function () {
 if (window.__setPageWhoBound === '1') return;
@@ -46305,7 +45400,7 @@ _npTabApply();
 var PLAN_KEYS = [
 'rsMin', 'rsMax', 'replyMin', 'replyMax', 'rnOn', 'rnProb', 'rnByState', 'rnTipOn', 'rnTipProb', 'strayOn', 'strayProb',
 'pyEnabled', 'pyProb', 'pyMin', 'pyMax', 'touchProb', 'stickerProb', 'tsEnabled', 'tsMin', 'tsMax',
-'emojiProb', 'kaomojiProb', 'imageProb', 'voiceProb', 'quoteProb', 'rcProb', 'rcRefix', 'recallEnabled',
+'emojiProb', 'emojiBigProb', 'emojiBigMode', 'kaomojiProb', 'imageProb', 'voiceProb', 'quoteProb', 'rcProb', 'rcRefix', 'recallEnabled',
 'referProb', 'meantProb',
 'asEnabled', 'asProb', 'asMin', 'asMax', 'asCountMin', 'asCountMax', 'dndEnabled', 'asByState', 'asGroupProb',
 'mbOpenOn', 'mbOpenProb',
@@ -46651,11 +45746,11 @@ awhy.textContent = 'TA 判到「' + nbn + '」那一档时改用它（这套的�
 }
 }
 var spEl = _planEl('planSwapProb');
-if (spEl && document.activeElement !== spEl) spEl.value = String(rec.swap);
+if (spEl && !inputBusy(spEl)) spEl.value = String(rec.swap);
 var spRow = document.querySelector('#mateView .plan-swap-row');
 if (spRow) spRow.hidden = !rec.cur;
 var fEl = _planEl('flashProb');
-if (fEl && document.activeElement !== fEl) fEl.value = String((typeof flashProbOf === 'function') ? flashProbOf(cid) : 15);
+if (fEl && !inputBusy(fEl)) fEl.value = String((typeof flashProbOf === 'function') ? flashProbOf(cid) : 15);
 var fSum = _planEl('mateFlashSum');
 if (fSum) fSum.textContent = ((typeof flashProbOf === 'function') ? flashProbOf(cid) : 15) + '%';
 }
@@ -46857,1238 +45952,6 @@ try { _planAutoTick(); } catch (e) {}
 _planLastAuto = Date.now();
 });
 hb30Add(_planAutoBeat);
-var _GR_TAB = 'pace';
-var _GR_SK = 'all';
-var _GR_SCID = '';
-var _GR_RANGE = {
-rsMin: [1, 3600], rsMax: [1, 3600], replyMin: [1, 10], replyMax: [1, 10],
-rnProb: [0, 100], rnTipProb: [0, 100], strayProb: [0, 100], referProb: [0, 100], meantProb: [0, 100],
-pyProb: [0, 100], pyMin: [1, 20], pyMax: [1, 20], tsMin: [1, 10], tsMax: [1, 10],
-touchProb: [0, 100], stickerProb: [0, 100], emojiProb: [0, 100], kaomojiProb: [0, 100],
-imageProb: [0, 100], voiceProb: [0, 100], quoteProb: [0, 100], rcProb: [0, 100], rcRefix: [0, 100],
-asProb: [0, 100], asMin: [1, 720], asMax: [1, 720], asCountMin: [1, 10], asCountMax: [1, 10],
-asGroupProb: [0, 100], flashProb: [0, 100], mbOpenProb: [0, 100]
-};
-var _GR_CATS = [
-{ id: 'pace', name: '回复节奏' },
-{ id: 'score', name: '打分与理解' },
-{ id: 'express', name: '表达方式' },
-{ id: 'card', name: '卡片玩法' },
-{ id: 'active', name: '主动消息' },
-{ id: 'collect', name: '信箱与收藏' },
-{ id: 'moments', name: '朋友圈' },
-{ id: 'world', name: '世界感知' },
-{ id: 'sx', name: '时讯与心讯' },
-{ id: 'call', name: '通话' },
-{ id: 'my', name: '我方输入' },
-{ id: 'feat', name: '功能开关' }
-];
-var _GR_PUNCT = [
-['pyPunctSpace', '空格'], ['pyPunctDou', '，'], ['pyPunctPer', '。'], ['pyPunctEx', '！'],
-['pyPunctQ', '？'], ['pyPunctEl', '......'], ['pyPunctDash', '——'], ['pyPunctNl', '换行']
-];
-var _GR_EMO_MODES = [['off', '关'], ['xingyan', '星言'], ['mochi', 'mochi'], ['mixed', '混合']];
-var _GR_MOM_LABEL = {
-publishProbability: '发圈概率（%）', dailyMaxMoments: '每天最多几条', minPublishIntervalMin: '发圈最短间隔（分）',
-maxPublishIntervalMin: '发圈最长间隔（分）', publishCooldownMin: '发圈冷却（分）', minCardsInMoment: '一条动态最少字卡',
-maxCardsInMoment: '一条动态最多字卡', useKaomojiProb: '动态颜文字概率（%）', useEmojiProb: '动态 emoji 概率（%）',
-useStickerProb: '动态表情包概率（%）', useImageProb: '动态图片概率（%）', multiCardProbability: '多卡评论概率（%）',
-maxCardsInComment: '一条评论最多字卡', useStickerInComment: '评论表情包概率（%）', useImageInComment: '评论图片概率（%）',
-useKaomojiInComment: '评论颜文字概率（%）', useEmojiInComment: '评论 emoji 概率（%）',
-taCommentOnMyPostProbability: 'TA 主动评论我动态（%）', taStickerProbability: 'TA 主动贴贴纸（%）',
-taStickerMinSec: 'TA 贴纸最短（秒）', taStickerMaxSec: 'TA 贴纸最长（秒）', stickerReplyProbability: '回贴概率（%）',
-stickerReplyMinSec: '回贴最短（秒）', stickerReplyMaxSec: '回贴最长（秒）', likeProbability: '点赞概率（%）',
-likeMinSec: '点赞最短（秒）', likeMaxSec: '点赞最长（秒）', commentProbability: '评论概率（%）',
-commentMinSec: '评论最短（秒）', commentMaxSec: '评论最长（秒）', replyProbability: '回复评论概率（%）',
-replyMinSec: '回复评论最短（秒）', replyMaxSec: '回复评论最长（秒）', returnLikeProbability: '回赞概率（%）',
-taCollectProb: 'TA 自动收藏动态概率（%）'
-};
-var _GR_MM_KEYS = Object.keys(_GR_MOM_LABEL);
-var _GR_MB_KEYS = [
-['minCardCount', '一封信最少字卡', 1, 99], ['maxCardCount', '一封信最多字卡', 1, 99],
-['writeProbability', 'TA 主动写信概率（%）', 0, 100], ['dailyMaxLetters', '每天最多主动写几封', 0, 99],
-['minWriteMinutes', '主动写信最短间隔（分）', 1, 1440], ['maxWriteMinutes', '主动写信最长间隔（分）', 1, 1440],
-['replyProbability', 'TA 回信概率（%）', 0, 100], ['minReplyMinutes', '回信最短间隔（分）', 1, 1440],
-['maxReplyMinutes', '回信最长间隔（分）', 1, 1440], ['minAttachCount', '一封信最少夹图', 0, 10],
-['maxAttachCount', '一封信最多夹图', 0, 10]
-];
-var _GR_MB_BOOLS = [
-['writeEnabled', '允许 TA 主动写信'], ['punctEnabled', '信件字卡拼接随机标点'], ['useKaomoji', '正文用颜文字'],
-['useEmoji', '正文用 emoji'], ['attachSticker', '夹表情包'], ['attachImage', '夹图片']
-];
-var _GR_CALL_KEYS = [
-['answerProb', '接通概率（%）', 0, 100], ['rejectProb', '拒绝概率（%）', 0, 100],
-['missProb', '未接概率（%）', 0, 100], ['busyProb', '忙线概率（%）', 0, 100],
-['ringMin', '响铃最快（秒）', 1, 60], ['ringMax', '响铃最慢（秒）', 1, 60],
-['callMinLen', '通话最短（分）', 1, 60], ['callMaxLen', '通话最长（分）', 1, 1440],
-['incomingProb', 'TA 主动打来概率（%）', 0, 100], ['incomingRingMin', '来电响铃最快（秒）', 1, 120],
-['incomingRingMax', '来电响铃最慢（秒）', 1, 120], ['incomingMin', '来电间隔最快（分）', 1, 1440],
-['incomingMax', '来电间隔最慢（分）', 1, 1440], ['incomingVideoProb', '来电是视频概率（%）', 0, 100],
-['voiceGreetProb', '接通语音概率（%）', 0, 100], ['voiceGreetMin', '接通语音最少几条', 1, 5],
-['voiceGreetMax', '接通语音最多几条', 1, 5], ['miniVoiceProb', '小框出声概率（%）', 0, 100]
-];
-var _GR_CALL_BOOLS = [
-['incomingEnable', '允许 TA 主动来电'], ['noAutoHangup', '禁止 TA 主动挂断'],
-['voiceGreetEnable', '接通时播放专属字卡语音'], ['miniVoiceEnable', '视频小框里 TA 会自己出声']
-];
-var _GR_SX_KEYS = [
-['perMin', '回复每次最少条数', 1, 7], ['perMax', '回复每次最多条数', 1, 7],
-['cardMin', '回复一条最少字卡', 1, 5], ['cardMax', '回复一条最多字卡', 1, 5],
-['actPerMin', '主动每次最少条数', 1, 7], ['actPerMax', '主动每次最多条数', 1, 7],
-['actCardMin', '主动一条最少字卡', 1, 5], ['actCardMax', '主动一条最多字卡', 1, 5]
-];
-var _GR_SX_PUNCT = [['space', '空格'], ['dou', '，'], ['per', '。'], ['ex', '！'], ['q', '？'], ['el', '......'], ['dash', '——'], ['nl', '换行']];
-var _GR_SPEC_RANGE = {};
-_GR_MB_KEYS.forEach(x => { _GR_SPEC_RANGE['mb.' + x[0]] = [x[2], x[3]]; });
-_GR_CALL_KEYS.forEach(x => { _GR_SPEC_RANGE['call.' + x[0]] = [x[2], x[3]]; });
-_GR_SX_KEYS.forEach(x => { _GR_SPEC_RANGE['sx.by.' + x[0]] = [x[2], x[3]]; });
-var _GR_MM_RANGES = { dailyMaxMoments:[0,99], minPublishIntervalMin:[1,1440], maxPublishIntervalMin:[1,1440], publishCooldownMin:[0,1440], minCardsInMoment:[1,99], maxCardsInMoment:[1,99], maxCardsInComment:[1,20], taStickerMinSec:[1,3600], taStickerMaxSec:[1,3600], stickerReplyMinSec:[1,3600], stickerReplyMaxSec:[1,3600], likeMinSec:[1,3600], likeMaxSec:[1,3600], commentMinSec:[1,3600], commentMaxSec:[1,3600], replyMinSec:[1,3600], replyMaxSec:[1,3600] };
-Object.keys(_GR_MM_RANGES).forEach(k => { _GR_SPEC_RANGE['mom.' + k] = _GR_MM_RANGES[k]; });
-Object.keys(_GR_MOM_LABEL).forEach(k => { if (!_GR_SPEC_RANGE['mom.' + k]) _GR_SPEC_RANGE['mom.' + k] = [0, 100]; });
-['cj.talkBlinkProb','cj.hideProb','cj.hideWake','cj.luck','xn.replyMin','xn.replyMax'].forEach(k => { if (!_GR_SPEC_RANGE[k]) _GR_SPEC_RANGE[k] = [0, 100]; });
-_GR_SPEC_RANGE['cj.luck'] = [0, 3];
-_GR_SPEC_RANGE['xn.replyMin'] = [1, 5];
-_GR_SPEC_RANGE['xn.replyMax'] = [1, 5];
-function _grEsc(s) {
-return (typeof escapeHTML === 'function') ? escapeHTML(String(s == null ? '' : s))
-: String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-}
-function _grDefs() { return (typeof defaults !== 'undefined' && defaults) || {}; }
-function _grSingles() { return ((data && data.contacts) || []).filter(c => c && c.id && c.kind !== 'group'); }
-function _grGroups() { return ((data && data.contacts) || []).filter(c => c && c.id && c.kind === 'group'); }
-function _grFirstCid() { const s = _grSingles()[0]; return s ? s.id : ''; }
-function _grTargetCid() { return (_GR_SK !== 'all' && _GR_SCID) ? _GR_SCID : ''; }
-function _grBook() {
-const tid = _grTargetCid();
-const cid = tid || _grFirstCid();
-if (cid && data && data.chatSettings && data.chatSettings[cid] && typeof data.chatSettings[cid] === 'object') return data.chatSettings[cid];
-if (tid) return {};
-return (data && data.behavior) || (_grDefs().behavior) || {};
-}
-function _grOvMap(mapName) {
-const tid = _grTargetCid();
-if (!tid) return null;
-const m = data && data[mapName];
-const o = (m && typeof m === 'object') ? m[tid] : null;
-return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
-}
-function _grObjScoped(name, mapName) {
-const base = _grObj(name);
-if (!mapName) return base;
-const ov = _grOvMap(mapName);
-return ov ? Object.assign(base, ov) : base;
-}
-function _grEmScoped() { return _grObjScoped('emotion', 'emotionBy'); }
-function _grWbScoped() { return _grObjScoped('wishBack', 'wishBackBy'); }
-function _grMbScoped() { return _grObjScoped('mailbox', 'mailboxSettings'); }
-function _grMomScoped() { return _grObjScoped('momentsSettings', 'momentsBy'); }
-function _grCallScoped() {
-const base = _grCallObj();
-const tid = _grTargetCid();
-const ov = tid && data.callSettingsBy && data.callSettingsBy[tid];
-return (ov && typeof ov === 'object') ? Object.assign(base, ov) : base;
-}
-function _grColScoped() {
-const base = _grObj('collectSettings');
-const tid = _grTargetCid();
-if (!tid) return base;
-const ov = data.collectBy && data.collectBy[tid];
-if (ov && typeof ov === 'object') {
-['taMsgProb', 'taMailProb', 'taSendProb'].forEach(k => { if (typeof ov[k] === 'number' && isFinite(ov[k])) base[k] = ov[k]; });
-}
-return base;
-}
-function _grSetOv(mapName, key, val) {
-const tid = _grTargetCid();
-if (!tid) return false;
-if (!data[mapName] || typeof data[mapName] !== 'object') data[mapName] = {};
-const map = data[mapName];
-const cur = (map[tid] && typeof map[tid] === 'object') ? map[tid] : (map[tid] = {});
-cur[key] = val;
-return true;
-}
-function _grBhV(k, d) {
-const b = _grBook();
-let v = b[k];
-if (v === undefined || v === null || v === '') v = (_grDefs().behavior || {})[k];
-return (v === undefined || v === null || v === '') ? d : v;
-}
-function _grBhOn(k) { return _grBhV(k, true) !== false; }
-function _grObj(name) {
-const d = _grDefs()[name] || {};
-const o = (data && data[name] && typeof data[name] === 'object') ? data[name] : {};
-return Object.assign({}, d, o);
-}
-function _grNumParse(v, dflt) {
-const s = (typeof numInputText === 'function') ? numInputText(v) : String(v == null ? '' : v).trim();
-if (s === '') return null;
-const n = Number(s);
-return Number.isFinite(n) ? Math.round(n) : dflt;
-}
-function _grClamp(k, v) {
-const r = _GR_RANGE[k];
-if (!r) return Math.max(0, Math.min(100, Math.round(v)));
-return Math.max(r[0], Math.min(r[1], Math.round(v)));
-}
-function _grSaveDot() { if (typeof autoSaveToast === 'function') autoSaveToast('全站回复设置已保存'); }
-function _grRefreshAll() {
-try { if (typeof save === 'function') save(); } catch (e) {}
-try { if (typeof renderProfile === 'function') renderProfile(); } catch (e) {}
-try { if (typeof renderFoldSummaries === 'function') renderFoldSummaries(); } catch (e) {}
-_grPaintValues();
-}
-function _grEachBook(fn) {
-if (!data) return;
-if (!data.chatSettings || typeof data.chatSettings !== 'object') data.chatSettings = {};
-const seen = {};
-((data.contacts) || []).forEach(c => {
-if (!c || !c.id) return;
-let b = data.chatSettings[c.id];
-if (!b || typeof b !== 'object') b = data.chatSettings[c.id] = {};
-seen[c.id] = 1;
-fn(b, c);
-});
-if (!Object.keys(seen).length) {
-if (!data.behavior || typeof data.behavior !== 'object') data.behavior = {};
-fn(data.behavior, null);
-}
-if (data.activeChat && data.chatSettings[data.activeChat]) data.behavior = data.chatSettings[data.activeChat];
-}
-function _grNormBook(b) {
-[['rsMin', 'rsMax'], ['replyMin', 'replyMax'], ['pyMin', 'pyMax'], ['tsMin', 'tsMax']].forEach(p => {
-if (typeof b[p[0]] === 'number' && typeof b[p[1]] === 'number' && b[p[1]] < b[p[0]]) b[p[1]] = b[p[0]];
-});
-if (typeof b.asMin === 'number' && typeof b.asMax === 'number' && b.asMax < b.asMin) b.asMax = b.asMin;
-if (typeof b.asCountMin === 'number' && typeof b.asCountMax === 'number' && b.asCountMax < b.asCountMin) b.asCountMax = b.asCountMin;
-}
-function _grEachScopedBook(fn) {
-if (_GR_SK === 'all') { _grEachBook(fn); return; }
-const tid = _grTargetCid();
-if (!tid) { _grEachBook(fn); return; }
-if (!data.chatSettings || typeof data.chatSettings !== 'object') data.chatSettings = {};
-let b = data.chatSettings[tid];
-if (!b || typeof b !== 'object') b = data.chatSettings[tid] = JSON.parse(JSON.stringify(_grDefs().behavior || {}));
-fn(b);
-if (data.activeChat === tid) data.behavior = b;
-}
-function _grSetBh(k, raw) {
-const inv = k.charAt(0) === '!';
-const key = inv ? k.slice(1) : k;
-const val = inv ? !raw : raw;
-_grEachScopedBook(b => {
-if (typeof val === 'boolean') b[key] = val;
-else if (typeof val === 'number') b[key] = _grClamp(key, val);
-else b[key] = val;
-_grNormBook(b);
-});
-if (_GR_SK === 'all' && data && data.groupBh && typeof data.groupBh === 'object') {
-Object.keys(data.groupBh).forEach(gid => {
-const g = data.groupBh[gid];
-if (!g || !g.bh || typeof g.bh !== 'object') return;
-Object.keys(g.bh).forEach(nm => {
-const pt = g.bh[nm];
-if (pt && typeof pt === 'object' && Object.prototype.hasOwnProperty.call(pt, key)) pt[key] = val;
-});
-});
-}
-_grSaveDot(); _grRefreshAll();
-}
-function _grSpecClamp(k, v) {
-const r = _GR_SPEC_RANGE[k] || [0, 100];
-return Math.max(r[0], Math.min(r[1], Math.round(v)));
-}
-function _grPlanRec(cid) {
-if (!data.planLib || typeof data.planLib !== 'object') data.planLib = { custom: [], by: {} };
-if (!data.planLib.by || typeof data.planLib.by !== 'object') data.planLib.by = {};
-let rec = data.planLib.by[cid];
-if (!rec || typeof rec !== 'object') rec = data.planLib.by[cid] = { cur: '', auto: false, why: '', at: 0, sig: '', hit: { id: '', n: 0 }, swap: 8, swapAt: 0 };
-if (typeof rec.swap !== 'number' || !isFinite(rec.swap)) rec.swap = 8;
-if (!rec.hit || typeof rec.hit !== 'object') rec.hit = { id: '', n: 0 };
-return rec;
-}
-function _grSetSpecial(k, v) {
-if (k.indexOf('tw.') === 0 || k.indexOf('rs.') === 0 || k.indexOf('ud.') === 0) {
-const m = k.slice(0, 2), fld = k.slice(3);
-const nm = m === 'tw' ? 'topicWill' : (m === 'rs' ? 'replySat' : 'understand');
-const base = _grObj(nm);
-if (fld === 'on') base.on = !!v;
-else if (fld === 'prob') base.prob = Math.max(0, Math.min(100, Math.round(v)));
-else if (fld === 'group') base.group = (v === 'all' || v === 'each') ? v : 'reply';
-else if (fld === 'scope') base.scope = v === 'ids' ? 'ids' : 'all';
-if (nm === 'topicWill') { if (!Array.isArray(base.ids)) base.ids = []; }
-data[nm] = base; _grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('wb.') === 0) {
-const fld = k.slice(3);
-const val = fld === 'on' ? !!v : Math.max(0, Math.min(100, Math.round(v)));
-if (_GR_SK !== 'all' && fld !== 'on') {
-_grSetOv('wishBackBy', fld, val);
-} else {
-const wb = _grObj('wishBack');
-wb[fld] = val;
-data.wishBack = wb;
-if (_GR_SK === 'all') data.wishBackBy = {};
-}
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('em.') === 0) {
-if (_GR_SK === 'group') return;
-const fld = k.slice(3);
-let val;
-if (fld === 'mode') val = (v === 'xingyan' || v === 'mochi' || v === 'mixed') ? v : 'off';
-else if (fld === 'tagStyle') val = v === 'frame' ? 'frame' : 'plain';
-else if (fld === 'tagGroup') val = !!v;
-else val = Math.max(0, Math.min(100, Math.round(v)));
-if (_GR_SK !== 'all') _grSetOv('emotionBy', fld, val);
-else { const em = _grObj('emotion'); em[fld] = val; data.emotion = em; data.emotionBy = {}; }
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('col.') === 0) {
-const fld = k.slice(4);
-const isProb = fld === 'taMsgProb' || fld === 'taMailProb' || fld === 'taSendProb';
-if (_GR_SK !== 'all' && isProb) {
-_grSetOv('collectBy', fld, Math.max(0, Math.min(100, Math.round(v))));
-_grSaveDot(); _grRefreshAll(); return;
-}
-const cs = _grObj('collectSettings');
-if (fld === 'taMsgOn' || fld === 'taMailOn' || fld === 'taSendOn') cs[fld] = v ? 1 : 0;
-else if (fld === 'taSendMin' || fld === 'taSendMax') cs[fld] = Math.max(1, Math.min(5, Math.round(v)));
-else cs[fld] = Math.max(0, Math.min(100, Math.round(v)));
-if (cs.taSendMax < cs.taSendMin) cs.taSendMax = cs.taSendMin;
-data.collectSettings = cs;
-if (_GR_SK === 'all') data.collectBy = {};
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('mb.') === 0) {
-const fld = k.slice(3);
-if (_GR_SK !== 'all') {
-const val = (typeof v === 'boolean') ? v : _grSpecClamp(k, v);
-_grSetOv('mailboxSettings', fld, val);
-_grSaveDot(); _grRefreshAll(); return;
-}
-const mb = _grObj('mailbox');
-if (typeof v === 'boolean') mb[fld] = v;
-else mb[fld] = _grSpecClamp(k, v);
-mb.maxCardCount = Math.max(mb.minCardCount || 1, mb.maxCardCount || 1);
-mb.maxWriteMinutes = Math.max(mb.minWriteMinutes || 1, mb.maxWriteMinutes || 1);
-mb.maxReplyMinutes = Math.max(mb.minReplyMinutes || 1, mb.maxReplyMinutes || 1);
-mb.maxAttachCount = Math.max(mb.minAttachCount || 0, mb.maxAttachCount || 0);
-data.mailbox = mb;
-data.mailboxSettings = {};
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('mom.') === 0) {
-const fld = k.slice(4);
-if (_GR_SK !== 'all' && fld !== 'momentPopup') {
-const val = (fld === 'postEnabled') ? !!v : _grSpecClamp(k, v);
-_grSetOv('momentsBy', fld, val);
-_grSaveDot(); _grRefreshAll(); return;
-}
-const ms = _grObj('momentsSettings');
-if (fld === 'postEnabled' || fld === 'momentPopup') ms[fld] = !!v;
-else ms[fld] = _grSpecClamp(k, v);
-['maxPublishIntervalMin:minPublishIntervalMin', 'maxCardsInMoment:minCardsInMoment', 'taStickerMaxSec:taStickerMinSec', 'stickerReplyMaxSec:stickerReplyMinSec', 'likeMaxSec:likeMinSec', 'commentMaxSec:commentMinSec', 'replyMaxSec:replyMinSec'].forEach(pair => {
-const a = pair.split(':')[0], b = pair.split(':')[1];
-if (ms[a] < ms[b]) ms[a] = ms[b];
-});
-data.momentsSettings = ms;
-data.momentsBy = {};
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('cj.') === 0) {
-const fld = k.slice(3);
-if (fld === 'cardProb') {
-const p = Math.max(0, Math.min(100, Math.round(v)));
-if (!data.cjian) data.cjian = {};
-if (!data.cjian.by || typeof data.cjian.by !== 'object') data.cjian.by = {};
-const tid = _grTargetCid();
-((data.contacts) || []).forEach(c => {
-if (!c || !c.id || c.kind === 'group') return;
-if (tid && c.id !== tid) return;
-const en = data.cjian.by[c.id] && typeof data.cjian.by[c.id] === 'object' ? data.cjian.by[c.id] : (data.cjian.by[c.id] = {});
-en.cardProb = p; en.cardNext = 0;
-});
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (fld === 'timeOn' && _GR_SK !== 'all' && _grTargetCid()) {
-if (!data.cjian) data.cjian = {};
-if (!data.cjian.by || typeof data.cjian.by !== 'object') data.cjian.by = {};
-const tid = _grTargetCid();
-const en = data.cjian.by[tid] && typeof data.cjian.by[tid] === 'object' ? data.cjian.by[tid] : (data.cjian.by[tid] = {});
-en.timeOn = !!v;
-_grSaveDot(); _grRefreshAll(); return;
-}
-const r = _grObj('cjian');
-const bools = ['enabled', 'moodOn', 'sgOn', 'readOn', 'btOn', 'ngOn', 'undOn', 'timeOn', 'chipOn', 'talkBlinkOn', 'hideOn', 'hideTimeOn'];
-if (bools.indexOf(fld) >= 0) r[fld] = !!v;
-else if (fld === 'luck') r.luck = Math.max(0, Math.min(3, Math.round(v)));
-else r[fld] = Math.max(0, Math.min(100, Math.round(v)));
-if (fld === 'timeOn' && r.by && typeof r.by === 'object') {
-((data.contacts) || []).forEach(c => { if (c && c.id && r.by[c.id] && typeof r.by[c.id] === 'object') delete r.by[c.id].timeOn; });
-}
-data.cjian = r;
-try { if (fld === 'chipOn' && typeof updateCjChip === 'function') updateCjChip(); } catch (e) {}
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k === 'sx.actAll') {
-if (!data.shixun || typeof data.shixun !== 'object') data.shixun = { by: {} };
-if (typeof sxSetGlobalAct === 'function') sxSetGlobalAct(!!v);
-else { data.shixun.actAll = !!v; _grSaveDot(); _grRefreshAll(); }
-return;
-}
-if (k.indexOf('sx.pk.') === 0) {
-const pk = k.slice(6);
-let ok = false;
-_grSxEach(b => {
-if (!Array.isArray(b.punctKeys)) b.punctKeys = _GR_SX_DEF.punctKeys.slice();
-const i = b.punctKeys.indexOf(pk);
-if (i >= 0) {
-if (b.punctKeys.length <= 1) return;
-b.punctKeys.splice(i, 1); ok = true;
-} else { b.punctKeys.push(pk); ok = true; }
-});
-if (!ok) { if (typeof showToast === 'function') showToast('至少保留一个拼接符号'); return; }
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('sx.by.') === 0) {
-const fld = k.slice(6);
-_grSxEach(b => {
-if (fld === 'active' || fld === 'punct') b[fld] = !!v;
-else b[fld] = _grSpecClamp(k, v);
-});
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k.indexOf('xn.') === 0) {
-const fld = k.slice(3), x = _grXnx();
-if (fld === 'replyMode') x.replyMode = v === 'one' ? 'one' : 'random';
-else if (fld === 'pickMode') x.pickMode = v === 'multi' ? 'multi' : 'one';
-else if (fld === 'wishMode') x.wishMode = v === 'hold' ? 'hold' : 'auto';
-else if (fld === 'replyMin' || fld === 'replyMax') {
-const n = Math.max(1, Math.min(5, Math.round(v)));
-if (fld === 'replyMin') { x.replyMin = n; if ((Number(x.replyMax) || 3) < n) x.replyMax = n; }
-else { x.replyMax = n; if ((Number(x.replyMin) || 1) > n) x.replyMin = n; }
-}
-data.xinxun = x;
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k === 'call.resume') { data.callResumeOnReload = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k.indexOf('call.') === 0) {
-const fld = k.slice(5);
-const val = (typeof v === 'boolean') ? v : _grSpecClamp(k, v);
-if (_GR_SK !== 'all') {
-_grSetOv('callSettingsBy', fld, val);
-const c2 = _grCallScoped();
-if (c2.ringMax < c2.ringMin) _grSetOv('callSettingsBy', 'ringMax', c2.ringMin);
-if (c2.callMaxLen < c2.callMinLen) _grSetOv('callSettingsBy', 'callMaxLen', c2.callMinLen);
-if (c2.incomingRingMax < c2.incomingRingMin) _grSetOv('callSettingsBy', 'incomingRingMax', c2.incomingRingMin);
-if (c2.incomingMax < c2.incomingMin) _grSetOv('callSettingsBy', 'incomingMax', c2.incomingMin);
-if (c2.voiceGreetMax < c2.voiceGreetMin) _grSetOv('callSettingsBy', 'voiceGreetMax', c2.voiceGreetMin);
-_grSaveDot(); _grRefreshAll(); return;
-}
-const cs = _grCallObj();
-cs[fld] = val;
-if (cs.ringMax < cs.ringMin) cs.ringMax = cs.ringMin;
-if (cs.callMaxLen < cs.callMinLen) cs.callMaxLen = cs.callMinLen;
-if (cs.incomingRingMax < cs.incomingRingMin) cs.incomingRingMax = cs.incomingRingMin;
-if (cs.incomingMax < cs.incomingMin) cs.incomingMax = cs.incomingMin;
-if (cs.voiceGreetMax < cs.voiceGreetMin) cs.voiceGreetMax = cs.voiceGreetMin;
-data.callSettings = cs;
-data.callSettingsBy = {};
-_grSaveDot(); _grRefreshAll(); return;
-}
-if (k === 'ref.on') { data.referOn = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k === 'ref.meantOn') { data.meantOn = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k === 'my.batchSend') { data.batchSend = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k === 'my.voiceSend') { data.voiceSend = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k === 'my.videoSend') { data.videoSend = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k === 'my.delMsgOn') { data.delMsgOn = !!v; _grSaveDot(); _grRefreshAll(); return; }
-if (k === 'plan.swap') { _grPlanSwap(v); return; }
-if (k === 'silent.all') {
-const list = (data.contacts || []).filter(c => c && c.id);
-if (typeof setChatSilent === 'function') {
-list.forEach(c => setChatSilent(c.id, !!v));
-if (typeof silentPrune === 'function') { try { silentPrune(); } catch (e) {} }
-}
-_grSaveDot(); _grRefreshAll(); return;
-}
-}
-function _grPlanSwap(v) {
-((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => { _grPlanRec(c.id).swap = Math.max(0, Math.min(100, Math.round(v))); });
-_grSaveDot(); _grRefreshAll();
-}
-function _grPlanAuto(on) {
-((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => { const r = _grPlanRec(c.id); r.auto = !!on; if (!on) r.hit = { id: '', n: 0 }; });
-_grSaveDot(); _grRefreshAll();
-}
-function _grPlanSave() {
-const inp = document.getElementById('grPlanName');
-const name = inp ? String(inp.value || '').trim().slice(0, 12) : '';
-if (!data.planLib || typeof data.planLib !== 'object') data.planLib = { custom: [], by: {} };
-if (!Array.isArray(data.planLib.custom)) data.planLib.custom = [];
-if (data.planLib.custom.length >= 20) { if (typeof showToast === 'function') showToast('自存方案已满 20 套，先删一套再存'); return; }
-const bh = _grBook(), dflt = _grDefs().behavior || {}, keys = {};
-let n = 0;
-if (typeof PLAN_KEYS !== 'undefined') PLAN_KEYS.forEach(k => {
-if (!Object.prototype.hasOwnProperty.call(bh, k)) return;
-if (Object.prototype.hasOwnProperty.call(dflt, k) && dflt[k] === bh[k]) return;
-keys[k] = bh[k]; n++;
-});
-data.planLib.custom.push({ id: 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000), name: name || ('我的方案 ' + (data.planLib.custom.length + 1)), keys: keys, at: Date.now(), auto: false });
-if (inp) inp.value = '';
-if (typeof showToast === 'function') showToast(n ? ('已存成方案（' + n + ' 格与出厂不同）') : '已存成方案：现在就是出厂「日常」');
-_grSaveDot(); _grRefreshAll(); renderGlobalReplyPage();
-}
-function _grPlanApply(id) {
-if (typeof PLAN_KEYS === 'undefined') return;
-const dflt = _grDefs().behavior || {};
-let plan = null;
-if (id !== '__reset__' && typeof _planAll === 'function') plan = (_planAll() || []).find(x => x && x.id === id);
-if (id !== '__reset__' && !plan) return;
-_grEachScopedBook(b => {
-PLAN_KEYS.forEach(k => {
-if (plan && plan.keys && Object.prototype.hasOwnProperty.call(plan.keys, k)) b[k] = plan.keys[k];
-else if (Object.prototype.hasOwnProperty.call(dflt, k)) b[k] = dflt[k];
-});
-_grNormBook(b);
-});
-((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => {
-const r = _grPlanRec(c.id);
-r.cur = plan ? plan.id : ''; r.auto = false; r.why = ''; r.at = Date.now();
-try { r.sig = (typeof _planSigOf === 'function') ? _planSigOf(_grBook()) : ''; } catch (e) {}
-r.hit = { id: '', n: 0 };
-if (!plan) r.swap = 8;
-});
-if (_GR_SK === 'all' && data && data.groupBh && typeof data.groupBh === 'object') {
-Object.keys(data.groupBh).forEach(gid => {
-const g = data.groupBh[gid];
-if (!g || !g.bh || typeof g.bh !== 'object') return;
-Object.keys(g.bh).forEach(nm => {
-const pt = g.bh[nm];
-if (!pt || typeof pt !== 'object') return;
-PLAN_KEYS.forEach(k => {
-if (!Object.prototype.hasOwnProperty.call(pt, k)) return;
-if (plan && plan.keys && Object.prototype.hasOwnProperty.call(plan.keys, k)) pt[k] = plan.keys[k];
-else if (Object.prototype.hasOwnProperty.call(dflt, k)) pt[k] = dflt[k];
-});
-});
-});
-}
-if (typeof showToast === 'function') showToast(plan ? ('已把「' + plan.name + '」套到全部 TA') : '已恢复全部 TA 的出厂回复设置');
-_grSaveDot(); _grRefreshAll();
-}
-function _grDvBase() {
-const cid = _grTargetCid() || _grFirstCid();
-const by = (data && data.dvTaBy && typeof data.dvTaBy === 'object') ? data.dvTaBy : {};
-const src = (cid && by[cid] && typeof by[cid] === 'object') ? by[cid] : {};
-return Object.assign({ on: false, deck: 'both', n: 'free', prob: 15, nMin: 1, nMax: 5, mixSet: ['free', 1, 3, 5] }, src);
-}
-function _grDvPatch(patch) {
-if (typeof featOff === 'function' && featOff('divine')) return;
-if (!data.dvTaBy || typeof data.dvTaBy !== 'object') data.dvTaBy = {};
-const cur = _grDvBase();
-const next = Object.assign({}, cur, patch);
-next.on = !!next.on;
-next.deck = (next.deck === 'tarot' || next.deck === 'lenormand') ? next.deck : 'both';
-next.n = (next.n === 'mix' || next.n === 'free' || next.n === 1 || next.n === 3 || next.n === 5) ? next.n : 'free';
-next.prob = Math.max(0, Math.min(100, Math.round(Number(next.prob) || 0)));
-next.nMin = Math.max(1, Math.min(10, Math.round(Number(next.nMin) || 1)));
-next.nMax = Math.max(next.nMin, Math.min(10, Math.round(Number(next.nMax) || next.nMin)));
-next.mixSet = Array.isArray(next.mixSet) && next.mixSet.length ? next.mixSet : ['free', 1, 3, 5];
-((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => data.dvTaBy[c.id] = Object.assign({}, next, { mixSet: next.mixSet.slice() }));
-_grSaveDot(); _grRefreshAll();
-}
-function _grDlBase() {
-const cid = _grTargetCid() || _grFirstCid();
-const by = (data && data.dlTaBy && typeof data.dlTaBy === 'object') ? data.dlTaBy : {};
-const src = (cid && by[cid] && typeof by[cid] === 'object') ? by[cid] : {};
-return Object.assign({ on: true, prob: 6, nMin: 1, nMax: 2 }, src);
-}
-function _grDlPatch(patch) {
-if (typeof featOff === 'function' && featOff('deal')) return;
-if (!data.dlTaBy || typeof data.dlTaBy !== 'object') data.dlTaBy = {};
-const next = Object.assign({}, _grDlBase(), patch);
-next.on = next.on !== false;
-next.prob = Math.max(0, Math.min(100, Math.round(Number(next.prob) || 0)));
-next.nMin = Math.max(1, Math.min(5, Math.round(Number(next.nMin) || 1)));
-next.nMax = Math.max(next.nMin, Math.min(5, Math.round(Number(next.nMax) || next.nMin)));
-((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => data.dlTaBy[c.id] = Object.assign({}, next));
-_grSaveDot(); _grRefreshAll();
-}
-function _grPlanApply(id) {
-if (typeof PLAN_KEYS === 'undefined') return;
-const dflt = _grDefs().behavior || {};
-let plan = null;
-if (id !== '__reset__' && typeof _planAll === 'function') plan = (_planAll() || []).find(x => x && x.id === id);
-if (id !== '__reset__' && !plan) return;
-_grEachBook(b => {
-PLAN_KEYS.forEach(k => {
-if (plan && plan.keys && Object.prototype.hasOwnProperty.call(plan.keys, k)) b[k] = plan.keys[k];
-else if (Object.prototype.hasOwnProperty.call(dflt, k)) b[k] = dflt[k];
-});
-_grNormBook(b);
-});
-if (data && data.groupBh && typeof data.groupBh === 'object') data.groupBh = {};
-if (typeof showToast === 'function') showToast(plan ? ('已把「' + plan.name + '」套到全部 TA') : '已恢复全部 TA 的出厂回复设置');
-_grSaveDot(); _grRefreshAll();
-}
-function _grNumRow(k, label, val, hint, min, max, d) {
-const r = d || _GR_RANGE[k] || [min || 0, max || 100];
-return '<div class="gr-row"><span>' + _grEsc(label) + (hint ? '<small>' + _grEsc(hint) + '</small>' : '') + '</span>'
-+ '<input type="text" inputmode="numeric" data-gr-num="' + _grEsc(k) + '" value="' + _grEsc(val) + '" aria-label="' + _grEsc(label) + '"></div>';
-}
-function _grChkRow(k, label, on, hint) {
-return '<label class="gr-chk"><input type="checkbox" data-gr-chk="' + _grEsc(k) + '"' + (on ? ' checked' : '') + '><span>'
-+ _grEsc(label) + (hint ? '<small>' + _grEsc(hint) + '</small>' : '') + '</span></label>';
-}
-function _grChipsRow(k, opts, cur, label) {
-return '<div class="gr-row" style="display:block;border-top:0;padding-bottom:0"><span style="display:block">' + _grEsc(label) + '</span>'
-+ '<div class="gr-chips">' + opts.map(o => {
-const on = String(o[0]) === String(cur);
-return '<button type="button" class="gr-chip' + (on ? ' on' : '') + '" data-gr-chip="' + _grEsc(k) + '" data-gr-val="' + _grEsc(o[0]) + '">' + _grEsc(o[1]) + '</button>';
-}).join('') + '</div></div>';
-}
-function _grCard(title, sub, body) {
-return '<div class="gr-card"><div class="gr-card-h"><b>' + _grEsc(title) + '</b><small>' + _grEsc(sub) + '</small></div>' + body + '</div>';
-}
-function _grNumV(k) { return _grBhV(k, (_grDefs().behavior || {})[k] || 0); }
-function _grSP(k, label, val, hint, r) {
-return _grNumRow(k, label, val, hint, null, null, r || [0, 100]);
-}
-function _grPaintValues() {
-const host = document.getElementById('grBody');
-if (!host) return;
-host.querySelectorAll('[data-gr-num]').forEach(el => {
-if (el.dataset.grNum === 'plan.swap' && document.activeElement === el) return;
-const k = el.dataset.grNum;
-let v = '';
-try { v = _grGetVal(k); } catch (e) {}
-el.value = String(v);
-});
-host.querySelectorAll('[data-gr-chk]').forEach(el => {
-const k = el.dataset.grChk;
-let on = false;
-try { on = _grGetChk(k); } catch (e) {}
-el.checked = !!on;
-});
-host.querySelectorAll('[data-gr-chip]').forEach(el => {
-const k = el.dataset.grChip;
-let cur = '';
-try { cur = _grGetVal(k); } catch (e) {}
-el.classList.toggle('on', String(cur) === String(el.dataset.grVal));
-});
-host.querySelectorAll('[data-gr-mix]').forEach(el => {
-const ms = (_grDvBase().mixSet || []).map(String);
-el.classList.toggle('on', ms.indexOf(String(el.dataset.grMix)) >= 0);
-});
-host.querySelectorAll('[data-gr-twcid]').forEach(el => {
-const ids = (_grObj('topicWill').ids || []);
-el.classList.toggle('on', ids.indexOf(el.dataset.grTwcid) >= 0);
-});
-host.querySelectorAll('[data-gr-silent]').forEach(el => {
-el.classList.toggle('on', typeof chatSilentOn === 'function' ? !!chatSilentOn(el.dataset.grSilent) : false);
-});
-host.querySelectorAll('[data-gr-sxpk]').forEach(el => {
-const keys = _grSxBase().punctKeys || [];
-el.classList.toggle('on', keys.indexOf(el.dataset.grSxpk) >= 0);
-});
-host.querySelectorAll('[data-gr-feat]').forEach(el => {
-el.checked = !(typeof featOff === 'function' && featOff(el.dataset.grFeat));
-});
-}
-var _GR_SX_DEF = { active: true, perMin: 1, perMax: 3, cardMin: 1, cardMax: 3, actPerMin: 1, actPerMax: 3, actCardMin: 1, actCardMax: 5, punct: true, punctKeys: ['space', 'dou', 'per', 'ex', 'q', 'el', 'dash', 'nl'] };
-function _grSxBase() {
-const cid = _grTargetCid() || _grFirstCid();
-const by = (data && data.shixun && data.shixun.by && typeof data.shixun.by === 'object') ? data.shixun.by : {};
-const one = (cid && by[cid] && typeof by[cid] === 'object') ? by[cid] : {};
-const b = Object.assign({}, _GR_SX_DEF, one);
-b.punct = b.punct !== false;
-if (!Array.isArray(b.punctKeys)) b.punctKeys = _GR_SX_DEF.punctKeys.slice();
-return b;
-}
-function _grSxEach(fn) {
-if (!data.shixun || typeof data.shixun !== 'object') data.shixun = { by: {} };
-if (!data.shixun.by || typeof data.shixun.by !== 'object') data.shixun.by = {};
-const list = (_GR_SK === 'all') ? ((data.contacts) || []) : ((data.contacts) || []).filter(c => c && c.id === _GR_SCID);
-list.forEach(c => {
-if (!c || !c.id) return;
-let b = data.shixun.by[c.id];
-if (!b || typeof b !== 'object' || Array.isArray(b)) b = data.shixun.by[c.id] = Object.assign({}, _GR_SX_DEF, { msgs: [] });
-const base = _GR_SX_DEF;
-if (b.active === undefined) b.active = true;
-['perMin', 'perMax', 'cardMin', 'cardMax', 'actPerMin', 'actPerMax', 'actCardMin', 'actCardMax'].forEach(k => {
-if (typeof b[k] !== 'number' || !isFinite(b[k])) b[k] = base[k];
-});
-function fix(lo, hi, max) { while (b[lo] > b[hi]) { if (b[hi] < max) b[hi]++; else b[lo]--; } }
-fix('perMin', 'perMax', 7); fix('cardMin', 'cardMax', 5); fix('actPerMin', 'actPerMax', 7); fix('actCardMin', 'actCardMax', 5);
-b.punct = b.punct !== false;
-if (!Array.isArray(b.punctKeys)) b.punctKeys = _GR_SX_DEF.punctKeys.slice();
-fn(b);
-});
-}
-function _grXnx() {
-if (!data.xinxun || typeof data.xinxun !== 'object') data.xinxun = { sessions: [] };
-return data.xinxun;
-}
-function _grCallObj() {
-const d = _grDefs().callSettings || {};
-const o = (data && data.callSettings && typeof data.callSettings === 'object') ? data.callSettings : {};
-return Object.assign({}, d, o);
-}
-function _grCjNow() {
-const tid = _grTargetCid();
-const ids = (_GR_SK === 'contact' && tid) ? [tid] : _grSingles().map(c => c.id);
-if (!ids.length) return;
-const go = () => { ids.forEach(id => { try { cjCardSend(id, true); } catch (e) {} }); if (typeof showToast === 'function') showToast('已给 ' + ids.length + ' 位 TA 各发一张感知卡'); };
-if (typeof cjCardSend === 'function') { go(); return; }
-if (typeof ensureChunk === 'function') ensureChunk('cjian').then(ok => { if (ok && typeof cjCardSend === 'function') go(); else if (typeof showToast === 'function') showToast('世界感知分片没取到，稍后再试'); });
-}
-function _grGetChk(k) {
-if (k.indexOf('tw.') === 0 || k.indexOf('rs.') === 0 || k.indexOf('ud.') === 0) {
-const nm = k.slice(0, 2) === 'tw' ? 'topicWill' : (k.slice(0, 2) === 'rs' ? 'replySat' : 'understand');
-return _grObj(nm).on !== false;
-}
-if (k === 'wb.on') return _grWbScoped().on !== false;
-if (k === 'ref.on') return (data.referOn !== false);
-if (k === 'ref.meantOn') return (data.meantOn !== false);
-if (k === 'my.batchSend') return !!data.batchSend;
-if (k === 'my.voiceSend') return data.voiceSend === true;
-if (k === 'my.videoSend') return data.videoSend === true;
-if (k === 'my.delMsgOn') return data.delMsgOn === true;
-if (k.indexOf('col.') === 0) {
-const fld = k.slice(4), o = _grColScoped();
-return Number(o[fld]) ? true : false;
-}
-if (k === 'silent.all') {
-const list = (data.contacts || []).filter(c => c && c.id);
-return list.length > 0 && list.every(c => (typeof chatSilentOn === 'function' ? chatSilentOn(c.id) : false));
-}
-if (k === 'em.tagGroup') return _grEmScoped().tagGroup === true;
-if (k === 'plan.auto') {
-const cid = _grTargetCid() || _grFirstCid();
-const lib = (data.planLib && data.planLib.by) ? data.planLib.by[cid] : null;
-return !!(lib && lib.auto);
-}
-if (k.indexOf('mb.') === 0) return !!_grMbScoped()[k.slice(3)];
-if (k === 'mom.postEnabled') return _grMomScoped().postEnabled !== false;
-if (k === 'mom.momentPopup') return _grObj('momentsSettings').momentPopup !== false;
-if (k.indexOf('cj.') === 0) {
-const fld = k.slice(3), o = _grObj('cjian');
-if (fld === 'timeOn') {
-const tid = _grTargetCid();
-const by = tid && data.cjian && data.cjian.by && data.cjian.by[tid];
-if (by && typeof by.timeOn === 'boolean') return by.timeOn;
-}
-if (fld === 'hideTimeOn') return o.hideTimeOn === true;
-return o[fld] !== false;
-}
-if (k === 'sx.actAll') return !(data.shixun && data.shixun.actAll === false);
-if (k === 'sx.by.active') return _grSxBase().active !== false;
-if (k === 'sx.by.punct') return _grSxBase().punct !== false;
-if (k === 'call.resume') return data.callResumeOnReload !== false;
-if (k.indexOf('call.') === 0) return _grCallScoped()[k.slice(5)] !== false;
-if (k.charAt(0) === '!') return !_grBhOn(k.slice(1));
-return _grBhOn(k);
-}
-function _grGetVal(k) {
-if (k === 'plan.swap') {
-const cid = _grTargetCid() || _grFirstCid();
-const rec = (data.planLib && data.planLib.by) ? data.planLib.by[cid] : null;
-return (rec && typeof rec.swap === 'number' && isFinite(rec.swap)) ? Math.round(rec.swap) : 8;
-}
-if (k.indexOf('tw.') === 0 || k.indexOf('rs.') === 0 || k.indexOf('ud.') === 0) {
-const nm = k.slice(0, 2) === 'tw' ? 'topicWill' : (k.slice(0, 2) === 'rs' ? 'replySat' : 'understand');
-const fld = k.slice(3), o = _grObj(nm);
-if (fld === 'group') return (o.group === 'all' || o.group === 'each') ? o.group : 'reply';
-if (fld === 'scope') return o.scope === 'ids' ? 'ids' : 'all';
-if (fld === 'prob') return Math.round(Number(o.prob) || 8);
-return o.on !== false;
-}
-if (k.indexOf('wb.') === 0) {
-const fld = k.slice(3), o = _grWbScoped();
-if (fld === 'on') return o.on !== false;
-if (fld === 'kReply') return Math.round(Number(o.kReply) || 34);
-if (fld === 'kFound') return Math.round(Number(o.kFound) || 33);
-if (fld === 'kMore') return Math.round(Number(o.kMore) || 33);
-return Math.round(Number(o.prob) || 20);
-}
-if (k.indexOf('em.') === 0) {
-const fld = k.slice(3), o = _grEmScoped();
-if (fld === 'mode') return o.mode || 'mixed';
-if (fld === 'tagStyle') return o.tagStyle === 'frame' ? 'frame' : 'plain';
-if (fld === 'probMood') return Math.round(Number(o.probMood) || 70);
-if (fld === 'probHeart') return Math.round(Number(o.probHeart) || 40);
-if (fld === 'probIntent') return Math.round(Number(o.probIntent) || 40);
-if (fld === 'rcAppendProb') return Math.round(Number(o.rcAppendProb) || 20);
-if (fld === 'rcReplaceProb') return Math.round(Number(o.rcReplaceProb) || 0);
-return 0;
-}
-if (k.indexOf('col.') === 0) {
-const fld = k.slice(4), o = _grColScoped();
-if (fld === 'taSendMin') return Math.round(Number(o.taSendMin) || 1);
-if (fld === 'taSendMax') return Math.max(Number(o.taSendMin) || 1, Math.round(Number(o.taSendMax) || 2));
-if (fld === 'taMsgProb') return Math.round(Number(o.taMsgProb) || 15);
-if (fld === 'taMailProb') return Math.round(Number(o.taMailProb) || 15);
-if (fld === 'taSendProb') return Math.round(Number(o.taSendProb) || 10);
-return Number(o[fld]) ? 1 : 0;
-}
-if (k.indexOf('mb.') === 0) {
-const fld = k.slice(3), o = _grMbScoped();
-return Math.round(Number(o[fld]) || 0);
-}
-if (k.indexOf('mom.') === 0) {
-const fld = k.slice(4), o = _grMomScoped();
-const dv = (_grDefs().momentsSettings || {})[fld];
-return Math.round(Number(o[fld] === undefined ? dv : o[fld]) || 0);
-}
-if (k === 'cj.cardProb') {
-const cid = _grTargetCid() || _grFirstCid();
-const en = cid && data.cjian && data.cjian.by && data.cjian.by[cid];
-return (en && typeof en.cardProb === 'number' && isFinite(en.cardProb)) ? Math.round(en.cardProb) : 40;
-}
-if (k.indexOf('cj.') === 0) {
-const fld = k.slice(3), o = _grObj('cjian');
-if (fld === 'luck') return (typeof o.luck === 'number' && isFinite(o.luck)) ? Math.max(0, Math.min(3, Math.round(o.luck))) : 2;
-return Math.round(Number(o[fld]) || 0);
-}
-if (k.indexOf('sx.by.') === 0) {
-const fld = k.slice(6), b = _grSxBase();
-return Math.round(Number(b[fld]) || 0);
-}
-if (k === 'xn.replyMode') return _grXnx().replyMode === 'one' ? 'one' : 'random';
-if (k === 'xn.pickMode') return _grXnx().pickMode === 'multi' ? 'multi' : 'one';
-if (k === 'xn.wishMode') return _grXnx().wishMode === 'hold' ? 'hold' : 'auto';
-if (k === 'xn.replyMin') return Math.round(Number(_grXnx().replyMin) || 1);
-if (k === 'xn.replyMax') return Math.max(Math.round(Number(_grXnx().replyMin) || 1), Math.round(Number(_grXnx().replyMax) || 3));
-if (k === 'call.resume') return data.callResumeOnReload !== false;
-if (k.indexOf('call.') === 0) {
-const fld = k.slice(5), o = _grCallScoped();
-const dv = (_grDefs().callSettings || {})[fld];
-return Math.round(Number(o[fld] === undefined ? dv : o[fld]) || 0);
-}
-if (k === 'dv.on') return !!_grDvBase().on;
-if (k === 'dv.deck') return _grDvBase().deck || 'both';
-if (k === 'dv.n') return _grDvBase().n;
-if (k === 'dv.prob') return Math.round(Number(_grDvBase().prob) || 15);
-if (k === 'dv.nMin') return Math.max(1, Math.round(Number(_grDvBase().nMin) || 1));
-if (k === 'dv.nMax') return Math.max(Number(_grDvBase().nMin) || 1, Math.round(Number(_grDvBase().nMax) || 5));
-if (k === 'dl.on') return _grDlBase().on !== false;
-if (k === 'dl.prob') return Math.round(Number(_grDlBase().prob) || 6);
-if (k === 'dl.nMin') return Math.max(1, Math.round(Number(_grDlBase().nMin) || 1));
-if (k === 'dl.nMax') return Math.max(Number(_grDlBase().nMin) || 1, Math.round(Number(_grDlBase().nMax) || 2));
-const _v = _grBhV(k, '');
-return (typeof _v === 'boolean') ? (_v ? 1 : 0) : _v;
-}
-function _grPlanCard() {
-if (typeof _planAll !== 'function' || typeof PLAN_KEYS === 'undefined') return '';
-const chips = _planAll().map(p => '<button type="button" class="gr-chip" data-gr-plan="' + _grEsc(p.id) + '">' + _grEsc(p.name) + '</button>').join('')
-+ '<button type="button" class="gr-chip" data-gr-plan="__reset__">恢复出厂</button>';
-return _grCard('回复方案', '套到全部 TA · 存新方案 · 自动换',
-'<div class="gr-chips">' + chips + '</div>'
-+ '<div class="gr-row"><span>存为新方案</span><input type="text" id="grPlanName" maxlength="12" placeholder="方案名字" style="width:116px"><button type="button" class="gr-chip" data-gr-plan-save="1">保存</button></div>'
-+ _grChkRow('plan.auto', '让 TA 自己挑方案', _grGetChk('plan.auto'))
-+ _grNumRow('plan.swap', 'TA 自己想换方案的概率（%）', _grGetVal('plan.swap'))
-+ '<p class="gr-note">方案会把这套里的节奏／表达／主动概率同步写给每一位 TA；之后仍可单独改某一位。</p>');
-}
-function _grPaceHTML() {
-return _grPlanCard()
-+ _grCard('回复快慢与条数', 'TA 多久回 · 一次几条',
-_grNumRow('rsMin', '最短回复（秒）', _grNumV('rsMin')) + _grNumRow('rsMax', '最长回复（秒）', _grNumV('rsMax'))
-+ _grNumRow('replyMin', '最少回复条数', _grNumV('replyMin')) + _grNumRow('replyMax', '最多回复条数', _grNumV('replyMax')))
-+ _grCard('已读不回', '回不回 · 按状态浮动',
-_grChkRow('rnOn', '允许「已读不回」', _grBhOn('rnOn'))
-+ _grNumRow('rnProb', '已读不回概率（%）', _grNumV('rnProb'))
-+ _grChkRow('rnByState', '按 TA 此刻在做什么浮动', _grBhOn('rnByState'))
-+ _grChkRow('rnTipOn', '连续已读不回之后的说明语', _grBhOn('rnTipOn'))
-+ _grNumRow('rnTipProb', '换说明语的概率（%）', _grNumV('rnTipProb')))
-+ _grCard('话没挤过来', '另一道拦截',
-_grChkRow('strayOn', '允许「话没挤过来」', _grBhOn('strayOn'))
-+ _grNumRow('strayProb', '话没挤过来的概率（%）', _grNumV('strayProb')));
-}
-function _grScoreHTML() {
-if (_GR_SK !== 'all') return '<div class="gr-card"><div class="gr-card-h"><b>打分与理解</b><small>全站一份</small></div><p class="gr-note">话题意愿度、回复满意度、话的理解度三项只存一份全站账，不按联系人或群分开；请切到「全站（所有 TA）」里改。</p></div>';
-const tw = _grObj('topicWill'), rs = _grObj('replySat'), ud = _grObj('understand');
-const gopts = [['reply', '回你的那位'], ['all', '全群整体'], ['each', '每位成员']];
-const twg = tw.group === 'all' || tw.group === 'each' ? tw.group : 'reply';
-const rsg = rs.group === 'all' || rs.group === 'each' ? rs.group : 'reply';
-const udg = ud.group === 'all' || ud.group === 'each' ? ud.group : 'reply';
-const twScope = tw.scope === 'ids' ? 'ids' : 'all';
-const twIds = Array.isArray(tw.ids) ? tw.ids : [];
-const whoChips = _grSingles().map(c => '<button type="button" class="gr-chip' + (twIds.indexOf(c.id) >= 0 ? ' on' : '') + '" data-gr-twcid="' + _grEsc(c.id) + '">' + _grEsc((typeof chatNameOf === 'function' && chatNameOf(c)) || c.name || 'TA') + '</button>').join('');
-return _grCard('话题意愿度', '你发消息时 TA 看你上不上心',
-_grChkRow('tw.on', '开启话题意愿度', tw.on !== false)
-+ _grSP('tw.prob', '触发概率（%）', Math.round(Number(tw.prob) || 8))
-+ _grChipsRow('tw.scope', [['all', '全部联系人'], ['ids', '指定联系人']], twScope, '作用对象')
-+ (twScope === 'ids' ? '<div class="gr-chips" data-gr-twids>' + whoChips + '</div>' : '')
-+ _grChipsRow('tw.group', gopts, twg, '群聊给谁打意愿度'))
-+ _grCard('回复满意度', 'TA 给你这一轮回复打分',
-_grChkRow('rs.on', '开启回复满意度', rs.on !== false)
-+ _grSP('rs.prob', '触发概率（%）', Math.round(Number(rs.prob) || 8))
-+ _grChipsRow('rs.group', gopts, rsg, '群聊给谁打满意度'))
-+ _grCard('话的理解度', 'TA 看你对它的话理解多少',
-_grChkRow('ud.on', '开启话的理解度', ud.on !== false)
-+ _grSP('ud.prob', '触发概率（%）', Math.round(Number(ud.prob) || 8))
-+ _grChipsRow('ud.group', gopts, udg, '群聊给谁打理解度'));
-}
-function _grExpressHTML() {
-const em = _grObj('emotion');
-const mode = em.mode || 'mixed';
-const punct = _GR_PUNCT.map(p => '<button type="button" class="gr-chip' + (_grBhOn(p[0]) ? ' on' : '') + '" data-gr-chip="' + p[0] + '" data-gr-val="' + (_grBhOn(p[0]) ? '1' : '0') + '">' + _grEsc(p[1]) + '</button>').join('');
-return _grCard('TA 自己标那两枚签', _GR_SK === 'all' ? '「这句说谁」·「这句本意」' : '只改选中对象的概率；总闸全站一份',
-(_GR_SK === 'all' ? (_grChkRow('ref.on', '开启「这句说谁」', data.referOn !== false) + _grChkRow('ref.meantOn', '开启「这句本意」', data.meantOn !== false)) : '')
-+ _grNumRow('referProb', '「这句说谁」自己标的概率（%）', _grNumV('referProb'))
-+ _grNumRow('meantProb', '「这句本意」自己标的概率（%）', _grNumV('meantProb')))
-+ _grCard('多字卡拼句', '拼句 · 标点 · 继续说',
-_grChkRow('pyEnabled', '开启多字卡回复', _grBhOn('pyEnabled'))
-+ _grNumRow('pyProb', '多字卡概率（%）', _grNumV('pyProb'))
-+ _grNumRow('pyMin', '最少张数', _grNumV('pyMin'))
-+ _grNumRow('pyMax', '最多张数', _grNumV('pyMax'))
-+ _grChkRow('pyPunctEnabled', '拼接随机标点', _grBhOn('pyPunctEnabled'))
-+ '<div class="gr-sub">拼接符号（至少留一枚）</div><div class="gr-chips" data-gr-punct>' + punct + '</div>'
-+ _grChkRow('csNormal', '让对方继续说 · 按正常回复时间', _grBhOn('csNormal'))
-+ _grChkRow('csTriggerName', '点顶部昵称触发继续说', _grBhOn('csTriggerName')))
-+ _grCard('回复时夹带', '表情包 · 图片 · 语音 · 撤回',
-_grNumRow('touchProb', '拍一拍概率（%）', _grNumV('touchProb'))
-+ _grNumRow('stickerProb', '表情包概率（%）', _grNumV('stickerProb'))
-+ _grChkRow('tsEnabled', '表情包／图片附带文字', _grBhOn('tsEnabled'))
-+ _grNumRow('tsMin', '同一气泡附带图最少张数', _grNumV('tsMin'))
-+ _grNumRow('tsMax', '同一气泡附带图最多张数', _grNumV('tsMax'))
-+ _grNumRow('emojiProb', 'emoji 概率（%）', _grNumV('emojiProb'))
-+ _grNumRow('kaomojiProb', '颜文字概率（%）', _grNumV('kaomojiProb'))
-+ _grNumRow('imageProb', '图片概率（%）', _grNumV('imageProb'))
-+ _grNumRow('voiceProb', '语音概率（%）', _grNumV('voiceProb'))
-+ _grNumRow('quoteProb', '引用概率（%）', _grNumV('quoteProb'))
-+ _grNumRow('rcProb', '撤回概率（%）', _grNumV('rcProb'))
-+ _grNumRow('rcRefix', '撤回补发概率（%）', _grNumV('rcRefix'))
-+ _grChkRow('!recallEnable', '禁止联系人撤回消息', _grBhOn('recallEnable')))
-+ (_GR_SK === 'group'
-? _grCard('聊天情绪', '群聊没有自己的情绪档', '<p class="gr-note">群里按发言的那一位取情绪设置；要改某位 TA 的情绪请切到「指定联系人」，或切到「全站（所有 TA）」。 </p>')
-: _grCard('聊天情绪', _GR_SK === 'all' ? '情绪 · 心意 · 意图 · 连接词' : '只改选中的这位 TA',
-_grChipsRow('em.mode', _GR_EMO_MODES, mode, '模式')
-+ _grChipsRow('em.tagStyle', [['plain', '素排'], ['frame', '灰底小签']], em.tagStyle === 'frame' ? 'frame' : 'plain', '标签样式')
-+ _grChkRow('em.tagGroup', '显示分组名', em.tagGroup === true)
-+ _grSP('em.probMood', '情绪字卡概率（%）', Math.round(Number(em.probMood) || 70))
-+ _grSP('em.probHeart', '心意字卡概率（%）', Math.round(Number(em.probHeart) || 40))
-+ _grSP('em.probIntent', '意图字卡概率（%）', Math.round(Number(em.probIntent) || 40))
-+ _grSP('em.rcAppendProb', '连接词·句尾补一句（%）', Math.round(Number(em.rcAppendProb) || 20))
-+ _grSP('em.rcReplaceProb', '连接词·只回这个词（%）', Math.round(Number(em.rcReplaceProb) || 0))
-+ '<p class="gr-note">' + (_GR_SK === 'all' ? '改聊天情绪会收掉各 TA 单独存过的情绪覆盖，全部跟随这里。' : '这里只写选中这一位的情绪覆盖，不动其他 TA。') + '</p>'));
-}
-function _grCardHTML() {
-const wb = _grObj('wishBack');
-const dv = _grDvBase(), dl = _grDlBase();
-const gs = _GR_SK === 'group';
-const dvOff = gs || (typeof featOff === 'function' && featOff('divine'));
-const dlOff = gs || (typeof featOff === 'function' && featOff('deal'));
-const dvN = dv.n === 'mix' ? 'mix' : (dv.n === 'free' ? 'free' : String(dv.n));
-const nOpts = [['free', '自由抽牌'], ['1', '一张'], ['3', '三张'], ['5', '五张'], ['mix', '随机混合']];
-return _grCard('想收到的回复', _GR_SK === 'all' ? '回完再补一张卡' : '只改选中对象的概率与占比；总闸全站一份',
-(_GR_SK === 'all' ? _grChkRow('wb.on', '开启想收到的回复', wb.on !== false) : '')
-+ _grSP('wb.prob', '触发概率（%）', Math.round(Number(wb.prob) || 20))
-+ '<div class="gr-sub">卡头三种的占比（%）</div>'
-+ _grSP('wb.kReply', '想收到的回复', Math.round(Number(wb.kReply) || 34))
-+ _grSP('wb.kFound', '翻到了你说过的话', Math.round(Number(wb.kFound) || 33))
-+ _grSP('wb.kMore', '想要更多字卡', Math.round(Number(wb.kMore) || 33))
-+ '<p class="gr-note">' + (_GR_SK === 'all' ? '保存后会收掉各 TA 单设的占比与概率，全部跟随这里。' : '总闸「开启想收到的回复」全站一份；其余概率与占比只覆盖选中对象。') + '</p>')
-+ (dvOff ? _grCard('TA 发牌面', gs ? '群聊没有这一项' : '占卜功能已收起', '<p class="gr-note">' + (gs ? 'TA 发牌面只在单聊生效，请切到「指定联系人」或全站。' : '占卜已在「功能管理」里收起，此项停用；打开后可在这里统一设置。') + '</p>')
-: _grCard('TA 发牌面', 'TA 自己抽一张发给你',
-_grChkRow('dv.on', '开启 TA 发牌面', dv.on)
-+ _grChipsRow('dv.deck', [['tarot', '塔罗'], ['lenormand', '雷诺曼'], ['both', '两种都有']], dv.deck || 'both', '用哪一副')
-+ _grChipsRow('dv.n', nOpts, dvN, '抽几张')
-+ '<div class="gr-sub">随机混合时启用哪几档</div><div class="gr-chips">' + [['free', '自由抽牌'], ['1', '一张'], ['3', '三张'], ['5', '五张']].map(o => '<button type="button" class="gr-chip' + (((dv.mixSet || []).map(String)).indexOf(o[0]) >= 0 ? ' on' : '') + '" data-gr-mix="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>'
-+ _grNumRow('dv.nMin', '自由抽牌最少张数', Math.max(1, Number(dv.nMin) || 1))
-+ _grNumRow('dv.nMax', '自由抽牌最多张数', Math.max(1, Number(dv.nMax) || 5))
-+ _grNumRow('dv.prob', '每轮开口时发牌的几率（%）', Math.round(Number(dv.prob) || 15))))
-+ (dlOff ? _grCard('TA 抽字卡', gs ? '群聊没有这一项' : '递牌功能已收起', '<p class="gr-note">' + (gs ? 'TA 抽字卡只在单聊生效，请切到「指定联系人」或全站。' : '递牌已在「功能管理」里收起，此项停用；打开后可在这里统一设置。') + '</p>')
-: _grCard('TA 抽字卡', 'TA 偶尔自己抽几张递给你',
-_grChkRow('dl.on', '开启 TA 抽字卡', dl.on !== false)
-+ _grNumRow('dl.nMin', '最少抽几张', Math.max(1, Number(dl.nMin) || 1))
-+ _grNumRow('dl.nMax', '最多抽几张', Math.max(1, Number(dl.nMax) || 2))
-+ _grNumRow('dl.prob', '每轮开口时抽字卡的几率（%）', Math.round(Number(dl.prob) || 6))));
-}
-function _grActiveHTML() {
-const silentAll = _grGetChk('silent.all');
-const mbOff = typeof featOff === 'function' && featOff('mailbox');
-const silentChips = (data.contacts || []).filter(c => c && c.id).map(c => '<button type="button" class="gr-chip' + (typeof chatSilentOn === 'function' && chatSilentOn(c.id) ? ' on' : '') + '" data-gr-silent="' + _grEsc(c.id) + '">' + _grEsc((typeof chatNameOf === 'function' && chatNameOf(c)) || c.name || 'TA') + '</button>').join('') || '<span class="gr-msg">还没有联系人</span>';
-return _grCard('主动找你', '什么时候开口 · 多久一次',
-_grChkRow('asEnabled', '开启主动发送', _grBhOn('asEnabled'))
-+ _grNumRow('asProb', '主动概率（%）', _grNumV('asProb'))
-+ _grNumRow('asMin', '最少间隔（分钟）', _grNumV('asMin'))
-+ _grNumRow('asMax', '最多间隔（分钟）', _grNumV('asMax'))
-+ _grNumRow('asCountMin', '条数最少', _grNumV('asCountMin'))
-+ _grNumRow('asCountMax', '条数最多', _grNumV('asCountMax'))
-+ _grChkRow('dndEnabled', '拉长主动找我的间隔（最长 3 小时一次）', _grBhOn('dndEnabled'))
-+ _grChkRow('asBadge', '主动消息显示「主动」小签', _grBhOn('asBadge'))
-+ _grChkRow('asByState', '按 TA 此刻在做什么浮动间隔', _grBhOn('asByState'))
-+ _grNumRow('asGroupProb', '其中说给群（%）', _grNumV('asGroupProb')))
-+ _grCard('回忆闪回', 'TA 自己开口时提旧话',
-_grNumRow('flashProb', '每次开口提旧话的机会（%）', _grNumV('flashProb')))
-+ (mbOff ? _grCard('强制拆开未读的信', '信箱已收起', '<p class="gr-note">信箱已在「功能管理」里收起，此项停用。</p>')
-: _grCard('强制拆开未读的信', '进聊天页时 TA 自己摊开',
-_grChkRow('mbOpenOn', 'TA 会把没拆的信直接摊在你面前', _grBhOn('mbOpenOn'))
-+ _grNumRow('mbOpenProb', '每次进聊天页的触发概率（%）', _grNumV('mbOpenProb'))))
-+ _grCard('免打扰', '按人或全部关掉主动冒泡',
-_grChkRow('silent.all', '全部 TA 开启免打扰', silentAll)
-+ '<div class="gr-sub">单独控制某一位</div><div class="gr-chips">' + silentChips + '</div>');
-}
-function _grCollectHTML() {
-const mb = _grObj('mailbox');
-const mbRows = _GR_MB_KEYS.map(x => _grRowOr('mb.' + x[0], x[1], _grGetVal('mb.' + x[0]))).join('');
-const mbBools = _GR_MB_BOOLS.map(x => _grChkRow('mb.' + x[0], x[1], _grGetChk('mb.' + x[0]))).join('');
-const mbCard = (_GR_SK === 'group')
-? _grCard('信箱', '群聊没有信箱', '<p class="gr-note">信箱按单聊联系人各一册（群聊不写信）；要改某位的信箱请切到「指定联系人」。</p>')
-: _grCard('信箱', _GR_SK === 'all' ? 'TA 主动写信与回信（全部 TA 默认）' : '只改选中的这位 TA',
-mbBools + mbRows
-+ '<p class="gr-note">' + (_GR_SK === 'all' ? '改这里会收掉各 TA 在信箱设置里单独设过的覆盖，全部跟随这里。' : '这里只写选中这一位的单独覆盖，不动其他 TA。') + '</p>');
-return mbCard
-+ _grCard('收藏', _GR_SK === 'all' ? 'TA 自动收藏与发回（全部 TA 默认）' : '只改选中对象的三项收藏概率',
-(_GR_SK === 'all' ? _grChkRow('col.taMsgOn', 'TA 自动收藏聊天消息', _grGetChk('col.taMsgOn')) : '')
-+ _grNumRow('col.taMsgProb', '聊天消息（%）', _grGetVal('col.taMsgProb'))
-+ (_GR_SK === 'all' ? _grChkRow('col.taMailOn', 'TA 自动收藏信件', _grGetChk('col.taMailOn')) : '')
-+ _grNumRow('col.taMailProb', '信件（%）', _grGetVal('col.taMailProb'))
-+ (_GR_SK === 'all' ? _grChkRow('col.taSendOn', 'TA 把收藏发回聊天', _grGetChk('col.taSendOn')) : '')
-+ _grNumRow('col.taSendProb', '发回聊天（%）', _grGetVal('col.taSendProb'))
-+ (_GR_SK === 'all' ? (_grNumRow('col.taSendMin', '一次发回最少条数', _grGetVal('col.taSendMin')) + _grNumRow('col.taSendMax', '一次发回最多条数', _grGetVal('col.taSendMax'))) : '')
-+ '<p class="gr-note">' + (_GR_SK === 'all' ? '保存后会收掉各 TA 单设的收藏覆盖，全部跟随这里。' : '三项收藏概率按选中对象单独覆盖；开关与发回条数区间只存一份全站账。') + '</p>');
-}
-function _grRowOr(k, label, val) { return _grNumRow(k, label, val); }
-function _grMomentsHTML() {
-return _grCard('朋友圈', 'TA 发动态 · 点赞评论 · 收藏（全部 TA 默认）',
-_grChkRow('mom.postEnabled', '允许 TA 发朋友圈', _grGetChk('mom.postEnabled'))
-+ (_GR_SK === 'all' ? _grChkRow('mom.momentPopup', '朋友圈互动提醒弹窗', _grGetChk('mom.momentPopup')) : '')
-+ _GR_MM_KEYS.map(k => _grNumRow('mom.' + k, _GR_MOM_LABEL[k], _grGetVal('mom.' + k))).join('')
-+ '<p class="gr-note">' + (_GR_SK === 'all' ? '改这里会收掉各 TA 在朋友圈设置里单独设过的覆盖，全部跟随这里。' : '除「互动提醒弹窗」全站一份外，其余项按选中对象单独覆盖。') + '</p>');
-}
-function _grWorldHTML() {
-if (_GR_SK === 'group') return '<div class="gr-card"><div class="gr-card-h"><b>世界感知</b><small>群聊没有这一项</small></div><p class="gr-note">世界感知与感知卡只面向单聊 TA；请切到「全站（所有 TA）」或「指定联系人」。</p></div>';
-const cjBools = [
-['cj.enabled', '靠近提示'], ['cj.moodOn', '情绪感知（含「你」那一行）'], ['cj.sgOn', '情绪卡里的语气行'],
-['cj.readOn', 'TA 读你的台词'], ['cj.btOn', '心动感知'], ['cj.ngOn', '干扰感知'], ['cj.undOn', '接住感知'],
-['cj.timeOn', 'TA 那边的时间'], ['cj.chipOn', '聊天顶栏那行小字'], ['cj.talkBlinkOn', 'TA 开口时状态可能变'],
-['cj.hideOn', 'TA 可以主动收起状态'], ['cj.hideTimeOn', '暂隐时一并收起点时刻']
-];
-const cardCard = _grCard('感知卡', _GR_SK === 'all' ? '世界感知偶尔来一张' : '只改选中的这位 TA',
-_grSP('cj.cardProb', '每次机会的发卡概率（%）', _grGetVal('cj.cardProb'))
-+ '<div class="gr-row"><span>手动发一张给别人看</span><button type="button" class="gr-chip" data-gr-cj-now="1">' + (_GR_SK === 'contact' ? '现在给这位 TA 发一张' : '现在给全部 TA 各发一张') + '</button></div>');
-if (_GR_SK === 'contact') {
-return cardCard
-+ _grCard('世界感知 · 按这位 TA', '只改选中的这一位',
-_grChkRow('cj.timeOn', 'TA 那边的时间', _grGetChk('cj.timeOn'))
-+ '<p class="gr-note">其余世界感知开关（靠近提示、情绪感知、状态暂隐、概率活法等）只存一份全站账，请切到「全站（所有 TA）」改。</p>');
-}
-return cardCard
-+ _grCard('世界感知开关', '时间 · 情绪 · 状态 · 暂隐（全站一份）',
-cjBools.map(x => _grChkRow(x[0], x[1], _grGetChk(x[0]))).join('')
-+ _grSP('cj.talkBlinkProb', 'TA 开口时换状态的概率（%）', _grGetVal('cj.talkBlinkProb'))
-+ _grSP('cj.hideProb', '主动收起状态的概率（%）', _grGetVal('cj.hideProb'))
-+ _grSP('cj.hideWake', '暂停中叫醒概率（%）', _grGetVal('cj.hideWake'))
-+ _grChipsRow('cj.luck', [['0', '固定'], ['1', '温和'], ['2', '自然'], ['3', '任性']], String(_grGetVal('cj.luck')), '概率的活法'));
-}
-function _grSxHTML() {
-if (_GR_SK === 'group') return '<div class="gr-card"><div class="gr-card-h"><b>时讯与心讯</b><small>群聊没有这一项</small></div><p class="gr-note">时讯与心讯只面向单聊联系人；请切到「全站（所有 TA）」或「指定联系人」。</p></div>';
-const sb = _grSxBase();
-const pkeys = sb.punctKeys || [];
-const sxCard = _grCard('时讯', _GR_SK === 'all' ? '回复 · 主动发讯 · 拼句' : '只改选中的这一位 TA',
-_grChkRow('sx.actAll', '全站总闸：联系人可以主动发时讯', _grGetChk('sx.actAll'))
-+ _grChkRow('sx.by.active', '这位／全部 TA 都可以主动发时讯', _grGetChk('sx.by.active'))
-+ _GR_SX_KEYS.map(x => _grRowOr('sx.by.' + x[0], x[1], _grGetVal('sx.by.' + x[0]))).join('')
-+ _grChkRow('sx.by.punct', '时讯拼句随机标点', _grGetChk('sx.by.punct'))
-+ '<div class="gr-sub">时讯拼接符号（至少留一枚）</div><div class="gr-chips">'
-+ _GR_SX_PUNCT.map(x => '<button type="button" class="gr-chip' + (pkeys.indexOf(x[0]) >= 0 ? ' on' : '') + '" data-gr-sxpk="' + x[0] + '">' + _grEsc(x[1]) + '</button>').join('') + '</div>');
-if (_GR_SK === 'contact') return sxCard + '<div class="gr-card"><div class="gr-card-h"><b>心讯</b><small>全站一份</small></div><p class="gr-note">心讯的回牌档、发卡方式、心愿卡模式只存一份全站账；请切到「全站（所有 TA）」改。</p></div>';
-return sxCard + _grCard('心讯', 'TA 回牌档 · 发卡方式 · 心愿卡（全站一份）',
-_grChipsRow('xn.replyMode', [['one', '一人一句（固定一张）'], ['random', '每轮随机张数']], _grGetVal('xn.replyMode'), 'TA 回牌档')
-+ _grNumRow('xn.replyMin', '每轮最少回几张', _grGetVal('xn.replyMin'))
-+ _grNumRow('xn.replyMax', '每轮最多回几张', _grGetVal('xn.replyMax'))
-+ _grChipsRow('xn.pickMode', [['one', '直接发'], ['multi', '多选']], _grGetVal('xn.pickMode'), '发卡方式')
-+ _grChipsRow('xn.wishMode', [['auto', '自动更新'], ['hold', '保持']], _grGetVal('xn.wishMode'), '心愿卡模式'));
-}
-function _grCallHTML() {
-if (_GR_SK === 'group') return '<div class="gr-card"><div class="gr-card-h"><b>通话</b><small>群聊没有通话</small></div><p class="gr-note">群聊不能通话；通话参数按单聊 TA 一位一份（或全站默认）。请切到「全站（所有 TA）」或「指定联系人」。</p></div>';
-return _grCard('通话', _GR_SK === 'all' ? '全站默认 · 语音／视频 · 来电' : '只改选中的这位 TA 的通话参数',
-_GR_CALL_BOOLS.map(x => _grChkRow('call.' + x[0], x[1], _grGetChk('call.' + x[0]))).join('')
-+ _grChkRow('call.resume', '刷新页面不打断通话', _grGetChk('call.resume'))
-+ _GR_CALL_KEYS.map(x => _grRowOr('call.' + x[0], x[1], _grGetVal('call.' + x[0]))).join('')
-+ '<p class="gr-note">改这里会收掉各 TA 单独设过的通话参数覆盖，全部跟随这里。</p>');
-}
-function _grFeatHTML() {
-if (_GR_SK !== 'all') return '<div class="gr-card"><div class="gr-card-h"><b>功能开关</b><small>全站一份</small></div><p class="gr-note">功能管理开关全站共用，不按联系人或群分开；请切到「全站（所有 TA）」改。</p></div>';
-if (typeof FEAT_REGS === 'undefined' || !Array.isArray(FEAT_REGS)) return '<p class="gr-msg">功能管理还没就绪</p>';
-return _grCard('功能管理', '关闭＝这项功能对你和 TA 一起停用',
-FEAT_REGS.map(f => '<label class="gr-chk"><input type="checkbox" data-gr-feat="' + _grEsc(f.key) + '"' + (!(typeof featOff === 'function' && featOff(f.key)) ? ' checked' : '') + '><span>' + _grEsc(f.name) + '<small>' + _grEsc(f.d || '') + '</small></span></label>').join('')
-+ '<p class="gr-note">与「更多 → 功能管理」同一本账；数据不会删。</p>');
-}
-function _grMyHTML() {
-const enter = _grBhOn('enterSend'), merge = _grBhOn('meMergeSend');
-if (_GR_SK !== 'all') {
-return _grCard('我方输入', '只改选中的这一位／这一个群',
-_grChkRow('enterSend', '回车键发送消息', enter)
-+ _grChkRow('meMergeSend', '文字和图片合成一条气泡', merge)
-+ '<p class="gr-note">批量发送、发送语音、发送视频、允许删除消息只存一份全站账，请切到「全站（所有 TA）」改。</p>');
-}
-return _grCard('我方输入', '只影响我这侧（全站一份）',
-_grChkRow('enterSend', '回车键发送消息', enter)
-+ _grChkRow('meMergeSend', '文字和图片合成一条气泡', merge)
-+ _grChkRow('my.batchSend', '批量发送', _grGetChk('my.batchSend'))
-+ _grChkRow('my.voiceSend', '发送语音', _grGetChk('my.voiceSend'))
-+ _grChkRow('my.videoSend', '发送视频', _grGetChk('my.videoSend'))
-+ _grChkRow('my.delMsgOn', '允许删除消息', _grGetChk('my.delMsgOn')));
-}
-function _grRenderScope() {
-const host = document.getElementById('grScope');
-if (!host) return;
-const singles = _grSingles(), groups = _grGroups();
-if (_GR_SK === 'contact' && !singles.some(c => c.id === _GR_SCID)) _GR_SCID = singles[0] ? singles[0].id : '';
-if (_GR_SK === 'group' && !groups.some(c => c.id === _GR_SCID)) _GR_SCID = groups[0] ? groups[0].id : '';
-if (_GR_SK !== 'all' && !_GR_SCID) _GR_SK = 'all';
-const nm = c => (typeof chatNameOf === 'function' && chatNameOf(c)) || c.name || 'TA';
-const kinds = [['all', '全站（所有 TA）'], ['contact', '指定联系人'], ['group', '指定群聊']];
-let h = '<div class="gr-scope-row">' + kinds.map(o => '<button type="button" class="gr-chip' + (_GR_SK === o[0] ? ' on' : '') + '" data-gr-sk="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>';
-if (_GR_SK === 'contact') {
-h += '<div class="gr-scope-row">' + (singles.length ? singles.map(c => '<button type="button" class="gr-chip' + (c.id === _GR_SCID ? ' on' : '') + '" data-gr-scid="' + _grEsc(c.id) + '">' + _grEsc(nm(c)) + '</button>').join('') : '<span class="gr-msg">还没有联系人</span>') + '</div>';
-} else if (_GR_SK === 'group') {
-h += '<div class="gr-scope-row">' + (groups.length ? groups.map(c => '<button type="button" class="gr-chip' + (c.id === _GR_SCID ? ' on' : '') + '" data-gr-scid="' + _grEsc(c.id) + '">' + _grEsc(nm(c)) + '</button>').join('') : '<span class="gr-msg">还没有群聊</span>') + '</div>';
-}
-const tip = _GR_SK === 'all' ? '改一格＝全部 TA 一起改。'
-: (_GR_SK === 'contact' ? '只改选中的这一位 TA；标「全站一份」的项（打分与理解、话题意愿度、功能开关等）仍改全站。'
-: '只改选中的这一个群聊的共享设置；群里每位成员的单独覆盖仍在群成员自己的设置里调。');
-h += '<p class="gr-scope-note">' + tip + '</p>';
-host.innerHTML = h;
-}
-function renderGlobalReplyPage() {
-const host = document.getElementById('grBody');
-const tabs = document.getElementById('grTabs');
-if (!host || !tabs) return;
-_grRenderScope();
-if (!_GR_CATS.some(c => c.id === _GR_TAB)) _GR_TAB = _GR_CATS[0].id;
-tabs.innerHTML = _GR_CATS.map(c => '<button type="button" class="gr-tab' + (c.id === _GR_TAB ? ' on' : '') + '" data-gr-tab="' + c.id + '" role="tab" aria-selected="' + (c.id === _GR_TAB ? 'true' : 'false') + '">' + c.name + '</button>').join('');
-let h = '';
-if (_GR_TAB === 'pace') h = _grPaceHTML();
-else if (_GR_TAB === 'score') h = _grScoreHTML();
-else if (_GR_TAB === 'express') h = _grExpressHTML();
-else if (_GR_TAB === 'card') h = _grCardHTML();
-else if (_GR_TAB === 'active') h = _grActiveHTML();
-else if (_GR_TAB === 'collect') h = _grCollectHTML();
-else if (_GR_TAB === 'moments') h = _grMomentsHTML();
-else if (_GR_TAB === 'world') h = _grWorldHTML();
-else if (_GR_TAB === 'sx') h = _grSxHTML();
-else if (_GR_TAB === 'call') h = _grCallHTML();
-else if (_GR_TAB === 'my') h = _grMyHTML();
-else if (_GR_TAB === 'feat') h = _grFeatHTML();
-host.innerHTML = '<div class="gr-cat">' + h + '</div>';
-_grPaintValues();
-}
-(function () {
-if (window.__grBound) return;
-window.__grBound = 1;
-const root = () => document.getElementById('gReplySetView');
-function onField(el) {
-if (!root() || !el) return;
-if (el.dataset && el.dataset.grFeat) {
-if (typeof featSet === 'function') featSet(el.dataset.grFeat, !el.checked);
-renderGlobalReplyPage();
-return;
-}
-if (el.dataset && el.dataset.grNum) {
-const k = el.dataset.grNum;
-const raw = _grNumParse(el.value, null);
-if (raw === null) { _grPaintValues(); return; }
-if (k === 'plan.swap') { _grPlanSwap(raw); return; }
-if (k.indexOf('dv.') === 0) { const patch = {}; patch[k.slice(3)] = raw; _grDvPatch(patch); return; }
-if (k.indexOf('dl.') === 0) { const patch = {}; patch[k.slice(3)] = raw; _grDlPatch(patch); return; }
-if (/^(tw|rs|ud|wb|em|col|mb|mom|cj|sx|xn|call)\./.test(k) || k === 'cj.cardProb') {
-_grSetSpecial(k, raw); return;
-}
-_grSetBh(k, raw); return;
-}
-if (el.dataset && el.dataset.grChk) {
-const k = el.dataset.grChk, on = !!el.checked;
-if (k === 'plan.auto') { _grPlanAuto(on); return; }
-if (/^(ref|my|silent)\./.test(k) || /^(tw|rs|ud|wb|em|col|mb|mom|cj|sx|xn|call)\./.test(k) || k === 'silent.all' || k === 'em.tagGroup') {
-_grSetSpecial(k, on); return;
-}
-if (k === 'dv.on') { _grDvPatch({ on: on }); return; }
-if (k === 'dl.on') { _grDlPatch({ on: on }); return; }
-_grSetBh(k, on); return;
-}
-}
-document.addEventListener('change', e => {
-const t = e.target;
-if (!t || !root() || !root().contains(t)) return;
-if (t.matches && (t.matches('[data-gr-num]') || t.matches('[data-gr-chk]') || t.matches('[data-gr-feat]'))) onField(t);
-});
-document.addEventListener('click', e => {
-const t = e.target;
-if (!t || !root() || !root().contains(t)) return;
-const sk = t.closest && t.closest('[data-gr-sk]');
-if (sk) { _GR_SK = sk.dataset.grSk; _GR_SCID = ''; renderGlobalReplyPage(); return; }
-const scid = t.closest && t.closest('[data-gr-scid]');
-if (scid) { _GR_SCID = scid.dataset.grScid; renderGlobalReplyPage(); return; }
-const tab = t.closest && t.closest('[data-gr-tab]');
-if (tab) { _GR_TAB = tab.dataset.grTab; renderGlobalReplyPage(); return; }
-const plan = t.closest && t.closest('[data-gr-plan]');
-if (plan) { _grPlanApply(plan.dataset.grPlan); renderGlobalReplyPage(); return; }
-if (t.closest && t.closest('[data-gr-plan-save]')) { _grPlanSave(); return; }
-if (t.closest && t.closest('[data-gr-cj-now]')) { _grCjNow(); return; }
-const twc = t.closest && t.closest('[data-gr-twcid]');
-if (twc) {
-const tw = _grObj('topicWill');
-tw.ids = Array.isArray(tw.ids) ? tw.ids.slice() : [];
-const cid = twc.dataset.grTwcid;
-const i = tw.ids.indexOf(cid);
-if (i >= 0) tw.ids.splice(i, 1); else tw.ids.push(cid);
-data.topicWill = tw; _grSaveDot(); _grRefreshAll(); return;
-}
-const sil = t.closest && t.closest('[data-gr-silent]');
-if (sil) {
-const cid = sil.dataset.grSilent;
-if (typeof setChatSilent === 'function') {
-const on = !(typeof chatSilentOn === 'function' && chatSilentOn(cid));
-setChatSilent(cid, on);
-if (typeof save === 'function') save();
-_grRefreshAll();
-}
-return;
-}
-const mix = t.closest && t.closest('[data-gr-mix]');
-if (mix) {
-const v = mix.dataset.grMix;
-const cur = _grDvBase();
-let ms = (cur.mixSet || ['free', 1, 3, 5]).map(String);
-if (ms.indexOf(v) >= 0) {
-if (ms.length <= 1) { if (typeof showToast === 'function') showToast('至少要留一种抽法'); return; }
-ms = ms.filter(x => x !== v);
-} else ms.push(v);
-_grDvPatch({ mixSet: ms.map(x => x === 'free' ? 'free' : Number(x)) });
-return;
-}
-const sxpk = t.closest && t.closest('[data-gr-sxpk]');
-if (sxpk) { _grSetSpecial('sx.pk.' + sxpk.dataset.grSxpk, true); return; }
-const chip = t.closest && t.closest('[data-gr-chip]');
-if (!chip) return;
-const k = chip.dataset.grChip, v = chip.dataset.grVal;
-if (k.indexOf('dv.') === 0) {
-const fld = k.slice(3);
-const val = fld === 'n' ? (v === 'free' || v === 'mix' ? v : Number(v)) : v;
-const patch = {}; patch[fld] = val;
-if (fld === 'n' && val === 'mix') patch.mixSet = ['free', 1, 3, 5];
-_grDvPatch(patch); return;
-}
-if (/^(tw|rs|ud|em|xn)\./.test(k)) {
-_grSetSpecial(k, v); return;
-}
-if (k === 'cj.luck') { _grSetSpecial('cj.luck', Number(v)); return; }
-if (k.indexOf('pyPunct') === 0) {
-const on = !_grBhOn(k);
-if (!on) {
-const any = _GR_PUNCT.some(p => p[0] !== k && _grBhOn(p[0]));
-if (!any) { if (typeof showToast === 'function') showToast('至少保留一个拼接符号'); return; }
-}
-_grSetBh(k, on); return;
-}
-_grSetBh(k, v === '1');
-}, true);
-})();
-window.renderGlobalReplyPage = renderGlobalReplyPage;
 function _obShortcutList() {
 const box = document.getElementById('obScList');
 if (!box) return;
@@ -48569,7 +46432,7 @@ e.stopPropagation();
 }
 }, true);
 })();
-const DESK_DEF = { deskBgVeil: 44, deskBgWash: 0, deskBgZoom: 100, deskBgBlur: 0, deskBgSize: 'cover', deskTabVeil: 45, deskUiFace: 62, deskUiBlur: 14 };
+const DESK_DEF = { deskBgVeil: 44, deskBgWash: 0, deskBgZoom: 100, deskBgBlur: 0, deskBgSize: 'cover', deskTabVeil: 45, deskUiFace: 62, deskUiBlur: 14, deskCardStyle: 'glass', deskCardAlpha: 70, deskCardBlur: 12 };
 const DESK_SIZES = ['cover', 'contain'];
 function _deskNum(v, d) { return (typeof v === 'number' && isFinite(v)) ? v : d; }
 function _deskClamp(v, lo, hi, d) { const n = _deskNum(Number(v), d); return Math.max(lo, Math.min(hi, n)); }
@@ -48587,7 +46450,10 @@ blur: _deskClamp(a.deskBgBlur, 0, 40, DESK_DEF.deskBgBlur),
 size: DESK_SIZES.indexOf(a.deskBgSize) >= 0 ? a.deskBgSize : DESK_DEF.deskBgSize,
 tabVeil: _deskClamp(a.deskTabVeil, 0, 100, DESK_DEF.deskTabVeil),
 face: _deskClamp(a.deskUiFace, 30, 100, DESK_DEF.deskUiFace),
-uiblur: _deskClamp(a.deskUiBlur, 0, 24, DESK_DEF.deskUiBlur)
+uiblur: _deskClamp(a.deskUiBlur, 0, 24, DESK_DEF.deskUiBlur),
+cardStyle: a.deskCardStyle === 'paper' ? 'paper' : 'glass',
+cardAlpha: _deskClamp(a.deskCardAlpha, 30, 100, DESK_DEF.deskCardAlpha),
+cardBlur: _deskClamp(a.deskCardBlur, 0, 24, DESK_DEF.deskCardBlur)
 };
 }
 function applyDeskVars() {
@@ -48608,6 +46474,17 @@ rs.setProperty('--desk-ui-slot-a', (Math.round(g.face * 0.8) / 100).toFixed(3));
 rs.setProperty('--desk-ui-face-off-a', Math.min(1, g.face / 100 + 0.24).toFixed(3));
 rs.setProperty('--desk-ui-slot-off-a', Math.min(1, Math.round(g.face * 0.8) / 100 + 0.28).toFixed(3));
 rs.setProperty('--desk-ui-blur', g.uiblur + 'px');
+const _cardBlurOk = (function () {
+try {
+if (document.documentElement.classList.contains('mo-lite')) return false;
+if (typeof CSS === 'undefined' || !CSS.supports) return false;
+return CSS.supports('backdrop-filter', 'blur(2px)') || CSS.supports('-webkit-backdrop-filter', 'blur(2px)');
+} catch (e) { return false; }
+})();
+const _cardA = _cardBlurOk ? g.cardAlpha : Math.max(g.cardAlpha, 82);
+rs.setProperty('--desk-card-a', (_cardA / 100).toFixed(3));
+rs.setProperty('--desk-card-blur', (_cardBlurOk ? g.cardBlur : 0) + 'px');
+document.body.dataset.apDeskCard = g.cardStyle;
 if (g.bg) {
 if (typeof _warmBgImage === 'function') _warmBgImage(g.bg);
 rs.setProperty('--desk-bg', 'url("' + g.bg + '")');
@@ -48621,12 +46498,16 @@ document.body.dataset.apDesk = 'off';
 function deskPageLabel(g) {
 const v = g || deskBgView();
 const n = v.pages.length;
+if (n === DESK_PAGES.length && v.rest) return '全站';
 const base = n === 0 ? '不铺' : (n === DESK_PAGES.length ? '所有页面' : (n === 1 && v.pages[0] === 'chats' ? '仅首页' : n + ' 个页面'));
 return base + (v.rest ? '＋其它页面' : '');
 }
 function _deskPageEcho() {
 const g = deskBgView();
-$$('#deskBgPageRow .contact-chip').forEach(c => c.classList.toggle('active', g.pages.indexOf(c.dataset.deskpage) >= 0));
+const allOn = g.pages.length === DESK_PAGES.length && g.rest;
+$$('#deskBgPageRow .contact-chip').forEach(c => {
+c.classList.toggle('active', c.dataset.deskpage === 'all' ? allOn : g.pages.indexOf(c.dataset.deskpage) >= 0);
+});
 $$('#deskBgRestRow .contact-chip').forEach(c => c.classList.toggle('active', (c.dataset.deskrest === 'on') === g.rest));
 }
 function _deskPreviewEcho() {
@@ -48662,7 +46543,7 @@ try {
 const _dbgCard = document.querySelector('#settingsView .setting-card[data-fold="deskbg"]');
 if (_dbgCard) _dbgCard.classList.toggle('look-bg-empty', !g.bg);
 } catch (e0) {}
-const o2 = $('#deskBgVeilOut'), o3 = $('#deskBgZoomOut'), o4 = $('#deskTabVeilOut'), st = $('#deskBgState'), o5 = $('#deskBgBlurOut'), o6 = $('#deskBgWashOut'), o7 = $('#deskUiFaceOut'), o8 = $('#deskUiBlurOut');
+const o2 = $('#deskBgVeilOut'), o3 = $('#deskBgZoomOut'), o4 = $('#deskTabVeilOut'), st = $('#deskBgState'), o5 = $('#deskBgBlurOut'), o6 = $('#deskBgWashOut'), o7 = $('#deskUiFaceOut'), o8 = $('#deskUiBlurOut'), o9 = $('#deskBgCardAlphaOut'), o10 = $('#deskBgCardBlurOut');
 if (o2) o2.textContent = g.veil + '%';
 if (o3) o3.textContent = g.zoom + '%';
 if (o4) o4.textContent = g.tabVeil + '%';
@@ -48670,6 +46551,9 @@ if (o5) o5.textContent = g.blur + 'px';
 if (o6) o6.textContent = g.wash + '%';
 if (o7) o7.textContent = g.face + '%';
 if (o8) o8.textContent = g.uiblur + 'px';
+if (o9) o9.textContent = g.cardAlpha + '%';
+if (o10) o10.textContent = g.cardBlur + 'px';
+$$('#deskBgCardStyleRow .contact-chip').forEach(c => c.classList.toggle('active', c.dataset.deskcardstyle === g.cardStyle));
 if (st) st.textContent = g.bg ? '已设置' : '未设置';
 $$('#deskBgSizeRow .contact-chip').forEach(c => c.classList.toggle('active', c.dataset.size === g.size));
 _renderDeskPresets();
@@ -48677,7 +46561,7 @@ _deskPreviewEcho();
 }
 function renderDeskStation() {
 const g = deskBgView();
-const v = $('#deskBgVeil'), z = $('#deskBgZoom'), t = $('#deskTabVeil'), b = $('#deskBgBlur'), w = $('#deskBgWash'), f = $('#deskUiFace'), u = $('#deskUiBlur');
+const v = $('#deskBgVeil'), z = $('#deskBgZoom'), t = $('#deskTabVeil'), b = $('#deskBgBlur'), w = $('#deskBgWash'), f = $('#deskUiFace'), u = $('#deskUiBlur'), ca = $('#deskBgCardAlpha'), cb = $('#deskBgCardBlur');
 if (v) v.value = g.veil;
 if (z) z.value = g.zoom;
 if (t) t.value = g.tabVeil;
@@ -48685,6 +46569,8 @@ if (b) b.value = g.blur;
 if (w) w.value = g.wash;
 if (f) f.value = g.face;
 if (u) u.value = g.uiblur;
+if (ca) ca.value = g.cardAlpha;
+if (cb) cb.value = g.cardBlur;
 _deskEcho();
 _deskPageEcho();
 echoApSets();
@@ -48704,6 +46590,8 @@ _deskBindRange('#deskBgBlur', 'deskBgBlur', 0, 40);
 _deskBindRange('#deskTabVeil', 'deskTabVeil', 0, 100);
 _deskBindRange('#deskUiFace', 'deskUiFace', 30, 100);
 _deskBindRange('#deskUiBlur', 'deskUiBlur', 0, 24);
+_deskBindRange('#deskBgCardAlpha', 'deskCardAlpha', 30, 100);
+_deskBindRange('#deskBgCardBlur', 'deskCardBlur', 0, 24);
 }
 function _deskSettingsShellBind() {
 _deskBindDeskRanges();
@@ -48712,6 +46600,15 @@ if (_deskPageRowEl) _deskPageRowEl.onclick = async e => {
 const chip = e.target.closest('.contact-chip');
 if (!chip) return;
 const v = chip.dataset.deskpage;
+if (v === 'all') {
+data.appearance.deskBgPages = DESK_PAGES.slice();
+data.appearance.deskBgRest = true;
+applyAppearance();
+_deskPageEcho();
+if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+await save();
+return;
+}
 if (DESK_PAGES.indexOf(v) < 0) return;
 const cur = deskBgView().pages;
 data.appearance.deskBgPages = cur.indexOf(v) >= 0 ? cur.filter(x => x !== v) : cur.concat([v]);
@@ -48739,12 +46636,26 @@ applyDeskVars();
 _deskEcho();
 await save();
 });
+const _deskBgCardStyleRowEl = $('#deskBgCardStyleRow');
+if (_deskBgCardStyleRowEl) _deskBgCardStyleRowEl.onclick = async e => {
+const chip = e.target.closest('.contact-chip');
+if (!chip) return;
+const v = chip.dataset.deskcardstyle === 'paper' ? 'paper' : 'glass';
+data.appearance.deskCardStyle = v;
+if (v === 'paper') { data.appearance.deskCardAlpha = 94; data.appearance.deskCardBlur = 0; }
+else { data.appearance.deskCardAlpha = 70; data.appearance.deskCardBlur = 12; }
+applyDeskVars();
+renderDeskStation();
+if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+await save();
+};
 const _deskBgUploadEl = $('#deskBgUpload');
 if (_deskBgUploadEl) _deskBgUploadEl.onclick = () => $('#deskBgInput').click();
 const _deskBgClearEl = $('#deskBgClear');
 if (_deskBgClearEl) _deskBgClearEl.onclick = async () => {
 data.appearance.deskBg = '';
 data.appearance.deskBgWash = 0;
+if (typeof applyAppearance === 'function') applyAppearance();
 applyDeskVars();
 renderDeskStation();
 await save();
@@ -48756,8 +46667,11 @@ if (!b || typeof _bgPresetURL !== 'function') return;
 const url = _bgPresetURL(b.dataset.preset);
 if (!url) return;
 data.appearance.deskBg = url;
+data.appearance.deskBgPages = DESK_PAGES.slice();
+data.appearance.deskBgRest = true;
 data.appearance.deskBgVeil = 0;
 data.appearance.deskBgWash = 0;
+if (typeof applyAppearance === 'function') applyAppearance();
 applyDeskVars();
 renderDeskStation();
 await saveThen('桌面预设「' + b.title + '」已铺上');
@@ -48779,9 +46693,12 @@ if (!f) return;
 const img = await fileData(f, _bgUploadEdge(), 0.8);
 if (!img) { showToast('这张图没能读进来（多半是浏览器解不了的格式，比如 iPhone 的 HEIC）：另存成 JPG 再试', 4200); return; }
 data.appearance.deskBg = img;
+data.appearance.deskBgPages = DESK_PAGES.slice();
+data.appearance.deskBgRest = true;
 data.appearance.deskBgVeil = 0;
 data.appearance.deskBgWash = 0;
 data._deskWashV1 = true;
+if (typeof applyAppearance === 'function') applyAppearance();
 applyDeskVars();
 renderDeskStation();
 await save();
@@ -48794,7 +46711,7 @@ return;
 }
 } catch (e) {}
 }
-showToast('桌面背景已更新');
+showToast('背景图片已铺到全站');
 };
 function _renderDeskPresets() {
 const host = $('#deskBgPresets');
@@ -49489,8 +47406,10 @@ _askSaveLast();
 function setAskKind(k) {
 _askKind = ASK_KINDS.includes(k) ? k : 'choice';
 $$('.ask-kind').forEach(b => {
-if (b.dataset.kind === _askKind) b.setAttribute('data-active', '');
+const _on = b.dataset.kind === _askKind;
+if (_on) b.setAttribute('data-active', '');
 else b.removeAttribute('data-active');
+b.setAttribute('aria-selected', _on ? 'true' : 'false');
 });
 $('#askOptsBox').hidden = _askMode === 'batch' || _askKind === 'text' || _askKind === 'score' || _askKind === 'wish';
 const pmBox = $('#askPickMaxBox');
@@ -49507,8 +47426,10 @@ function setAskMode(mode, silent) {
 _askMode = mode === 'batch' ? 'batch' : 'single';
 const batch = _askMode === 'batch';
 $$('.ask-mode').forEach(b => {
-if (b.dataset.mode === _askMode) b.setAttribute('data-active', '');
+const _on = b.dataset.mode === _askMode;
+if (_on) b.setAttribute('data-active', '');
 else b.removeAttribute('data-active');
+b.setAttribute('aria-selected', _on ? 'true' : 'false');
 });
 const kinds = $('.ask-kinds');
 if (kinds) kinds.hidden = batch;
@@ -49530,8 +47451,10 @@ if (!silent) _askSaveLast();
 function setAskDelayMode(mode) {
 _askDelayMode = mode === 'custom' ? 'custom' : 'random';
 $$('.ask-time-mode').forEach(b => {
-if (b.dataset.mode === _askDelayMode) b.setAttribute('data-active', '');
+const _on = b.dataset.mode === _askDelayMode;
+if (_on) b.setAttribute('data-active', '');
 else b.removeAttribute('data-active');
+b.setAttribute('aria-selected', _on ? 'true' : 'false');
 });
 const c = $('#askTimeCustom');
 if (c) c.hidden = _askDelayMode !== 'custom';
@@ -49544,15 +47467,19 @@ _askSaveLast();
 function setAskDelayUnit(unit) {
 _askDelayUnit = unit === 'm' ? 'm' : 's';
 $$('#askTimeCustom .ask-time-unit').forEach(b => {
-if (b.dataset.unit === _askDelayUnit) b.setAttribute('data-active', '');
+const _on = b.dataset.unit === _askDelayUnit;
+if (_on) b.setAttribute('data-active', '');
 else b.removeAttribute('data-active');
+b.setAttribute('aria-selected', _on ? 'true' : 'false');
 });
 _askSaveLast();
 }
 function _askRandUnitPaint() {
 $$('#askRandUnits .ask-time-unit').forEach(b => {
-if (b.dataset.unit === _askRandUnit) b.setAttribute('data-active', '');
+const _on = b.dataset.unit === _askRandUnit;
+if (_on) b.setAttribute('data-active', '');
 else b.removeAttribute('data-active');
+b.setAttribute('aria-selected', _on ? 'true' : 'false');
 });
 }
 function setAskRandUnit(unit) {
@@ -50559,8 +48486,7 @@ let _ahType = 'all';
 let _ahWho = 'all';
 let _ahLimit = AH_PAGE;
 function _ahTime(m) {
-const raw = (String((m && m.date) || '').replace(/[./]/g, '-') + ' ' + String((m && m.time) || '')).trim();
-const t = Date.parse(raw);
+const t = localDateTimeMs((m && m.date) || '', (m && m.time) || '');
 return Number.isFinite(t) ? t : 0;
 }
 function _ahBuild() {
@@ -51090,12 +49016,43 @@ function _gateRevealDesktop() {
 const h = document.documentElement;
 h.classList.add('gate-out');
 h.classList.remove('gate-early');
+try { h.classList.remove('boot-hold'); } catch (e) {}
 setTimeout(() => { h.classList.remove('gate-out'); }, 500);
 try { _armUpdNotice(); } catch (e) {}
 }
 function _armUpdNotice() {
-if (typeof armUpdateNotice === 'function') { armUpdateNotice(); return; }
-if (typeof ensureChunk === 'function') ensureChunk('update').then((ok) => { if (ok && typeof armUpdateNotice === 'function') armUpdateNotice(); });
+window.__updNoticePending = true;
+if (typeof armUpdateNotice === 'function') {
+if (window._updArmed === true) { window.__updNoticePending = false; return; }
+armUpdateNotice();
+return;
+}
+if (typeof ensureChunk === 'function') {
+ensureChunk('update').then((ok) => {
+if (ok && typeof armUpdateNotice === 'function') {
+if (window._updArmed === true) { window.__updNoticePending = false; return; }
+armUpdateNotice();
+} else { window.__updNoticePending = false; }
+}, () => { window.__updNoticePending = false; });
+return;
+}
+window.__updNoticePending = false;
+}
+function _gateLoadingSay() {
+const msg = '— 数据还在载入，稍等一下再进 —';
+const hint = $('#ageGateHint');
+if (hint && !_ageGateEntered) {
+hint.textContent = msg;
+try {
+clearTimeout(window.__agWaitHintT);
+window.__agWaitHintT = setTimeout(() => {
+if (_ageGateEntered) return;
+const g = $('#ageGate'), h = $('#ageGateHint');
+if (h && g && g.classList.contains('readok') && !g.classList.contains('gone')) h.textContent = AGE_HINT_OK;
+}, 2600);
+} catch (e) {}
+}
+if (typeof showToast === 'function') showToast('数据还在载入，稍等一下再进', 2600);
 }
 function maybeShowAgeGate() {
 if (_passGateOpen) return;
@@ -51125,6 +49082,13 @@ g.classList.remove('readok');
 }
 g.classList.add('on');
 g.setAttribute('aria-hidden', 'false');
+try {
+if (g.classList.contains('readok')) {
+const _h = $('#ageGateHint');
+if (_h) _h.textContent = AGE_HINT_OK;
+clearTimeout(window.__agWaitHintT);
+}
+} catch (eH) {}
 requestAnimationFrame(_ageGateUpdate);
 _agDrawCard();
 }
@@ -51154,6 +49118,7 @@ if (sc) sc.addEventListener('scroll', _ageGateUpdate, { passive: true });
 window.addEventListener('resize', _ageGateUpdate);
 check.addEventListener('change', () => { btn.disabled = !check.checked || !!window.__updBlocking; });
 const reveal = () => {
+if (window.__bootDataReady !== true) { _gateLoadingSay(); return; }
 _ageGateEntered = true;
 g.classList.add('gone');
 g.classList.remove('on');
@@ -51173,10 +49138,7 @@ return;
 _qGo(true);
 };
 const go = () => {
-if (window.__bootDataReady !== true) {
-if (typeof showToast === 'function') showToast('数据还在载入，稍等一下再进', 2600);
-return;
-}
+if (window.__bootDataReady !== true) { _gateLoadingSay(); return; }
 if (window.__updBlocking) {
 if (typeof showToast === 'function') showToast('正在下载新版，请稍候 · 拉完会自动重开', 3000);
 return;
@@ -51200,6 +49162,7 @@ fold.hidden = false;
 const hold = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : 260;
 fold.addEventListener('click', () => {
 if (g.classList.contains('folded')) return;
+if (window.__bootDataReady !== true) { _gateLoadingSay(); return; }
 g.classList.add('folded');
 fold.textContent = '已折叠 · 进入';
 setTimeout(go, hold);
@@ -52057,6 +50020,11 @@ if (answered() < QUIZ_ITEMS.length) return;
 grade();
 });
 if (enter) enter.addEventListener('click', () => {
+if (window.__bootDataReady !== true) {
+if (typeof _gateLoadingSay === 'function') _gateLoadingSay();
+else if (typeof showToast === 'function') showToast('数据还在载入，稍等一下再进', 2600);
+return;
+}
 _quizMarkPassed();
 g.classList.add('gone');
 if (typeof _gateRevealDesktop === 'function') _gateRevealDesktop();
@@ -53795,8 +51763,8 @@ function _stSlimIsImgStr(s) {
 return typeof s === 'string' && s.length >= 2048 && s.slice(0, 11) === 'data:image/';
 }
 function _stSlimMsgTs(m) {
-const t = Date.parse((m.date || '') + ' ' + (m.time || ''));
-return isNaN(t) ? null : t;
+const t = localDateTimeMs((m && m.date) || '', (m && m.time) || '');
+return Number.isFinite(t) ? t : null;
 }
 function _stSlimLimitTs(months) {
 const d = new Date();
@@ -54097,8 +52065,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.1.1';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.1.1' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v35.1.3';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.1.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} try { window.__bootStep = String(s || ''); } catch (e3) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -54159,12 +52127,11 @@ return false;
 try { window.__ltTag && window.__ltTag('初始化'); } catch (e0) {}
 try { _strayModalSweep(); } catch (e) {}
 try {
+try { if (typeof prefetchChunkEarly === 'function') { prefetchChunkEarly('update'); prefetchChunkEarly('calendar'); } } catch (eUpd0) {}
 markStep('读取数据');
 data = await load();
 if (typeof _ordinalDataResolve === 'function') { _ordinalDataResolve(); _ordinalDataResolve = null; }
 window.__ordinalDataDone = true;
-let _updChunkP = null;
-try { if (typeof ensureChunk === 'function') _updChunkP = ensureChunk('update', 20000); } catch (eUpd0) {}
 try {
 const _okSc = v => v === 'public' || v === 'own';
 const _lsSc = localStorage.getItem('ordinal-cards-scope');
@@ -54235,9 +52202,19 @@ startActiveSendScheduler();
 window.__mmSchPaused = false; _mmSchSync();
 if (data.appearance && data.appearance.bgKeepAlive) try { setBackgroundKeepAlive(true); } catch {}
 try { document.dispatchEvent(new Event('ordinal-data-ready')); } catch {}
-if (_updChunkP) { try { await _updChunkP; } catch (eUpd1) {} }
+try {
+if (typeof hb30Add === 'function') hb30Add(function () {
+try {
+if (window.__CHUNK_OK__ && window.__CHUNK_OK__['calendar']) return;
+if (typeof featOff === 'function' && featOff('calendar')) return;
+if (typeof ensureChunk === 'function') ensureChunk('calendar', 20000);
+} catch (eCalKick) {}
+});
+if (!(window.__CHUNK_OK__ && window.__CHUNK_OK__['calendar']) && !(typeof featOff === 'function' && featOff('calendar')) && typeof ensureChunk === 'function') ensureChunk('calendar', 20000);
+} catch (eCalBoot) {}
 markStep('完成');
 window.__bootDataReady = true;
+try { document.documentElement.classList.remove('boot-hold'); } catch (eBH) {}
 try { if (typeof maybeShowAgeGate === 'function') maybeShowAgeGate(); } catch {}
 setTimeout(() => {
 try {
@@ -54312,6 +52289,7 @@ const _vv = window.visualViewport;
 if (_appShell && _vv) {
 let _vvApplied = null, _vvQueued = false, _vvPoll = null, _kbShellMode = '';
 let _vvBaseH = 0, _vvBaseLH = 0, _vvShellPinned = false;
+window.__kbBase = () => ({ vh: _vvBaseH, lh: _vvBaseLH });
 let _kbViewW = Math.round(window.innerWidth || 0);
 let _kbBaseStale = false;
 let _kbLatch = false;
@@ -54362,12 +52340,16 @@ _pin.last = v;
 document.documentElement.style.setProperty('--vp-pin-h', v);
 };
 _pinApply(false, false);
+const _vkKbHeight = (ih) => {
+let kh = 0;
+try { const r = _vkApi.boundingRect || {}; kh = Math.round(r.height || 0); } catch (e) { kh = 0; }
+if (!(kh > 60)) return 0;
+return (ih > 0) ? Math.min(kh, ih) : kh;
+};
 const _ovApply = () => {
 if (!_ovOn) return;
-let top = 0, kh = 0;
-try { const r = _vkApi.boundingRect || {}; top = Math.round(r.top || 0); kh = Math.round(r.height || 0); } catch (e) { kh = 0; }
 const ih = Math.round(window.innerHeight || 0);
-const h = (kh > 60 && top > 0 && ih > top) ? Math.max(0, ih - top) : 0;
+const h = _vkKbHeight(ih);
 if (h === _ovKb) return;
 _ovKb = h;
 document.documentElement.style.setProperty('--kb-h', h + 'px');
@@ -54391,9 +52373,13 @@ return !!(_vkApi && typeof _vkApi.overlaysContent === 'boolean' && _vkApi.boundi
 })();
 window.__kbAutoCap = _autoOvCap;
 window.__kbAutoOvOn = () => _autoOvOn;
+const _autoOvTextTypes = { text: 1, search: 1, email: 1, number: 1, password: 1, tel: 1, url: 1, date: 1, 'datetime-local': 1, month: 1, time: 1, week: 1 };
 const _autoOvEditable = el => {
 try {
-return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable === true || (el.matches && el.matches('[contenteditable="true"]')));
+if (!el || el.disabled || el.readOnly) return false;
+if (el.tagName === 'TEXTAREA') return true;
+if (el.tagName === 'INPUT') return _autoOvTextTypes[String(el.type || 'text').toLowerCase()] === 1;
+return el.isContentEditable === true || !!(el.matches && el.matches('[contenteditable="true"]'));
 } catch (e) { return false; }
 };
 const _autoOvProbe = (o, persist) => {
@@ -54437,10 +52423,8 @@ _autoOvProbe({ t: Date.now(), act: 'off', snap: null, now: _autoOvSnap(), ph: ''
 };
 const _autoOvApply = () => {
 if (!_autoOvTrying && !_autoOvOn && !_autoOvArmed) return;
-let top = 0, kh = 0;
-try { const r = _vkApi.boundingRect || {}; top = Math.round(r.top || 0); kh = Math.round(r.height || 0); } catch (e) { kh = 0; }
 const ih = Math.round(window.innerHeight || 0);
-const h = (kh > 60 && top > 0 && ih > top) ? Math.max(0, ih - top) : 0;
+const h = _vkKbHeight(ih);
 if (h > 0) _autoOvShow(h);
 else if (_autoOvOn) _autoOvHide();
 };
@@ -54456,15 +52440,18 @@ try { _vkApi.overlaysContent = false; } catch (e) {}
 };
 if (_autoOvCap) {
 let _autoOvTid = 0;
+const _kbAlreadyShrunk = (sn) => (sn && ((_vvBaseH > 0 && (_vvBaseH - sn.vv) > 80) || (_vvBaseLH > 0 && (_vvBaseLH - sn.ih) > 80)));
 document.addEventListener('focusin', e => {
+try { clearTimeout(_autoOvTid); } catch (e) {}
 if (!_autoOvEditable(e.target)) return;
 if (_autoOvOn || _autoOvTrying) return;
 const snap = _autoOvSnap();
-try { clearTimeout(_autoOvTid); } catch (e) {}
+if (_kbAlreadyShrunk(snap)) return;
 _autoOvTid = setTimeout(() => {
 if (!_autoOvEditable(document.activeElement)) return;
 if (_autoOvOn || document.body.dataset.kb === 'on' || document.body.dataset.kbPanel === 'on') return;
 const now = _autoOvSnap();
+if (_kbAlreadyShrunk(now)) return;
 const moved = Math.abs(now.vv - snap.vv) > 24 || Math.abs(now.ih - snap.ih) > 24 || Math.abs(now.icb - snap.icb) > 24;
 if (moved) { _autoOvProbe({ t: Date.now(), act: 'moved', snap: snap, now: now }, false); return; }
 _autoOvTrying = true;
@@ -54928,9 +52915,13 @@ const kbH = inset > 60 ? inset : 0;
 if (kbH !== cur) {
 cur = kbH;
 document.documentElement.style.setProperty('--kb-h', kbH + 'px');
-if (kbH > 0) document.body.dataset.kbPanel = 'on'; else delete document.body.dataset.kbPanel;
 if (kbH > 0) _panelReveal(kbH);
 }
+try {
+const _bs = (typeof window.__kbBase === 'function') ? window.__kbBase() : null;
+const _kbPOpen = kbH > 0 || !!(_bs && ((_bs.vh > 0 && (_bs.vh - bandBottom) > 80) || (_bs.lh > 0 && (_bs.lh - Math.round(window.innerHeight || 0)) > 80)));
+if (_kbPOpen) document.body.dataset.kbPanel = 'on'; else delete document.body.dataset.kbPanel;
+} catch (e) {}
 const curPanel = panelOf(document.activeElement);
 let _anyOpen = false;
 if (!curPanel) {
@@ -55157,8 +53148,13 @@ window.__ordinalDataDone = true;
 console.error('初始化失败:', err);
 try { if (typeof showToast === 'function') showToast('页面初始化失败：' + ((err && err.message) || err) + '（详细错误看控制台）', 8000); } catch (e2) {}
 window.__bootDataReady = true;
+try { document.dispatchEvent(new Event('ordinal-data-ready')); } catch {}
+try { document.documentElement.classList.remove('boot-hold'); } catch (eBH) {}
 try { if (typeof maybeShowAgeGate === 'function') maybeShowAgeGate(); } catch {}
-$('#messageList').innerHTML = `<div class="empty" style="text-align:center;padding:40px 20px;color:var(--danger-ink);"><strong>页面初始化失败</strong><br><br><span style="font-size:13px;color:var(--muted)">${err.message || err}</span><br><span style="font-size:12px;color:var(--muted);">请检查浏览器控制台 (F12) 的详细错误信息</span></div>`;
+try {
+const _ml = $('#messageList');
+if (_ml) _ml.innerHTML = `<div class="empty" style="text-align:center;padding:40px 20px;color:var(--danger-ink);"><strong>页面初始化失败</strong><br><br><span style="font-size:13px;color:var(--muted)">${escapeHTML(String((err && err.message) || err || ''))}</span><br><span style="font-size:12px;color:var(--muted);">请检查浏览器控制台 (F12) 的详细错误信息</span></div>`;
+} catch (eML) {}
 }
 })();
 function _bkLayerBusy() {
@@ -55177,8 +53173,8 @@ function _bkRemindAsk(last, tries) {
 tries = tries || 0;
 const mask = document.getElementById('backupRemind');
 if (!mask) return;
-if ((_bkLayerBusy() || document.hidden) && tries < 20) { setTimeout(() => _bkRemindAsk(last, tries + 1), 1500); return; }
-if (_bkLayerBusy() || document.hidden) return;
+if ((_bkLayerBusy() || window.__updNoticePending || document.hidden) && tries < 20) { setTimeout(() => _bkRemindAsk(last, tries + 1), 1500); return; }
+if (_bkLayerBusy() || window.__updNoticePending || document.hidden) return;
 const when = document.getElementById('bkWhen');
 if (when) {
 if (last) {
@@ -55491,6 +53487,252 @@ requestAnimationFrame(() => requestAnimationFrame(() => reveal(el)));
 setTimeout(() => { if (document.activeElement === el) reveal(el); }, 320);
 }, true);
 } catch (e) {   }
+})();
+function waAnimate(el, frames, opts) {
+opts = opts || {};
+try {
+if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+opts = Object.assign({}, opts, { duration: 0, delay: 0 });
+}
+} catch (e) {}
+return el.animate(frames, opts);
+}
+function a11ySay(msg) {
+try {
+let el = document.getElementById('msgLive');
+if (!el) {
+el = document.createElement('div');
+el.id = 'msgLive';
+el.className = 'sr-only';
+el.setAttribute('aria-live', 'polite');
+el.setAttribute('aria-atomic', 'true');
+document.body.appendChild(el);
+}
+el.textContent = String(msg || '');
+} catch (e) {}
+}
+(function a11yOverlayManager() {
+var DIALOG_SEL = '.bk-mask,.up-mask,.upd-mask,.app-modal-mask,.search-mask,.fs-sheet-mask,.sheet-mask,.chat-form-mask,[id$="Mask"]';
+var CLOSE_SEL = 'button[id$="Close"],button[id$="Cancel"],button[id$="Later"],[data-close],[data-dismiss],[aria-label="关闭"],[aria-label="取消"],.fs-sheet-close,.sheet-close,.search-cancel,.ask-modal-close,.cards-menu-close,.cards-modal-close,.chat-form-close,.letter-close,.upd-nx,.bk-later,#appModalCancel,.close,.icon-close';
+var stack = [];
+function isEl(x) { return !!(x && x.nodeType === 1); }
+function visible(el) {
+if (!isEl(el) || el.hidden) return false;
+if (el.closest && el.closest('template')) return false;
+var cs;
+try { cs = getComputedStyle(el); } catch (e) { return false; }
+if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+return el.getClientRects().length > 0;
+}
+function focusables(root) {
+return Array.prototype.slice.call(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+.filter(function (n) { return visible(n); });
+}
+function titleOf(el) {
+var t = el.querySelector('#appModalTitle,.bk-title,.upd-ntitle,.fs-sheet-ti,.sheet-title,.search-title,.cards-menu-title,[role="heading"],h1,h2,h3');
+if (t && t.textContent) return t.textContent.trim().slice(0, 60);
+return '';
+}
+function dialogize(el) {
+if (el.querySelector && el.querySelector('[role="dialog"],[role="alertdialog"]')) return;
+if (!el.hasAttribute('role')) el.setAttribute('role', 'dialog');
+if (el.getAttribute('aria-modal') !== 'true') el.setAttribute('aria-modal', 'true');
+if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
+var t = titleOf(el);
+el.setAttribute('aria-label', t || '弹出面板');
+}
+}
+function openRec(el) {
+var ae = document.activeElement;
+var prev = (ae && ae !== document.body && isEl(ae)) ? ae : null;
+dialogize(el);
+var rec = { el: el, prev: prev };
+stack.push(rec);
+if (!el.contains(document.activeElement)) {
+var f = focusables(el);
+if (f.length) { try { f[0].focus({ preventScroll: true }); } catch (e) { try { f[0].focus(); } catch (e2) {} } }
+else {
+if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+try { el.focus({ preventScroll: true }); } catch (e) {}
+}
+}
+}
+function closeRec(rec) {
+stack = stack.filter(function (r) { return r !== rec; });
+var prev = rec.prev;
+if (prev && prev.isConnected && visible(prev)) {
+var ae = document.activeElement;
+if (!ae || ae === document.body || rec.el.contains(ae) || !visible(ae)) {
+try { prev.focus({ preventScroll: true }); } catch (e) {}
+}
+}
+}
+function sync() {
+var now = Array.prototype.slice.call(document.querySelectorAll(DIALOG_SEL)).filter(visible);
+now.forEach(function (el) {
+if (!stack.some(function (r) { return r.el === el; })) openRec(el);
+});
+stack.slice().forEach(function (rec) {
+if (now.indexOf(rec.el) < 0) closeRec(rec);
+});
+document.documentElement.classList.toggle('a11y-scroll-lock', stack.length > 0);
+}
+var _a11yTabSeq = 0;
+function _a11yAttrVal(v) { return String(v).split(String.fromCharCode(92)).join(String.fromCharCode(92) + String.fromCharCode(92)).replace(/"/g, String.fromCharCode(92) + '"'); }
+function _a11yBindPanels(group, tabs) {
+var ALIAS = {
+'llTab': ['data-ll-tab'],
+'lltab': ['data-ll-tab'],
+'nptab': ['data-np-tab'],
+'clkTabBtn': ['data-clk-tab'],
+'sxSet': ['data-sx-pane'],
+'xnSet': ['data-xn-pane'],
+'srSet': ['data-sr-pane', 'data-sr-set']
+};
+var keys = [];
+tabs.forEach(function (t) {
+for (var k in t.dataset) {
+if (k === 'active' || k === 'tabindex') continue;
+if (keys.indexOf(k) < 0) keys.push(k);
+}
+});
+for (var ki = 0; ki < keys.length; ki++) {
+var k = keys[ki];
+var kebab = k.replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); });
+var attrs = [];
+var addA = function (a) { if (a && attrs.indexOf(a) < 0) attrs.push(a); };
+(ALIAS[k] || []).forEach(addA);
+addA('data-' + kebab);
+if (/set$/.test(kebab)) addA('data-' + kebab.replace(/set$/, 'pane'));
+if (/tab$/.test(kebab)) addA('data-' + kebab.replace(/tab$/, 'pane'));
+for (var ai = 0; ai < attrs.length; ai++) {
+var attr = attrs[ai];
+var vals = [], seen = {}, bad = false;
+tabs.forEach(function (t) {
+var v = t.dataset[k] || t.getAttribute(attr) || '';
+if (!v || seen[v]) bad = true;
+seen[v] = 1; vals.push(v);
+});
+if (bad) continue;
+var panels = [], ok = true;
+vals.forEach(function (v) {
+var cands = Array.prototype.slice.call(document.querySelectorAll('[' + attr + '="' + _a11yAttrVal(v) + '"]')).filter(function (x) {
+if (x.matches('[role="tab"]') || group.contains(x) || x.contains(group)) return false;
+return true;
+});
+if (cands.length !== 1) { ok = false; return; }
+panels.push(cands[0]);
+});
+if (!ok || panels.length !== tabs.length) continue;
+tabs.forEach(function (t, i) {
+if (!t.id) t.id = 'a11y-tab-' + (++_a11yTabSeq);
+var pn = panels[i];
+if (!pn.id) pn.id = 'a11y-panel-' + (++_a11yTabSeq);
+pn.setAttribute('role', 'tabpanel');
+pn.setAttribute('aria-labelledby', t.id);
+t.setAttribute('aria-controls', pn.id);
+});
+return true;
+}
+}
+return false;
+}
+function syncTabs() {
+var all = document.querySelectorAll('[role="tab"]');
+var groups = [];
+for (var i = 0; i < all.length; i++) {
+var t = all[i];
+var g = t.closest('[role="tablist"]') || t.parentElement;
+if (!g) continue;
+if (groups.indexOf(g) < 0) groups.push(g);
+}
+groups.forEach(function (g) {
+var tabs = Array.prototype.slice.call(g.querySelectorAll('[role="tab"]'));
+if (!g.getAttribute('role')) {
+var kids = Array.prototype.slice.call(g.children).filter(function (x) { return x.nodeType === 1; });
+if (kids.length && kids.every(function (x) { return x.matches('[role="tab"]'); })) g.setAttribute('role', 'tablist');
+}
+var hasMarker = tabs.some(function (t) {
+return t.hasAttribute('data-active') || t.classList.contains('on') || t.classList.contains('active') || t.classList.contains('settings-tab');
+});
+if (hasMarker) {
+tabs.forEach(function (t) {
+var on = t.hasAttribute('data-active') || t.classList.contains('on') || t.classList.contains('active');
+if (t.classList.contains('settings-tab')) {
+on = !!(document.body && document.body.dataset && document.body.dataset.settingsTab === t.dataset.tab);
+}
+t.setAttribute('aria-selected', on ? 'true' : 'false');
+});
+}
+try {
+var hasPanels = tabs.length && tabs.every(function (t) { return t.getAttribute('aria-controls'); });
+if (!hasPanels) _a11yBindPanels(g, tabs);
+else tabs.forEach(function (t) {
+var pn = document.getElementById(t.getAttribute('aria-controls'));
+if (pn) { pn.setAttribute('role', 'tabpanel'); if (t.id) pn.setAttribute('aria-labelledby', t.id); }
+});
+} catch (eP) {}
+});
+}
+function escapeTop() {
+if (!stack.length) return false;
+var top = stack[stack.length - 1].el;
+var bs = Array.prototype.slice.call(top.querySelectorAll(CLOSE_SEL)).filter(visible);
+if (bs.length) { bs[0].click(); return true; }
+try { top.click(); return true; } catch (e) { return false; }
+}
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape' && stack.length) {
+if (escapeTop()) { e.preventDefault(); e.stopPropagation(); }
+return;
+}
+if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[role="button"]') &&
+!/^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+e.preventDefault();
+try { e.target.click(); } catch (e2) {}
+return;
+}
+if (e.key === 'Tab' && stack.length) {
+var top = stack[stack.length - 1].el;
+var fs = focusables(top);
+if (!fs.length) { e.preventDefault(); return; }
+var first = fs[0], last = fs[fs.length - 1];
+if (e.shiftKey && (document.activeElement === first || !top.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+else if (!e.shiftKey && (document.activeElement === last)) { e.preventDefault(); first.focus(); }
+}
+}, true);
+document.addEventListener('click', function () { setTimeout(function () { try { syncTabs(); } catch (e) {} }, 0); }, true);
+var _pending = false;
+function queueSync() {
+if (_pending) return;
+_pending = true;
+Promise.resolve().then(function () { _pending = false; try { sync(); } catch (e) {} });
+}
+function boot() {
+try {
+sync(); syncTabs();
+var mo = new MutationObserver(function (muts) {
+for (var i = 0; i < muts.length; i++) {
+var mu = muts[i];
+if (mu.type === 'childList') {
+var ns = Array.prototype.slice.call(mu.addedNodes).concat(Array.prototype.slice.call(mu.removedNodes));
+for (var k = 0; k < ns.length; k++) {
+var nd = ns[k];
+if (nd && nd.nodeType === 1 && ((nd.matches && nd.matches(DIALOG_SEL)) || (nd.querySelector && nd.querySelector(DIALOG_SEL)))) { queueSync(); return; }
+}
+} else {
+var t = mu.target;
+if (t && t.matches && t.matches(DIALOG_SEL)) { queueSync(); break; }
+}
+}
+});
+mo.observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class', 'style'], childList: true, subtree: true });
+} catch (e) {}
+}
+if (document.body) boot();
+else document.addEventListener('DOMContentLoaded', boot, { once: true });
+window._a11ySync = sync;
+window._a11ySyncTabs = syncTabs;
 })();
 (function backStack() {
 try {

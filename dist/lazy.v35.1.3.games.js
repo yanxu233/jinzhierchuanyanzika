@@ -152,6 +152,7 @@ if (rd) rd.hidden = on;
 _gamesRenderReady();
 _gSyncFull();
 if (!on) return;
+if (_gSkillMode(data.games.tab) === 'vs' && !_gLive[data.games.tab]) _gTaLiveStart(data.games.tab);
 _gamesRenderTaLine(data.games.tab);
 _gFitBoards(tab);
 if (data.games.tab === 'merge') { gMergeBoot(); _gMergeApplyMode(); gMergeLoopKick(); if (_gMergeMode() === 'vs') _gamesEnsureChallenge('merge'); }
@@ -299,10 +300,12 @@ note = last && last.beaten ? '「行，这把我认了」' : '「先过了我这
 }
 if (game === 'pop') {
 if (num != null) {
-right = '第' + _popLvlOfScore(Number(num) || 0) + '关';
-if (L && L.playing) cap = '实时 ' + num + ' 分';
-else if (L && L.done && !(last && last.taScore != null)) cap = '已完 ' + num + ' 分';
-else if (L && L.done && last && last.taScore != null) cap = '终局 ' + num + ' 分';
+const lv = '第' + _popLvlOfScore(Number(num) || 0) + '关';
+right = num;
+if (L && L.playing) cap = '实时 · ' + lv;
+else if (L && L.done && !(last && last.taScore != null)) cap = '已完 · ' + lv;
+else if (L && L.done && last && last.taScore != null) cap = '终局 · ' + lv;
+else cap = '挑战 · ' + lv;
 }
 if (L && L.playing) note = '正在和你同时闯关 · 挑战 ' + (sc.ta > 0 ? '第' + _popLvlOfScore(sc.ta) + '关' : '–');
 else if (!(L && L.done) && sc.ta > 0) note = last && last.beaten ? '「行，这把我认了」' : '「先过了我第' + _popLvlOfScore(sc.ta) + '关再说」';
@@ -346,31 +349,68 @@ const sc = _gScore(data.games.with, game);
 const base = sc.ta > 0 ? sc.ta : ({ g2048: 300, merge: 160, pop: 900, link: 260 }[game]);
 return Math.max(1, Math.round(base * (0.75 + Math.random() * 0.5)));
 }
+var _gLiveRaf = 0, _gLiveStamp = 0;
+function _gLiveInForeground(game) {
+return !!(typeof data !== 'undefined' && data && data.games &&
+document.body && document.body.dataset.view === 'games' &&
+(!game || data.games.tab === game));
+}
+function _gLivePauseLeft() {
+for (let i = 0; i < G_SKILLS.length; i++) {
+const game = G_SKILLS[i], L = _gLive[game];
+if (L && L.playing && !_gLiveInForeground(game)) { L.playing = false; L.done = true; }
+}
+}
+function _gLiveAnyPlaying() {
+for (let i = 0; i < G_SKILLS.length; i++) {
+const game = G_SKILLS[i], L = _gLive[game];
+if (L && L.playing && _gLiveInForeground(game)) return true;
+}
+return false;
+}
+function _gLivePump() {
+_gLiveRaf = 0;
+if (!_gLiveAnyPlaying()) return;
+if (typeof featOff === 'function' && featOff('games')) return;
+if (Date.now() - _gLiveStamp > 1200) { try { _gLiveTick(); } catch (e) {} }
+if (_gLiveAnyPlaying() && !_gLiveRaf && typeof requestAnimationFrame === 'function') _gLiveRaf = requestAnimationFrame(_gLivePump);
+}
+function _gLiveArmPump() {
+if (!_gLiveRaf && typeof requestAnimationFrame === 'function') _gLiveRaf = requestAnimationFrame(_gLivePump);
+}
 function _gTaLiveStart(game) {
 if (typeof featOff === 'function' && featOff('games')) return;
 const L = _gLive[game];
 if (L && L.playing) return;
 _gLive[game] = { score: 0, target: _gTaTarget(game), playing: true, done: false, note: '', t: 0 };
 if (!_gLiveTimer) _gLiveTimer = setInterval(_gLiveTick, 1000);
+_gLiveStamp = Date.now();
+_gLiveArmPump();
 if (document.body.dataset.view === 'games' && data.games.tab === game) _gamesRenderTaLine(game);
 }
 function _gLiveTick() {
+_gLiveStamp = Date.now();
 if (typeof featOff === 'function' && featOff('games')) {
 if (_gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
 return;
 }
+_gLivePauseLeft();
 let any = false;
 for (const game of G_SKILLS) {
 const L = _gLive[game];
 if (!L || !L.playing) continue;
 any = true;
 L.t++;
+if (L.score >= L.target) {
+L.score += 1 + Math.floor(Math.random() * 3);
+} else {
 L.score += game === 'g2048' ? 6 + Math.floor(Math.random() * 16) : game === 'pop' ? 16 + Math.floor(Math.random() * 38) : game === 'link' ? 8 + Math.floor(Math.random() * 20) : 3 + Math.floor(Math.random() * 9);
 if (Math.random() < 0.1) L.score += 24 + Math.floor(Math.random() * 40);
-if (L.score >= L.target) { L.score = L.target; L.playing = false; L.done = true; }
+}
 if (document.body.dataset.view === 'games' && data.games.tab === game) _gamesRenderTaLine(game);
 }
 if (!any && _gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
+if (any) _gLiveArmPump();
 }
 function _gTaLiveFinal(game) {
 const L = _gLive[game];
@@ -707,7 +747,7 @@ if (!['solo', 'coop', 'vs'].includes(m) || _g2048Mode() === m) return;
 data.games.g2048Mode = m;
 save();
 g2048Restart();
-if (m === 'vs') _gTaLiveStart('g2048');
+if (m === 'vs' && _gPhaseOf('g2048') === 'playing') _gTaLiveStart('g2048');
 }
 function _g2048CoopRender() {
 const box = $('#coopLine2048');
@@ -1049,7 +1089,7 @@ data.games.mergeMode = m;
 save();
 gMergeRestart();
 _gMergeApplyMode();
-if (m === 'vs') _gTaLiveStart('merge');
+if (m === 'vs' && _gPhaseOf('merge') === 'playing') _gTaLiveStart('merge');
 showToast(m === 'coop' ? '和 ' + _gName(data.games.with) + ' 一起玩：你丢一颗，TA 也丢一颗' : (m === 'solo' ? '自己玩，练手无压力' : '比分对战，可别输给 TA'));
 }
 function _gMergeCoopRender() {
@@ -1793,7 +1833,7 @@ if (!['solo', 'coop', 'vs'].includes(m) || _gPopMode() === m) return;
 data.games.popMode = m;
 save();
 gPopRestart();
-if (m === 'vs') _gTaLiveStart('pop');
+if (m === 'vs' && _gPhaseOf('pop') === 'playing') _gTaLiveStart('pop');
 showToast(m === 'coop' ? '和 ' + _gName(data.games.with) + ' 一起玩：你消一片，TA 消一片' : (m === 'solo' ? '自己玩，练手无压力' : '比分对战，可别输给 TA'));
 }
 function _gPopCoopRender() {
@@ -2346,7 +2386,7 @@ if (!['solo', 'coop', 'vs'].includes(m) || _gLinkMode() === m) return;
 data.games.linkMode = m;
 save();
 gLinkRestart();
-if (m === 'vs') _gTaLiveStart('link');
+if (m === 'vs' && _gPhaseOf('link') === 'playing') _gTaLiveStart('link');
 showToast(m === 'coop' ? '和 ' + _gName(data.games.with) + ' 一起玩：你连一对，TA 连一对' : (m === 'solo' ? '自己玩，练手无压力' : '比分对战，可别输给 TA'));
 }
 function _gLinkCoopRender() {

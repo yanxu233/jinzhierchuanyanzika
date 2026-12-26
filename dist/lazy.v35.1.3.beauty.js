@@ -2520,7 +2520,7 @@ sk.setAttribute('aria-pressed', cfg.stk === false ? 'false' : 'true');
 }
 _dzPaintTaTg();
 const pb = $('#dzProb');
-if (pb && document.activeElement !== pb) pb.value = String(cfg.prob);
+if (pb && !inputBusy(pb)) pb.value = String(cfg.prob);
 const po = $('#dzProbOut');
 if (po) po.textContent = cfg.prob + '%';
 const fl = $('#dzFloatTg');
@@ -2869,9 +2869,9 @@ if (ink) ink.value = (k.soloTone === 'custom' && k.soloToneInk) ? k.soloToneInk 
 const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
 chk('sfAv', k.soloShowAv); chk('sfGo', k.soloShowGo);
 chk('sfEdge', k.soloEdge); chk('sfPaper', k.soloPaper);
-const txt = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || ''; };
+const txt = (id, v) => { const el = document.getElementById(id); if (el && !inputBusy(el)) el.value = v || ''; };
 txt('sfHeadTxt', k.soloHeadTxt); txt('sfGoTxt', k.soloGoTxt);
-const col = (id, v, dv) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || dv; };
+const col = (id, v, dv) => { const el = document.getElementById(id); if (el && !inputBusy(el)) el.value = v || dv; };
 col('sfBubTa', k.soloBubTa, '#f7e8c3'); col('sfBubMe', k.soloBubMe, '#ffffff');
 const _inkAuto = hex => (hex && typeof _spInkOf === 'function') ? _spInkOf(hex) : '#1c1c1c';
 col('sfInk', k.soloInk, '#6b6b6b');

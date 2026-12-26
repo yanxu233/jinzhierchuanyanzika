@@ -36,6 +36,19 @@
 
   
 
+  html.boot-hold .app-shell{display:none}
+  
+
+  html.boot-hold body::before{content:'';position:fixed;top:0;left:0;height:2px;width:var(--boot-pct,0%);background:#575652;z-index:2;transition:width .3s ease}
+  html.boot-hold body::after{content:'正在载入…';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#8a8984;letter-spacing:1.5px;pointer-events:none}
+  html.boot-hold body[data-boot-txt]::after{content:attr(data-boot-txt)}
+  html[data-dark=on].boot-hold body::before{background:#9a9eab}
+  html[data-dark=on].boot-hold body::after{color:#9a9eab}
+
+
+
+  
+
   .ag-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:none}
 
 
@@ -134,8 +147,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.1.1.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.1.1.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v35.1.3.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.1.3.js" fetchpriority="high"></script>
 
    
   <script>
@@ -180,6 +193,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <title>言字卡（完全免费 · 禁止倒卖）</title>
+  <meta name="description" content="言字卡：本地存储的私人聊天与字卡记录 PWA。与虚拟伙伴聊天、抽字卡、写信、记日历与纪念日，全部数据只留在这台设备，无后端、可离线。">
 
   <script>
 
@@ -247,6 +261,11 @@
       if (_spShowGate) {
         window.__gateEarlyAt = performance.now();
         document.documentElement.classList.add('gate-early');
+      } else {
+         
+         
+         
+        document.documentElement.classList.add('boot-hold');
       }
 
        
@@ -415,7 +434,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.1.1.css','dist/app.v35.1.1.js'];
+      var BOOT_FILES = ['dist/app.v35.1.3.css','dist/app.v35.1.3.js'];
 
 
 
@@ -593,7 +612,7 @@
         if (n >= total) {
           tt.textContent = window.__yzkBooted === true
             ? '载入完成 · 共 ' + total + ' 件'
-            : '正在准备应用…（' + total + '/' + total + ' 件）';
+            : ('正在准备应用…' + (window.__bootStep ? '（' + window.__bootStep + '）' : '（' + total + '/' + total + ' 件）'));
           return;
         }
 
@@ -611,6 +630,21 @@
 
 
 
+       
+       
+      function _bfBootHoldPaint() {
+        try {
+          var hd = document.documentElement;
+          if (!hd || !hd.classList.contains('boot-hold') || !document.body) return;
+          hd.style.setProperty('--boot-pct', (Math.round(_bfPct * 10) / 10) + '%');
+          var msg;
+          if (_bfState === 'fail') msg = '载入没完成（' + _bfDone + '/' + BOOT_FILES.length + ' 件）· 点右下角重新加载';
+          else if (_bfDone >= BOOT_FILES.length) msg = window.__yzkBooted === true ? '载入完成' : ('正在准备应用…' + (window.__bootStep ? '（' + window.__bootStep + '）' : '（' + BOOT_FILES.length + '/' + BOOT_FILES.length + ' 件）'));
+          else if (Date.now() - _bfT0 > SLOW_MS) msg = '还在载入 ' + Math.round(_bfPct) + '%（网络有点慢，' + _bfDone + '/' + BOOT_FILES.length + ' 件）';
+          else msg = '正在载入 ' + Math.round(_bfPct) + '%（' + _bfDone + '/' + BOOT_FILES.length + ' 件）';
+          if (document.body.getAttribute('data-boot-txt') !== msg) document.body.setAttribute('data-boot-txt', msg);
+        } catch (eBH) {}
+      }
       function _bfTick() {
 
 
@@ -679,6 +713,7 @@
 
 
         _bfPaint();
+        _bfBootHoldPaint();
 
 
 
@@ -878,6 +913,8 @@
 
 
         _bfPaint();
+        _bfBootHoldPaint();
+        try { if (document.documentElement.classList.contains('boot-hold') && typeof window.__bootStuckKick === 'function') window.__bootStuckKick(); } catch (eBHK) {}
 
 
 
@@ -1128,6 +1165,7 @@
         bar.appendChild(tx); bar.appendChild(bt);
         (document.body || document.documentElement).appendChild(bar);
       };
+      window.__bootStuckKick = show;    
       setTimeout(show, CEIL);
        
       document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(show, 0); });
@@ -1138,7 +1176,7 @@
   </script>
 </head>
 <body>
-  <div id="ageGate" aria-hidden="true">
+  <div id="ageGate">
      
     <div class="ag-bar" id="ageGateBar"><i id="ageGateBarIn"></i></div>
      
@@ -1410,7 +1448,7 @@
   <main class="app-shell" id="appShell">
     <header class="topbar">
       <button class="icon-btn topbar-backbtn" id="backChatsBtn" data-view="chats" title="返回聊天列表" aria-label="返回聊天列表"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div class="topbar-title" id="topbarTitle" data-view="chats" role="button" aria-label="回到首页"><span class="topbar-back" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="topbar-title-text" id="topbarTitleText"></span></div>
+      <div class="topbar-title" id="topbarTitle" data-view="chats" role="button" tabindex="0" aria-label="回到首页"><span class="topbar-back" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="topbar-title-text" id="topbarTitleText"></span></div>
        
       <div class="cards-tb-acts" id="cardsTbActs">
         <button type="button" class="home-add cards-fit-btn" id="cardsBxBtn" aria-label="帮写字卡">帮写</button>
@@ -1687,7 +1725,8 @@
       </div>
  
       <div class="msg-skel" id="msgSkel" hidden aria-hidden="true"><div class="sk-row"><i class="sk-av"></i><i class="sk-m"></i></div><div class="sk-row mine"><i class="sk-s"></i></div><div class="sk-row"><i class="sk-av"></i><i class="sk-l"></i></div><div class="sk-row mine"><i class="sk-m"></i></div><div class="sk-row"><i class="sk-av"></i><i class="sk-s"></i></div></div>
-      <div class="chat-area" id="messageList" aria-live="polite"></div>
+      <div class="chat-area" id="messageList" role="log" aria-label="聊天记录"></div>
+      <div id="msgLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       <button type="button" class="scroll-bottom-btn" id="scrollBottomBtn" hidden aria-label="回到底部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
        
       <div class="chat-sel-bar" id="chatSelBar" hidden><span class="chat-sel-count" id="chatSelCount">已选 0 条</span><button type="button" class="soft-btn" id="chatSelAll">全选</button><button type="button" class="soft-btn" id="chatSelGo">收藏</button><button type="button" class="soft-btn" id="chatSelCancel">取消</button></div>
@@ -2985,7 +3024,7 @@
     </section>
 <section class="view" id="anniversaryView">
       <div class="ann-body">
-        <div class="ann-hero" id="annHero" role="button" aria-label="编辑主纪念日"></div>
+        <div class="ann-hero" id="annHero" role="button" tabindex="0" aria-label="编辑主纪念日"></div>
         <div class="setting-card">
           <div class="setting-title"><span class="setting-icon">☆</span><div><strong>纪念日 / 倒数日</strong><small>每条绑定一位联系人后，TA 会在特定日子里按你设的概率到<b>聊天里</b>提起这件事；生日等可设每年重复。点条目可编辑</small></div></div>
           <div class="fchips ann-owners" id="annOwners" hidden></div>
@@ -3050,7 +3089,7 @@
 
          
         <div class="setting-card set-entry" data-tab="ai">
-          <button type="button" class="set-entry-row" data-view="bxusage"><span class="set-entry-tx"><strong>用量与余额</strong><small id="sumBxUsage"></small><small>发了多少次 · 多少 tokens · 余额——点开是细账</small></span></button>
+          <button type="button" class="set-entry-row" data-view="bxusage"><span class="set-entry-tx"><strong>用量与余额</strong><small id="sumBxUsageSet"></small><small>发了多少次 · 多少 tokens · 余额——点开是细账</small></span></button>
         </div>
 
         <div class="setting-card set-entry" data-tab="ai">
@@ -3102,11 +3141,15 @@
               </div>
               <span class="ds-preview-tag">预览</span></div>
             <div class="ds-btns"><button type="button" class="soft-btn" id="deskBgUpload">选一张图</button><button type="button" class="soft-btn" id="deskBgClear">清除</button></div>
-            <div class="ds-knob ds-size"><span>铺到</span><div class="contact-chip-row" id="deskBgPageRow"><button type="button" class="contact-chip" data-deskpage="chats">聊天</button><button type="button" class="contact-chip" data-deskpage="cards">字卡库</button><button type="button" class="contact-chip" data-deskpage="cjian">世界感知</button><button type="button" class="contact-chip" data-deskpage="more">更多</button></div></div>
+            <div class="ds-knob ds-size"><span>铺到</span><div class="contact-chip-row" id="deskBgPageRow"><button type="button" class="contact-chip" data-deskpage="all">全站</button><button type="button" class="contact-chip" data-deskpage="chats">聊天</button><button type="button" class="contact-chip" data-deskpage="cards">字卡库</button><button type="button" class="contact-chip" data-deskpage="cjian">世界感知</button><button type="button" class="contact-chip" data-deskpage="more">更多</button></div></div>
             <div class="ds-knob ds-size"><span>其它页面</span><div class="contact-chip-row" id="deskBgRestRow"><button type="button" class="contact-chip" data-deskrest="off">不铺</button><button type="button" class="contact-chip" data-deskrest="on">也铺</button></div></div>
             <label class="ds-knob"><span>压暗</span><input type="range" id="deskBgVeil" min="0" max="90" step="2"><output id="deskBgVeilOut">44%</output></label>
             <label class="ds-knob"><span>提亮</span><input type="range" id="deskBgWash" min="0" max="90" step="2"><output id="deskBgWashOut">0%</output></label>
             <label class="ds-knob"><span>模糊</span><input type="range" id="deskBgBlur" min="0" max="40" step="1"><output id="deskBgBlurOut">0px</output></label>
+             
+            <div class="ds-knob ds-size look-bg-opt"><span>卡片风格</span><div class="contact-chip-row" id="deskBgCardStyleRow"><button type="button" class="contact-chip" data-deskcardstyle="glass">苹果玻璃</button><button type="button" class="contact-chip" data-deskcardstyle="paper">纸感极简</button></div></div>
+            <label class="ds-knob look-bg-opt"><span>卡片透出</span><input type="range" id="deskBgCardAlpha" min="30" max="100" step="2" value="70"><output id="deskBgCardAlphaOut">70%</output></label>
+            <label class="ds-knob look-bg-opt"><span>磨砂强度</span><input type="range" id="deskBgCardBlur" min="0" max="24" step="1" value="12"><output id="deskBgCardBlurOut">12px</output></label>
           </div>
         </div>
 
@@ -3641,7 +3684,7 @@
                 <div class="setting-subhead">气泡与版式</div>
                 <div class="ap-row"><span>气泡形状</span><div class="contact-chip-row" style="margin:0" data-clk-set="bubShape"><button type="button" class="contact-chip" data-v="auto">跟随聊天</button><button type="button" class="contact-chip" data-v="round">圆角</button><button type="button" class="contact-chip" data-v="tail">带尾</button><button type="button" class="contact-chip" data-v="square">方角</button><button type="button" class="contact-chip" data-v="sharp">直角</button></div></div>
                 <div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div>
-                  <label class="ap-knob4"><span>圆角</span><input type="range" id="clkBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="clkBubRadiusOut">跟随形状</output><span class="ap-color-reset" id="clkBubRadiusRst" title="跟随气泡形状">×</span></label>
+                  <label class="ap-knob4"><span>圆角</span><input type="range" id="clkBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="clkBubRadiusOut">跟随形状</output><span class="ap-color-reset" role="button" tabindex="0" id="clkBubRadiusRst" title="跟随气泡形状" aria-label="跟随气泡形状">×</span></label>
                   <label class="ap-knob"><span>留白</span><input type="range" id="clkBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="clkBubPadOut">跟随聊天</output></label>
                   <label class="ap-knob"><span>不透明度</span><input type="range" id="clkBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="clkBubAlphaOut">跟随聊天</output></label>
                 </div>
@@ -3765,8 +3808,8 @@
             <label>最长回复（秒）<input type="text" id="rsMax" min="1" max="3600" inputmode="numeric"></label>
             <div class="setting-subhead">一次回话几条</div>
              
-            <label id="replyMinLab" class="mate-stp-row">最少回复条数<button type="button" class="stp-min" data-stp="replyMin" data-d="-1" aria-label="少一条">−</button><input type="text" id="replyMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="replyMin" data-d="1" aria-label="多一条">+</button></label>
-            <label id="replyMaxLab" class="mate-stp-row">最多回复条数<button type="button" class="stp-min" data-stp="replyMax" data-d="-1" aria-label="少一条">−</button><input type="text" id="replyMax" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="replyMax" data-d="1" aria-label="多一条">+</button></label>
+            <label id="replyMinLab" class="mate-stp-row" for="replyMin">最少回复条数<button type="button" class="stp-min" data-stp="replyMin" data-d="-1" aria-label="少一条">−</button><input type="text" id="replyMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="replyMin" data-d="1" aria-label="多一条">+</button></label>
+            <label id="replyMaxLab" class="mate-stp-row" for="replyMax">最多回复条数<button type="button" class="stp-min" data-stp="replyMax" data-d="-1" aria-label="少一条">−</button><input type="text" id="replyMax" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="replyMax" data-d="1" aria-label="多一条">+</button></label>
           </div>
         </div>
         <div class="setting-card fold" data-fold="rn" data-rtab="rhythm">
@@ -3778,7 +3821,7 @@
             <div class="check-row"><label class="check-item"><input type="checkbox" id="rnByState"><span>按 TA 此刻在做什么浮动「已读不回」<span style="display:block;font-size:11px;color:var(--muted)">空闲 ×0.5 · 忙碌 ×1.8 · 忙着 ×2.2 · 休息 ×1.4 · 睡着 ×3 · 读不到 ×1，再乘「在做什么」那一族（×0.4–1.5）。「忙碌」「忙着」说的是手占着，不是不想理你——忙着回你、忙着贴贴的那几族会把概率往下压，摊开见「功能说明」。填 0 乘多少还是 0。</span></span></label></div>
              
             <div class="check-row"><label class="check-item"><input type="checkbox" id="rnTipOn"><span>连续已读不回之后的说明语<span style="display:block;font-size:11px;color:var(--muted)">连续两次以上命中时，小概率把「对方已读不回」换成「消息被阻挡 · 需要静心等待」「TA 还没想好说什么」「TA 在翻找字卡中」「TA 还在忙碌中」之一。单次命中不换。出厂开。</span></span></label></div>
-            <label id="rnTipProbLab" class="mate-stp-row">连续时换说明语的概率（%）<button type="button" class="stp-min" data-stp="rnTipProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="rnTipProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="rnTipProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="rnTipProbLab" class="mate-stp-row" for="rnTipProb">连续时换说明语的概率（%）<button type="button" class="stp-min" data-stp="rnTipProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="rnTipProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="rnTipProb" data-d="1" aria-label="多一点">+</button></label>
           </div>
         </div>
          
@@ -3786,7 +3829,7 @@
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">想收到的回复</span><span class="fold-sum" id="mateWishBackSum"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
             <div class="check-row"><label class="check-item"><input type="checkbox" id="wishBackOn"><span>TA 偶尔会把你以前说过的话捡回来<span style="display:block;font-size:11px;color:var(--muted)">小概率触发：TA 回完你这一句之后，从你在这本会话里发过的消息中随机挑 1~5 条，落一张卡。卡头随机是三种之一：「阿言 想收到的回复」「阿言 翻到了你说过的话」「阿言 想要更多字卡」，卡里存的是当时那几句话，原消息后来删了也照样读得出。只挑文字（纯图、表情包、语音不挑）；同一本会话 5 分钟内最多一张；群里署当轮开口那位。出厂开、20%。</span></span></label></div>
-            <label id="wishBackProbLab" class="mate-stp-row">触发概率（全站默认，%）<button type="button" class="stp-min" data-stp="wishBackProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="wishBackProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="wishBackProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="wishBackProbLab" class="mate-stp-row" for="wishBackProb">触发概率（全站默认，%）<button type="button" class="stp-min" data-stp="wishBackProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="wishBackProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="wishBackProb" data-d="1" aria-label="多一点">+</button></label>
              
             <div class="setting-subhead">卡头三种的占比</div>
             <label>想收到的回复（%）<input type="text" id="wishBackKReply" min="0" max="100" inputmode="numeric"></label>
@@ -3794,7 +3837,7 @@
             <label>想要更多字卡（%）<input type="text" id="wishBackKMore" min="0" max="100" inputmode="numeric"></label>
              
             <div class="setting-subhead">这一位 TA：<b id="wishBackWho">这一位</b></div>
-            <label class="mate-stp-row">这一位的触发概率（%）<button type="button" class="stp-min" data-stp="wishBackByProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="wishBackByProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="wishBackByProb" data-d="1" aria-label="多一点">+</button></label>
+            <label class="mate-stp-row" for="wishBackByProb">这一位的触发概率（%）<button type="button" class="stp-min" data-stp="wishBackByProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="wishBackByProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="wishBackByProb" data-d="1" aria-label="多一点">+</button></label>
             <label>这位的「想收到的回复」（%）<input type="text" id="wishBackKReplyBy" min="0" max="100" inputmode="numeric"></label>
             <label>这位的「翻到了你说过的话」（%）<input type="text" id="wishBackKFoundBy" min="0" max="100" inputmode="numeric"></label>
             <label>这位的「想要更多字卡」（%）<input type="text" id="wishBackKMoreBy" min="0" max="100" inputmode="numeric"></label>
@@ -3824,7 +3867,7 @@
                 <div class="contact-chip-row" id="twIdsRow" style="margin-top:6px"></div>
               </div>
             </div>
-            <label id="topicWillProbLab" class="mate-stp-row">触发概率（%）<button type="button" class="stp-min" data-stp="topicWillProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="topicWillProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="topicWillProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="topicWillProbLab" class="mate-stp-row" for="topicWillProb">触发概率（%）<button type="button" class="stp-min" data-stp="topicWillProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="topicWillProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="topicWillProb" data-d="1" aria-label="多一点">+</button></label>
             <div id="twGroupWrap">
               <div class="contact-chip-row" id="twGroupRow" role="group" aria-label="群聊里给谁打意愿度">
                 <button type="button" class="contact-chip active" data-tw-group="reply">回你的那位</button>
@@ -3839,7 +3882,7 @@
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">回复满意度</span><span class="fold-sum" id="mateReplySatSum"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
             <div class="check-row"><label class="check-item"><input type="checkbox" id="replySatOn"><span>你发消息时，TA 给你这条回复打分<span style="display:block;font-size:11px;color:var(--muted)">小概率触发：聊天里落一行「阿言 · 对你这轮回复的满意度 · 7/10 · TA 挺满意」——措辞随机用「这条」或「这轮」，说的是同一件事。分数纯随机，只对你亲手发出的文字消息生效；纯图和语音不触发。单聊＝当前这位 TA；群聊按下面三档。出厂开。</span></span></label></div>
-            <label id="replySatProbLab" class="mate-stp-row">触发概率（%）<button type="button" class="stp-min" data-stp="replySatProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="replySatProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="replySatProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="replySatProbLab" class="mate-stp-row" for="replySatProb">触发概率（%）<button type="button" class="stp-min" data-stp="replySatProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="replySatProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="replySatProb" data-d="1" aria-label="多一点">+</button></label>
             <div id="rsGroupWrap">
               <div class="contact-chip-row" id="rsGroupRow" role="group" aria-label="群聊里给回复满意度打分">
                 <button type="button" class="contact-chip active" data-rs-group="reply">回你的那位</button>
@@ -3854,7 +3897,7 @@
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">话的理解度</span><span class="fold-sum" id="mateUnderstandSum"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
             <div class="check-row"><label class="check-item"><input type="checkbox" id="understandOn"><span>你发消息时，TA 会看你对 TA 的话理解到什么程度<span style="display:block;font-size:11px;color:var(--muted)">小概率触发：聊天里落一行「阿言 · 觉得你对TA的话的理解度 · 7/10 · 大多能懂我」——分数评的是你（你有没有接住 TA 说的话），打分的是 TA。纯随机，只对你亲手发出的文字消息生效；纯图和语音不触发。单聊＝当前这位 TA；群聊按下面三档。出厂开。</span></span></label></div>
-            <label id="understandProbLab" class="mate-stp-row">触发概率（%）<button type="button" class="stp-min" data-stp="understandProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="understandProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="understandProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="understandProbLab" class="mate-stp-row" for="understandProb">触发概率（%）<button type="button" class="stp-min" data-stp="understandProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="understandProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="understandProb" data-d="1" aria-label="多一点">+</button></label>
             <div id="udGroupWrap">
               <div class="contact-chip-row" id="udGroupRow" role="group" aria-label="群聊里给话的理解度打分">
                 <button type="button" class="contact-chip active" data-ud-group="reply">回你的那位</button>
@@ -3873,8 +3916,8 @@
             <div class="check-row"><label class="check-item"><input type="checkbox" id="askReferOn"><span>「这句说谁」这枚签<span style="display:block;font-size:11px;color:var(--muted)">关着＝长按问也没有、TA 也不会自己标。这一枚是全站一份，对每位 TA 都生效（与「使用大全 → 互动」那一行是同一个开关）。</span></span></label></div>
             <div class="check-row"><label class="check-item"><input type="checkbox" id="askMeantOn"><span>「这句本意」这枚签<span style="display:block;font-size:11px;color:var(--muted)">同上，管的是同一颗签上的那第二段。</span></span></label></div>
             </div>
-            <label id="referProbLab" class="mate-stp-row">「这句说谁」自己标的概率（%）<button type="button" class="stp-min" data-stp="referProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="referProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="referProb" data-d="1" aria-label="多一点">+</button></label>
-            <label id="meantProbLab" class="mate-stp-row">「这句本意」自己标的概率（%）<button type="button" class="stp-min" data-stp="meantProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="meantProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="meantProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="referProbLab" class="mate-stp-row" for="referProb">「这句说谁」自己标的概率（%）<button type="button" class="stp-min" data-stp="referProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="referProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="referProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="meantProbLab" class="mate-stp-row" for="meantProb">「这句本意」自己标的概率（%）<button type="button" class="stp-min" data-stp="meantProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="meantProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="meantProb" data-d="1" aria-label="多一点">+</button></label>
           </div>
         </div>
 
@@ -3901,9 +3944,17 @@
             <label>表情包概率（%）<input type="text" id="stickerProb" min="0" max="100" inputmode="numeric"></label>
              
             <div class="check-row"><label class="check-item"><input type="checkbox" id="tsEnabled"><span>表情包／图片附带文字（同一气泡发送）</span></label></div>
-            <label id="tsMinLab" class="mate-stp-row">同一气泡附带图最少张数<button type="button" class="stp-min" data-stp="tsMin" data-d="-1" aria-label="少一张">−</button><input type="text" id="tsMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="tsMin" data-d="1" aria-label="多一张">+</button></label>
-            <label id="tsMaxLab" class="mate-stp-row">同一气泡附带图最多张数<button type="button" class="stp-min" data-stp="tsMax" data-d="-1" aria-label="少一张">−</button><input type="text" id="tsMax" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="tsMax" data-d="1" aria-label="多一张">+</button></label>
+            <label id="tsMinLab" class="mate-stp-row" for="tsMin">同一气泡附带图最少张数<button type="button" class="stp-min" data-stp="tsMin" data-d="-1" aria-label="少一张">−</button><input type="text" id="tsMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="tsMin" data-d="1" aria-label="多一张">+</button></label>
+            <label id="tsMaxLab" class="mate-stp-row" for="tsMax">同一气泡附带图最多张数<button type="button" class="stp-min" data-stp="tsMax" data-d="-1" aria-label="少一张">−</button><input type="text" id="tsMax" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-stp="tsMax" data-d="1" aria-label="多一张">+</button></label>
             <label>emoji 概率（%）<input type="text" id="emojiProb" min="0" max="100" inputmode="numeric"></label>
+            <label>emoji 大表情概率（%）<input type="text" id="emojiBigProb" min="0" max="100" inputmode="numeric"></label>
+            <label>emoji 大小模式
+              <select id="emojiBigMode">
+                <option value="0">随机（按大表情概率）</option>
+                <option value="1">固定大表情（无气泡）</option>
+                <option value="2">固定小表情（有气泡）</option>
+              </select>
+            </label>
             <label>颜文字概率（%）<input type="text" id="kaomojiProb" min="0" max="100" inputmode="numeric"></label>
             <label>图片概率（%）<input type="text" id="imageProb" min="0" max="100" inputmode="numeric"></label>
             <label>语音概率（%）<input type="text" id="voiceProb" min="0" max="100" inputmode="numeric"></label>
@@ -3943,8 +3994,8 @@
             <div class="contact-chip-row" id="dvTaNRow" data-multi="0" style="margin:0"><button type="button" class="contact-chip" data-dvta-n="free">自由抽牌</button><button type="button" class="contact-chip" data-dvta-n="1">一张</button><button type="button" class="contact-chip" data-dvta-n="3">三张</button><button type="button" class="contact-chip" data-dvta-n="5">五张</button></div>
              
             <div id="dvTaRange" hidden>
-              <label class="mate-stp-row">最少抽几张<button type="button" class="stp-min" data-dvta-step="nMin" data-d="-1" aria-label="少一张">−</button><input type="text" id="dvTaNMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-dvta-step="nMin" data-d="1" aria-label="多一张">+</button></label>
-              <label class="mate-stp-row">最多抽几张<button type="button" class="stp-min" data-dvta-step="nMax" data-d="-1" aria-label="少一张">−</button><input type="text" id="dvTaNMax" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-dvta-step="nMax" data-d="1" aria-label="多一张">+</button></label>
+              <label class="mate-stp-row" for="dvTaNMin">最少抽几张<button type="button" class="stp-min" data-dvta-step="nMin" data-d="-1" aria-label="少一张">−</button><input type="text" id="dvTaNMin" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-dvta-step="nMin" data-d="1" aria-label="多一张">+</button></label>
+              <label class="mate-stp-row" for="dvTaNMax">最多抽几张<button type="button" class="stp-min" data-dvta-step="nMax" data-d="-1" aria-label="少一张">−</button><input type="text" id="dvTaNMax" min="1" max="10" inputmode="numeric"><button type="button" class="stp-max" data-dvta-step="nMax" data-d="1" aria-label="多一张">+</button></label>
             </div>
             <div class="setting-subhead">概率</div>
             <div class="field-row"><label>每轮开口时发牌的几率（%）<input type="text" id="dvTaProb" inputmode="numeric"></label></div>
@@ -3957,8 +4008,8 @@
           <div class="fold-bd">
             <div class="ap-row"><span>开启<span style="display:block;font-size:11px;color:var(--muted)">开着时 TA 会在单聊里偶尔自己抽几张字卡递给你（与长按发送的「抽一张」同一张卡）。默认开启；下面填 0 也等于关。这一格按联系人各一份：改的是这一位（单聊里生效）。</span></span><input type="checkbox" id="dlTaOn" style="width:18px;height:18px;flex:none;margin:0;accent-color:var(--ink)"></div>
             <div class="setting-subhead">抽几张</div>
-            <label class="mate-stp-row">最少抽几张<button type="button" class="stp-min" data-dlta-step="nMin" data-d="-1" aria-label="少一张">−</button><input type="text" id="dlTaNMin" min="1" max="5" inputmode="numeric"><button type="button" class="stp-max" data-dlta-step="nMin" data-d="1" aria-label="多一张">+</button></label>
-            <label class="mate-stp-row">最多抽几张<button type="button" class="stp-min" data-dlta-step="nMax" data-d="-1" aria-label="少一张">−</button><input type="text" id="dlTaNMax" min="1" max="5" inputmode="numeric"><button type="button" class="stp-max" data-dlta-step="nMax" data-d="1" aria-label="多一张">+</button></label>
+            <label class="mate-stp-row" for="dlTaNMin">最少抽几张<button type="button" class="stp-min" data-dlta-step="nMin" data-d="-1" aria-label="少一张">−</button><input type="text" id="dlTaNMin" min="1" max="5" inputmode="numeric"><button type="button" class="stp-max" data-dlta-step="nMin" data-d="1" aria-label="多一张">+</button></label>
+            <label class="mate-stp-row" for="dlTaNMax">最多抽几张<button type="button" class="stp-min" data-dlta-step="nMax" data-d="-1" aria-label="少一张">−</button><input type="text" id="dlTaNMax" min="1" max="5" inputmode="numeric"><button type="button" class="stp-max" data-dlta-step="nMax" data-d="1" aria-label="多一张">+</button></label>
             <div class="setting-subhead">概率</div>
             <div class="field-row"><label>每轮开口时抽字卡的几率（%）<input type="text" id="dlTaProb" inputmode="numeric"></label></div>
           </div>
@@ -4138,7 +4189,7 @@
             <div class="setting-card fold" data-fold="impr">
               <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">TA 的印象</span><span class="fold-sum" id="mateImprSum"></span></span><i class="fold-ar">›</i></button>
               <div class="fold-bd">
-                <label class="mate-stp-row">换一次形象留下印象的概率（%）<button type="button" class="stp-min" data-stp="imprProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="imprProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="imprProb" data-d="1" aria-label="多一点">+</button></label>
+                <label class="mate-stp-row" for="imprProb">换一次形象留下印象的概率（%）<button type="button" class="stp-min" data-stp="imprProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="imprProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="imprProb" data-d="1" aria-label="多一点">+</button></label>
               </div>
             </div>
           </div>
@@ -4263,10 +4314,10 @@
               <div class="ap-row"><span>更多</span><button type="button" class="ap-btn" id="apQuoteLibBtn">引用框美化 · 独立页</button></div>
               <div class="ap-row"><span>跟随气泡</span><div class="contact-chip-row" style="margin:0" id="apQuoteFollowRow"><button type="button" class="contact-chip" data-v="auto">自动</button><button type="button" class="contact-chip" data-v="on">始终跟随</button><button type="button" class="contact-chip" data-v="off">不跟随</button></div></div>
               <div class="ap-row"><span>左侧竖条</span><div class="contact-chip-row" style="margin:0" id="apQuoteBarShow"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
-              <label class="ap-knob4"><span>框形状</span><input type="range" id="apQuoteRadius" min="0" max="24" step="1" value="12" aria-label="引用框圆角"><output id="apQuoteRadiusOut">跟随</output><span class="ap-color-reset" id="apQuoteRadiusRst" title="恢复默认形状">×</span></label>
-              <div class="ap-color-row"><span>框底色</span><input type="color" id="apQuoteBg" class="ap-color" value="#ffffff"><span class="ap-color-reset" id="apQuoteBgRst" title="恢复默认">×</span></div>
-              <div class="ap-color-row"><span>竖条颜色</span><input type="color" id="apQuoteBar" class="ap-color" value="#616162"><span class="ap-color-reset" id="apQuoteBarRst" title="恢复默认">×</span></div>
-              <div class="ap-color-row"><span>引用文字</span><input type="color" id="apQuoteInk" class="ap-color" value="#717174"><span class="ap-color-reset" id="apQuoteInkRst" title="恢复默认">×</span></div>
+              <label class="ap-knob4"><span>框形状</span><input type="range" id="apQuoteRadius" min="0" max="24" step="1" value="12" aria-label="引用框圆角"><output id="apQuoteRadiusOut">跟随</output><span class="ap-color-reset" role="button" tabindex="0" id="apQuoteRadiusRst" title="恢复默认形状" aria-label="恢复默认形状">×</span></label>
+              <div class="ap-color-row"><span>框底色</span><input type="color" id="apQuoteBg" class="ap-color" value="#ffffff"><span class="ap-color-reset" role="button" tabindex="0" id="apQuoteBgRst" title="恢复默认" aria-label="恢复默认">×</span></div>
+              <div class="ap-color-row"><span>竖条颜色</span><input type="color" id="apQuoteBar" class="ap-color" value="#616162"><span class="ap-color-reset" role="button" tabindex="0" id="apQuoteBarRst" title="恢复默认" aria-label="恢复默认">×</span></div>
+              <div class="ap-color-row"><span>引用文字</span><input type="color" id="apQuoteInk" class="ap-color" value="#717174"><span class="ap-color-reset" role="button" tabindex="0" id="apQuoteInkRst" title="恢复默认" aria-label="恢复默认">×</span></div>
             </div>
           </div>
         </div>
@@ -4276,17 +4327,17 @@
              
             <div class="ap-sec">
               <div class="ap-sec-t">撤回消息</div>
-              <div class="ap-color-row"><span>展开文字</span><input type="color" id="apRecallInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apRecallInkRst" title="恢复自动">×</span><em class="ap-bare-state" id="apRecallInkState">自动</em></div>
+              <div class="ap-color-row"><span>展开文字</span><input type="color" id="apRecallInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" role="button" tabindex="0" id="apRecallInkRst" title="恢复自动" aria-label="恢复自动">×</span><em class="ap-bare-state" id="apRecallInkState">自动</em></div>
             </div>
              
             <div class="ap-sec">
               <div class="ap-sec-t">情绪字卡</div>
-              <div class="ap-color-row"><span>词色</span><input type="color" id="apEmoInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apEmoInkRst" title="恢复自动">×</span><em class="ap-bare-state" id="apEmoInkState">自动</em></div>
+              <div class="ap-color-row"><span>词色</span><input type="color" id="apEmoInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" role="button" tabindex="0" id="apEmoInkRst" title="恢复自动" aria-label="恢复自动">×</span><em class="ap-bare-state" id="apEmoInkState">自动</em></div>
             </div>
              
             <div class="ap-sec" id="apBareSec">
               <div class="ap-sec-t">气泡外文字</div>
-              <div class="ap-color-row"><span>字色</span><input type="color" id="apBareText" class="ap-color" value="#ffffff"><span class="ap-color-reset" id="apBareTextRst" title="恢复自动">×</span><em class="ap-bare-state" id="apBareTextState">自动</em></div>
+              <div class="ap-color-row"><span>字色</span><input type="color" id="apBareText" class="ap-color" value="#ffffff"><span class="ap-color-reset" role="button" tabindex="0" id="apBareTextRst" title="恢复自动" aria-label="恢复自动">×</span><em class="ap-bare-state" id="apBareTextState">自动</em></div>
             </div>
 
           </div>
@@ -4300,7 +4351,7 @@
               <p class="data-note" id="apDayLive"></p>
               <div class="ap-dotrow"><span class="ap-dotlab wide">时间颜色</span><div class="ap-dots" id="apMetaColor"><button type="button" class="ap-dot ap-txt" data-v="auto" title="跟随主题" aria-label="跟随主题">随</button><button type="button" class="ap-dot ap-txt" data-v="black" title="黑色" aria-label="黑色">A</button><button type="button" class="ap-dot ap-txt" data-v="white" style="background:#4a4a4a;color:#fff" title="白色" aria-label="白色">A</button><button type="button" class="ap-dot ap-txt" data-v="gold" style="color:var(--gold-ink)" title="金色" aria-label="金色">A</button><label class="ap-dot ap-dot-cust" id="apMetaColorPick" title="自定义颜色"><input type="color" value="#8a8a8e" aria-label="自定义时间颜色"></label></div><span class="ap-dotname"></span></div>
                
-              <div class="ap-color-row"><span>线条颜色</span><input type="color" id="apTimeLineColor" class="ap-color" value="#8a8a8e" aria-label="时间轴线条颜色"><span class="ap-color-reset" id="apTimeLineColorRst" title="跟随时间颜色">×</span><em class="ap-bare-state" id="apTimeLineColorState">跟随时间颜色</em></div>
+              <div class="ap-color-row"><span>线条颜色</span><input type="color" id="apTimeLineColor" class="ap-color" value="#8a8a8e" aria-label="时间轴线条颜色"><span class="ap-color-reset" role="button" tabindex="0" id="apTimeLineColorRst" title="跟随时间颜色" aria-label="跟随时间颜色">×</span><em class="ap-bare-state" id="apTimeLineColorState">跟随时间颜色</em></div>
 
             </div>
 
@@ -4328,9 +4379,9 @@
              
             <div class="ap-sec">
               <div class="ap-sec-t">系统消息 · 外框与字色</div>
-              <div class="ap-color-row"><span>外框颜色</span><input type="color" id="apSysBorder" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apSysBorderRst" title="不描边">×</span><em class="ap-bare-state" id="apSysBorderState">不描边</em></div>
+              <div class="ap-color-row"><span>外框颜色</span><input type="color" id="apSysBorder" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" role="button" tabindex="0" id="apSysBorderRst" title="不描边" aria-label="不描边">×</span><em class="ap-bare-state" id="apSysBorderState">不描边</em></div>
                
-              <div class="ap-color-row"><span>头像那行</span><input type="color" id="apSysAvBorder" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apSysAvBorderRst" title="跟随系统消息">×</span><em class="ap-bare-state" id="apSysAvBorderState">跟随系统消息</em></div>
+              <div class="ap-color-row"><span>头像那行</span><input type="color" id="apSysAvBorder" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" role="button" tabindex="0" id="apSysAvBorderRst" title="跟随系统消息" aria-label="跟随系统消息">×</span><em class="ap-bare-state" id="apSysAvBorderState">跟随系统消息</em></div>
               <div class="ap-row"><span>外框样式</span><div class="contact-chip-row" style="margin:0" id="apSysBorderStyle"><button type="button" class="contact-chip" data-v="off">无描边</button><button type="button" class="contact-chip" data-v="solid">细线</button><button type="button" class="contact-chip" data-v="dashed">虚线</button><button type="button" class="contact-chip" data-v="thick">粗线</button></div></div>
               <div class="ap-dotrow"><span class="ap-dotlab wide">文字颜色</span><div class="ap-dots" id="apSysText"><button type="button" class="ap-dot ap-txt" data-v="auto" title="跟随底色档" aria-label="跟随底色档">随</button><button type="button" class="ap-dot ap-txt" data-v="black" title="黑色" aria-label="黑色">A</button><button type="button" class="ap-dot ap-txt" data-v="white" style="background:#4a4a4a;color:#fff" title="白色" aria-label="白色">A</button><button type="button" class="ap-dot ap-txt" data-v="gold" style="color:var(--gold-ink)" title="金色" aria-label="金色">A</button><label class="ap-dot ap-dot-cust" id="apSysTextPick" title="自定义颜色"><input type="color" value="#6f6f74" aria-label="自定义系统消息文字颜色"></label></div><span class="ap-dotname"></span></div>
             </div>
@@ -4394,7 +4445,7 @@
               <div class="ap-sec-t">顶部栏</div>
               <div class="ap-row"><span>显示</span><div class="contact-chip-row" style="margin:0" id="apHeadMode"><button type="button" class="contact-chip" data-v="keep">保持原状</button><button type="button" class="contact-chip" data-v="clear">透出背景</button><button type="button" class="contact-chip" data-v="hide">收起整条</button></div></div>
               <div class="ap-row"><span>材质</span><div class="contact-chip-row" style="margin:0" id="apHeadSkin"><button type="button" class="contact-chip" data-v="off">原状</button><button type="button" class="contact-chip" data-v="liquid">液态玻璃</button><button type="button" class="contact-chip" data-v="clear">清透</button><button type="button" class="contact-chip" data-v="frost">磨砂</button><button type="button" class="contact-chip" data-v="solid">素色</button></div></div>
-<div class="ap-color-row bc-head-only"><span>底色</span><input type="color" class="ap-color" id="apHeadTint" value="#ffffff" aria-label="顶部栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadTintRst" title="恢复白">×</span></div>
+<div class="ap-color-row bc-head-only"><span>底色</span><input type="color" class="ap-color" id="apHeadTint" value="#ffffff" aria-label="顶部栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadTintRst" title="恢复白" aria-label="恢复白">×</span></div>
               <label class="ap-knob bc-head-only"><span>透出</span><input type="range" id="apHeadVeil" min="0" max="100" step="1" value="0" aria-label="顶部栏透出"><output id="apHeadVeilOut">0%</output></label>
               <details class="bc-more bc-head-only">
                 <summary>细节 · 模糊 / 饱和 / 高光 / 边光 / 圆角 / 栏高 / 外影</summary>
@@ -4406,16 +4457,16 @@
                 <label class="ap-knob"><span>栏高</span><input type="range" id="apHeadH" min="40" max="80" step="1" value="56" aria-label="顶部栏高度"><output id="apHeadHOut">56px</output></label>
                 <label class="ap-knob"><span>外影</span><input type="range" id="apHeadShadow" min="0" max="100" step="1" value="28" aria-label="顶部栏外影"><output id="apHeadShadowOut">28%</output></label>
               </details>
-              <div class="ap-color-row"><span>图标色</span><input type="color" class="ap-color" id="apHeadIconInk" value="#1c1917" aria-label="顶部栏图标色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadIconInkRst" title="跟随主题">×</span></div>
+              <div class="ap-color-row"><span>图标色</span><input type="color" class="ap-color" id="apHeadIconInk" value="#1c1917" aria-label="顶部栏图标色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadIconInkRst" title="跟随主题" aria-label="跟随主题">×</span></div>
               <div class="ap-row"><span>图标外框</span><div class="contact-chip-row" style="margin:0" id="apHeadIconFrame"><button type="button" class="contact-chip" data-v="none">无</button><button type="button" class="contact-chip" data-v="circle">圆底</button><button type="button" class="contact-chip" data-v="ring">描边环</button><button type="button" class="contact-chip" data-v="glass">玻璃岛</button></div></div>
-              <div class="ap-color-row"><span>名字与状态色</span><input type="color" class="ap-color" id="apHeadNameInk" value="#1c1917" aria-label="顶部栏名字与状态色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadNameInkRst" title="跟随主题">×</span></div>
+              <div class="ap-color-row"><span>名字与状态色</span><input type="color" class="ap-color" id="apHeadNameInk" value="#1c1917" aria-label="顶部栏名字与状态色"><span class="ap-color-reset" role="button" tabindex="0" id="apHeadNameInkRst" title="跟随主题" aria-label="跟随主题">×</span></div>
             </div>
              
             <div class="ap-sec" data-bc-pane="foot">
               <div class="ap-sec-t">底部栏 · 输入栏</div>
               <div class="ap-row"><span>显示</span><div class="contact-chip-row" style="margin:0" id="apCompMode"><button type="button" class="contact-chip" data-v="keep">保持原状</button><button type="button" class="contact-chip" data-v="clear">透出背景</button></div></div>
               <div class="ap-row"><span>材质</span><div class="contact-chip-row" style="margin:0" id="apCompSkin"><button type="button" class="contact-chip" data-v="off">原状</button><button type="button" class="contact-chip" data-v="liquid">液态玻璃</button><button type="button" class="contact-chip" data-v="clear">清透</button><button type="button" class="contact-chip" data-v="frost">磨砂</button><button type="button" class="contact-chip" data-v="solid">素色</button></div></div>
-<div class="ap-color-row bc-comp-only"><span>底色</span><input type="color" class="ap-color" id="apCompTint" value="#ffffff" aria-label="输入栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompTintRst" title="恢复白">×</span></div>
+<div class="ap-color-row bc-comp-only"><span>底色</span><input type="color" class="ap-color" id="apCompTint" value="#ffffff" aria-label="输入栏底色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompTintRst" title="恢复白" aria-label="恢复白">×</span></div>
               <label class="ap-knob bc-comp-only"><span>透出</span><input type="range" id="apCompVeil" min="0" max="100" step="1" value="0" aria-label="输入栏透出"><output id="apCompVeilOut">0%</output></label>
               <details class="bc-more bc-comp-only">
                 <summary>细节 · 模糊 / 饱和 / 高光 / 边光 / 圆角 / 外影</summary>
@@ -4426,9 +4477,9 @@
                 <label class="ap-knob"><span>圆角</span><input type="range" id="apCompRadius" min="0" max="40" step="1" value="26" aria-label="输入栏圆角"><output id="apCompRadiusOut">26px</output></label>
                 <label class="ap-knob"><span>外影</span><input type="range" id="apCompShadow" min="0" max="100" step="1" value="28" aria-label="输入栏外影"><output id="apCompShadowOut">28%</output></label>
               </details>
-              <div class="ap-color-row"><span>图标色</span><input type="color" class="ap-color" id="apCompIconInk" value="#1c1917" aria-label="输入栏图标色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompIconInkRst" title="跟随主题">×</span></div>
+              <div class="ap-color-row"><span>图标色</span><input type="color" class="ap-color" id="apCompIconInk" value="#1c1917" aria-label="输入栏图标色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompIconInkRst" title="跟随主题" aria-label="跟随主题">×</span></div>
               <div class="ap-row"><span>图标外框</span><div class="contact-chip-row" style="margin:0" id="apCompIconFrame"><button type="button" class="contact-chip" data-v="none">无</button><button type="button" class="contact-chip" data-v="circle">圆底</button><button type="button" class="contact-chip" data-v="ring">描边环</button><button type="button" class="contact-chip" data-v="glass">玻璃岛</button></div></div>
-              <div class="ap-color-row"><span>输入字色</span><input type="color" class="ap-color" id="apCompTextInk" value="#1c1917" aria-label="输入字色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompTextInkRst" title="跟随主题">×</span></div>
+              <div class="ap-color-row"><span>输入字色</span><input type="color" class="ap-color" id="apCompTextInk" value="#1c1917" aria-label="输入字色"><span class="ap-color-reset" role="button" tabindex="0" id="apCompTextInkRst" title="跟随主题" aria-label="跟随主题">×</span></div>
             </div>
              
             <div class="ap-sec" data-bc-pane="lines">
@@ -4499,7 +4550,7 @@
           <div class="fold-bd"><div class="ap-row"><span>气泡形状</span><div class="contact-chip-row" style="margin:0" data-ap-set="bubbleShape"><button type="button" class="contact-chip" data-v="round">圆角</button><button type="button" class="contact-chip" data-v="tail">带尾</button><button type="button" class="contact-chip" data-v="square">方角</button><button type="button" class="contact-chip" data-v="sharp">直角</button><button type="button" class="contact-chip" data-v="imsg">iMessage</button><button type="button" class="contact-chip" data-v="outline">线框</button><button type="button" class="contact-chip" data-v="sticker">贴纸</button><button type="button" class="contact-chip" data-v="fold">折角</button></div></div><div class="ap-row"><span>头像对齐</span><div class="contact-chip-row" style="margin:0" data-ap-set="alignMode"><button type="button" class="contact-chip" data-v="top">顶部对齐</button><button type="button" class="contact-chip" data-v="bottom">底部对齐</button></div></div> 
 <div class="ap-row"><span>头像形状</span><div class="avatar-shape-row" data-shape-scope="chat" style="margin:0"><button type="button" class="shape-btn" data-shape="circle" aria-label="圆形" title="圆形"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="rounded" aria-label="圆角" title="圆角"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="square" aria-label="方形" title="方形"><i aria-hidden="true"></i></button></div></div> 
 <div class="ap-row"><span>我的头像形状</span><div class="avatar-shape-row" data-shape-scope="mine" style="margin:0"><button type="button" class="shape-btn" data-shape="circle" aria-label="圆形" title="圆形"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="rounded" aria-label="圆角" title="圆角"><i aria-hidden="true"></i></button><button type="button" class="shape-btn" data-shape="square" aria-label="方形" title="方形"><i aria-hidden="true"></i></button></div></div><div class="ap-row"><span>小头像</span><div class="contact-chip-row" style="margin:0" data-ap-set="avatarShow"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏通栏</button></div></div><div class="ap-row"><span>日期签</span><div class="contact-chip-row" style="margin:0" data-ap-set="dayPos"><button type="button" class="contact-chip" data-v="flow">消息流里</button><button type="button" class="contact-chip" data-v="head">钉在顶栏</button></div></div><div class="ap-row"><span>行距疏密</span><div class="contact-chip-row" style="margin:0" data-ap-set="density"><button type="button" class="contact-chip" data-v="cozy">舒适</button><button type="button" class="contact-chip" data-v="compact">紧凑</button></div></div> 
-<div class="ap-row"><span>消息时间</span><div class="contact-chip-row" style="margin:0" data-ap-set="showTime"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div></div></div><div class="setting-card fold" data-fold="apdim"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">气泡尺寸 · 所有会话共用</span><span class="fold-sum" id="sumApDim"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"><div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div><label class="ap-knob4"><span>圆角</span><input type="range" id="apBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="apBubRadiusOut">跟随形状</output><span class="ap-color-reset" id="apBubRadiusRst" title="跟随气泡形状">×</span></label><label class="ap-knob"><span>留白</span><input type="range" id="apBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="apBubPadOut">10px</output></label><label class="ap-knob"><span>不透明度</span><input type="range" id="apBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="apBubAlphaOut">100%</output></label></div></div>
+<div class="ap-row"><span>消息时间</span><div class="contact-chip-row" style="margin:0" data-ap-set="showTime"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div></div></div><div class="setting-card fold" data-fold="apdim"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">气泡尺寸 · 所有会话共用</span><span class="fold-sum" id="sumApDim"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"><div class="ap-sec"><div class="ap-sec-t">气泡尺寸</div><label class="ap-knob4"><span>圆角</span><input type="range" id="apBubRadius" min="0" max="40" step="1" value="20" aria-label="气泡圆角"><output id="apBubRadiusOut">跟随形状</output><span class="ap-color-reset" role="button" tabindex="0" id="apBubRadiusRst" title="跟随气泡形状" aria-label="跟随气泡形状">×</span></label><label class="ap-knob"><span>留白</span><input type="range" id="apBubPad" min="4" max="24" step="1" value="10" aria-label="气泡留白"><output id="apBubPadOut">10px</output></label><label class="ap-knob"><span>不透明度</span><input type="range" id="apBubAlpha" min="30" max="100" step="1" value="100" aria-label="气泡不透明度"><output id="apBubAlphaOut">100%</output></label></div></div>
         </div>
 
         <div class="setting-card fold" data-fold="chatfx">
@@ -4508,7 +4559,7 @@
 <div class="ap-row"><span>发送按钮</span><div class="contact-chip-row" style="margin:0" data-ap-set="sendBtn"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div>
  
 <div class="ap-row"><span>回底按钮</span><div class="contact-chip-row" style="margin:0" data-ap-set="scrollBtn"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">隐藏</button></div></div> 
-<div class="ap-row"><span>发送键外框</span><div class="contact-chip-row" style="margin:0" data-ap-set="sendRing"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">去掉</button></div></div></div></div><div class="setting-card fold" data-fold="apbtns"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">栏位与按钮颜色</span><span class="fold-sum" id="sumApBtns"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"> <div class="ap-sec"><div class="ap-sec-t">栏位位置</div><label class="ap-knob"><span>顶栏</span><input type="range" id="apHeadDy" min="0" max="40" step="1" value="0" aria-label="顶栏位置"><output id="apHeadDyOut">0px</output></label><label class="ap-knob"><span>输入栏</span><input type="range" id="apCompDy" min="-40" max="0" step="1" value="0" aria-label="输入栏位置"><output id="apCompDyOut">0px</output></label></div><div class="ap-sec"><div class="ap-sec-t">按钮颜色</div><div class="ap-color-row" id="apSendBgRow"><span>发送键底</span><input type="color" id="apSendBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apSendBgRst" title="清除">×</span></div><div class="ap-color-row"><span>发送键字</span><input type="color" id="apSendFg" class="ap-color" value="#ffffff"><span class="ap-color-reset" id="apSendFgRst" title="清除">×</span></div><div class="ap-color-row" id="apScrollBgRow"><span>回底键底</span><input type="color" id="apScrollBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apScrollBgRst" title="清除">×</span></div><div class="ap-color-row" id="apScrollFgRow"><span>回底键图</span><input type="color" id="apScrollFg" class="ap-color" value="#1c1917"><span class="ap-color-reset" id="apScrollFgRst" title="清除">×</span></div><label class="ap-knob"><span>透明度</span><input type="range" id="apBtnAlpha" min="10" max="100" step="1" value="100" aria-label="按钮透明度"><output id="apBtnAlphaOut">100%</output></label><div class="ap-color-row"><span>正在输入</span><input type="color" id="apTypingInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apTypingInkRst" title="清除">×</span></div><div class="ap-color-row"><span>提示文字</span><input type="color" id="apPhInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" id="apPhInkRst" title="清除">×</span></div></div></div>
+<div class="ap-row"><span>发送键外框</span><div class="contact-chip-row" style="margin:0" data-ap-set="sendRing"><button type="button" class="contact-chip" data-v="on">显示</button><button type="button" class="contact-chip" data-v="off">去掉</button></div></div></div></div><div class="setting-card fold" data-fold="apbtns"><button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">栏位与按钮颜色</span><span class="fold-sum" id="sumApBtns"></span></span><i class="fold-ar">›</i></button><div class="fold-bd"> <div class="ap-sec"><div class="ap-sec-t">栏位位置</div><label class="ap-knob"><span>顶栏</span><input type="range" id="apHeadDy" min="0" max="40" step="1" value="0" aria-label="顶栏位置"><output id="apHeadDyOut">0px</output></label><label class="ap-knob"><span>输入栏</span><input type="range" id="apCompDy" min="-40" max="0" step="1" value="0" aria-label="输入栏位置"><output id="apCompDyOut">0px</output></label></div><div class="ap-sec"><div class="ap-sec-t">按钮颜色</div><div class="ap-color-row" id="apSendBgRow"><span>发送键底</span><input type="color" id="apSendBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" role="button" tabindex="0" id="apSendBgRst" title="清除" aria-label="清除">×</span></div><div class="ap-color-row"><span>发送键字</span><input type="color" id="apSendFg" class="ap-color" value="#ffffff"><span class="ap-color-reset" role="button" tabindex="0" id="apSendFgRst" title="清除" aria-label="清除">×</span></div><div class="ap-color-row" id="apScrollBgRow"><span>回底键底</span><input type="color" id="apScrollBg" class="ap-color" value="#1c1917"><span class="ap-color-reset" role="button" tabindex="0" id="apScrollBgRst" title="清除" aria-label="清除">×</span></div><div class="ap-color-row" id="apScrollFgRow"><span>回底键图</span><input type="color" id="apScrollFg" class="ap-color" value="#1c1917"><span class="ap-color-reset" role="button" tabindex="0" id="apScrollFgRst" title="清除" aria-label="清除">×</span></div><label class="ap-knob"><span>透明度</span><input type="range" id="apBtnAlpha" min="10" max="100" step="1" value="100" aria-label="按钮透明度"><output id="apBtnAlphaOut">100%</output></label><div class="ap-color-row"><span>正在输入</span><input type="color" id="apTypingInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" role="button" tabindex="0" id="apTypingInkRst" title="清除" aria-label="清除">×</span></div><div class="ap-color-row"><span>提示文字</span><input type="color" id="apPhInk" class="ap-color" value="#8a8a8e"><span class="ap-color-reset" role="button" tabindex="0" id="apPhInkRst" title="清除" aria-label="清除">×</span></div></div></div>
         </div>
           </div>
         </div>
@@ -4574,7 +4625,7 @@
         <div class="setting-card fold" data-fold="flash">
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">回忆闪回</span><span class="fold-sum" id="mateFlashSum"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
-            <label class="mate-stp-row">每次 TA 自己开口时提旧话的机会（%）<button type="button" class="stp-min" data-stp="flashProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="flashProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="flashProb" data-d="1" aria-label="多一点">+</button></label>
+            <label class="mate-stp-row" for="flashProb">每次 TA 自己开口时提旧话的机会（%）<button type="button" class="stp-min" data-stp="flashProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="flashProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="flashProb" data-d="1" aria-label="多一点">+</button></label>
           </div>
         </div>
 
@@ -4584,7 +4635,7 @@
           <button type="button" class="fold-hd"><span class="fold-tx"><span class="fold-ti">强制拆开未读的信</span><span class="fold-sum" id="mateMbPushSum"></span></span><i class="fold-ar">›</i></button>
           <div class="fold-bd">
             <div class="check-row"><label class="check-item"><input type="checkbox" id="mbOpenOn"><span>TA 会把没拆的信直接摊在你面前<span style="display:block;font-size:11px;color:var(--muted)">命中时整张信纸当场摊开（这一封同时记为已读），不用再去点会话里那行「点开看」。按这一位各一份：换一位 TA 就是他自己那份。群聊没有信箱，这张卡在群里收起。出厂开。</span></span></label></div>
-            <label id="mbOpenProbLab" class="mate-stp-row">每次进聊天页的触发概率（%）<button type="button" class="stp-min" data-stp="mbOpenProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="mbOpenProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="mbOpenProb" data-d="1" aria-label="多一点">+</button></label>
+            <label id="mbOpenProbLab" class="mate-stp-row" for="mbOpenProb">每次进聊天页的触发概率（%）<button type="button" class="stp-min" data-stp="mbOpenProb" data-d="-1" aria-label="少一点">−</button><input type="text" id="mbOpenProb" min="0" max="100" inputmode="numeric"><button type="button" class="stp-max" data-stp="mbOpenProb" data-d="1" aria-label="多一点">+</button></label>
           </div>
         </div>
 
@@ -4899,14 +4950,19 @@
     <div class="upd-head">
       <span class="upd-en mono">一路记下</span>
       <h2>更新公告</h2>
-      <p class="upd-lead">最新一条展开在最上面；之前发过的折在下面，点一下再展开。标了「首次使用必读」的那条，没读完之前不收折。</p>
+      <p class="upd-lead">最新一版展开在最上面，往期公告折在下面，点一下再展开。标了「首次使用必读」的那条，没读完之前不收折。</p>
     </div>
      
     <div class="updv-card" id="updVerCard">
-      <div class="updv-row">
-        <span class="updv-k">当前版本</span>
-        <b class="updv-v" id="updVerCur">v—</b>
-        <span class="updv-st" id="updVerState">尚未检查</span>
+      <div class="updv-rows">
+        <div class="updv-row">
+          <span class="updv-k">当前版本</span>
+          <b class="updv-v" id="updVerCur">v—</b>
+        </div>
+        <div class="updv-row">
+          <span class="updv-k">更新状态</span>
+          <span class="updv-st" id="updVerState">尚未检查</span>
+        </div>
       </div>
       <div class="updv-acts">
         <button type="button" class="updv-btn" id="updCheckBtn">检查更新</button>
@@ -4914,18 +4970,18 @@
         <button type="button" class="updv-btn updv-btn-solid" id="updApplyBtn" hidden>立即更新</button>
       </div>
       <p class="updv-hint">网络不稳、或页面看着还像旧的：点「强制拉取」，忽略缓存重新下载最新版。</p>
+      <details class="upd-how" id="updHow">
+        <summary class="upd-how-hd"><span>怎么更新到最新版</span><small>6 条</small></summary>
+        <ol class="upd-ol">
+          <li><b>平时不用手动查版本</b>：只要刷新一次页面（浏览器里的刷新键，或下拉刷新），网站就会自动换成线上最新版；新版下完后页面会自己重开，重开就是新版。</li>
+          <li><b>站内会提示也有手动入口</b>：打开时开屏的那一行会写「线上已有新版」还是「线上也是这一版」；进了应用可到这一页顶部的版本卡点「检查更新」，发现新版再点「立即更新」。</li>
+          <li><b>弱网要多等一会儿</b>：新版是一整包（页面加代码，约 3MB）。网络慢时下载大概要一两分钟，最差可能几分钟——这期间别退出、别连着点，它下完会自动重开；开屏下载期间「确认进入」会暂时锁住，拉齐才放行。</li>
+          <li><b>刷完还是旧版</b>：多半是这一趟没下完。再点一次「立即更新」或直接点「强制拉取」；仍不行就彻底关掉浏览器再重开一次，或换更快的网络（比如手机流量）再试。</li>
+          <li><b>想确认是不是最新</b>：到这一页顶部点「检查更新」，它若说「已是最新版」，就已经是最新版了。</li>
+          <li><b>从主屏图标进来的</b>：这种方式打开的不会自己刷新，旧版会一直留着。从最近任务里把应用划掉，再从主屏点开；开屏那一行若说有新版，点它一下，等下完自动重开。划一次不行就再划一次。</li>
+        </ol>
+      </details>
     </div>
-    <details class="upd-how" id="updHow">
-      <summary class="upd-how-hd"><span>怎么更新到最新版</span><small>6 条</small></summary>
-      <ol class="upd-ol">
-        <li><b>平时不用手动查版本</b>：只要刷新一次页面（浏览器里的刷新键，或下拉刷新），网站就会自动换成线上最新版；新版下完后页面会自己重开，重开就是新版。</li>
-        <li><b>站内会提示也有手动入口</b>：打开时开屏的那一行会写「线上已有新版」还是「线上也是这一版」；进了应用可到这一页顶部的版本卡点「检查更新」，发现新版再点「立即更新」。</li>
-        <li><b>弱网要多等一会儿</b>：新版是一整包（页面加代码，约 3MB）。网络慢时下载大概要一两分钟，最差可能几分钟——这期间别退出、别连着点，它下完会自动重开；开屏下载期间「确认进入」会暂时锁住，拉齐才放行。</li>
-        <li><b>刷完还是旧版</b>：多半是这一趟没下完。再点一次「立即更新」或直接点「强制拉取」；仍不行就彻底关掉浏览器再重开一次，或换更快的网络（比如手机流量）再试。</li>
-        <li><b>想确认是不是最新</b>：到这一页顶部点「检查更新」，它若说「已是最新版」，就已经是最新版了。</li>
-        <li><b>从主屏图标进来的</b>：这种方式打开的不会自己刷新，旧版会一直留着。从最近任务里把应用划掉，再从主屏点开；开屏那一行若说有新版，点它一下，等下完自动重开。划一次不行就再划一次。</li>
-      </ol>
-    </details>
     <div class="upd-list" id="updList"></div>
     <div class="upd-foot mono">言字卡 · 更新公告</div>
   </div>
@@ -4964,15 +5020,15 @@
     <p class="fb-foot">这一页只说明怎么报修：不发消息、不上传任何内容。</p>
   </div>
 </section>
-    <input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="avatarInput" class="av-file-native" accept="image/*"><input type="file" id="chatBgInput" accept="image/*" hidden><input type="file" id="deskBgInput" accept="image/*" hidden><input type="file" id="xnBgInput" accept="image/*" hidden><input type="file" id="momentImageInput" accept="image/*" multiple hidden><input type="file" id="momentCommentImageInput" accept="image/*" hidden><input type="file" id="momentsCoverInput" accept="image/*" hidden><input type="file" id="momentsAvatarInput" accept="image/*" hidden><input type="file" id="cardsImgInput" accept="image/*" multiple hidden><input type="file" id="cardsAudioInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.webm" multiple hidden><input type="file" id="cardsInput" accept="application/json,.json" hidden><input type="file" id="txtCardsInput" accept=".txt,text/plain" hidden><input type="file" id="dataInput" accept="application/json,.json" multiple hidden><input type="file" id="avFileInput" class="av-file-native" accept="image/*" multiple>
+    <input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="avatarInput" class="av-file-native" accept="image/*"><input type="file" id="chatBgInput" accept="image/*" hidden><input type="file" id="deskBgInput" accept="image/*" hidden><input type="file" id="xnBgInput" accept="image/*" hidden><input type="file" id="momentImageInput" accept="image/*" multiple hidden><input type="file" id="momentCommentImageInput" accept="image/*" hidden><input type="file" id="momentsCoverInput" accept="image/*" hidden><input type="file" id="momentsAvatarInput" accept="image/*" hidden><input type="file" id="cardsImgInput" accept="image/*" multiple hidden data-srcmenu="1"><input type="file" id="cardsAudioInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.webm" multiple hidden><input type="file" id="cardsInput" accept="application/json,.json" hidden><input type="file" id="txtCardsInput" accept=".txt,text/plain" hidden><input type="file" id="dataInput" accept="application/json,.json" multiple hidden><input type="file" id="avFileInput" class="av-file-native" accept="image/*" multiple>
  
 
  
-<div class="app-modal-mask" id="appModal" hidden>
+<div class="app-modal-mask" id="appModal" hidden role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
   <div class="app-modal-panel">
     <div class="app-modal-title" id="appModalTitle"></div>
     <div class="app-modal-static" id="appModalStatic" hidden></div>
-    <input class="app-modal-input" id="appModalInput" autocomplete="off">
+    <input class="app-modal-input" id="appModalInput" autocomplete="off" aria-labelledby="appModalTitle">
     <div class="app-modal-actions"><button class="app-modal-btn" id="appModalCancel">取消</button><button class="app-modal-btn" id="appModalMid" hidden></button><button class="app-modal-btn" id="appModalOk">确定</button></div>
   </div>
 </div>
@@ -5566,7 +5622,7 @@
         <div class="letter-draft">
           <div class="letter-rail" id="letterWriteRail"></div>
           <div class="letter-ruled">
-            <textarea class="letter-textarea" id="letterTextarea" placeholder="写下只给对方的话…" maxlength="500"></textarea>
+            <textarea class="letter-textarea" id="letterTextarea" placeholder="写下只给对方的话…" maxlength="500" aria-label="信的内容"></textarea>
           </div>
         </div>
       </div>
@@ -5594,7 +5650,7 @@
          
         <div class="mm-paper">
           <span class="mm-paper-date" id="momentModalDate"></span>
-          <textarea class="moment-modal-textarea" id="momentModalInput" placeholder="这一刻的想法…" maxlength="500"></textarea>
+          <textarea class="moment-modal-textarea" id="momentModalInput" placeholder="这一刻的想法…" maxlength="500" aria-label="这一刻的想法"></textarea>
           <span class="mm-paper-count" id="momentModalCount" hidden>0 / 500</span>
         </div>
         <div class="mpv-row" id="momentPv" hidden></div>
@@ -5622,7 +5678,7 @@
           <strong>批量添加字卡</strong>
           <button class="letter-close" id="cardsAddClose" aria-label="关闭">×</button>
         </div>
-        <textarea class="cards-modal-textarea" id="cardsAddInput" placeholder="一行一张字卡，自动去重&#10;【分组名】把下面的字卡归入该分组&#10;不带【】的行进「未分组」"></textarea>
+        <textarea class="cards-modal-textarea" id="cardsAddInput" aria-label="批量添加字卡内容" placeholder="一行一张字卡，自动去重&#10;【分组名】把下面的字卡归入该分组&#10;不带【】的行进「未分组」"></textarea>
         <div class="cards-modal-hint">一行一张字卡；【分组名】切换分组，已存在的字卡自动跳过</div>
          
         <div class="cards-own-row" id="cardsAddOwnRow" hidden>
@@ -5771,7 +5827,7 @@
       <div class="cards-modal-mask" id="cardsPasteMask" hidden>
         <div class="cards-modal">
           <div class="cards-modal-head"><strong>粘贴导入字卡</strong><button class="cards-menu-close" id="cardsPasteClose" aria-label="关闭">×</button></div>
-          <textarea class="cards-modal-textarea" id="cardsPasteInput" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="把整份 JSON 内容贴进来：既认 言字卡 导出的字卡包，也认 mochi 导出的字卡库"></textarea>
+          <textarea class="cards-modal-textarea" id="cardsPasteInput" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="粘贴 JSON 字卡内容" placeholder="把整份 JSON 内容贴进来：既认 言字卡 导出的字卡包，也认 mochi 导出的字卡库"></textarea>
           <div class="cards-modal-hint" id="cardsPasteHint">这边的「挑文件」起不来时用这一条：先在别处打开那份 JSON（文本编辑器／聊天里发给自己的那条），整份复制后贴进来，后面的导入与「挑文件」完全一样。</div>
           <div class="cards-modal-row">
             <button type="button" class="soft-btn" id="cardsPasteCancel">取消</button>
@@ -5791,7 +5847,7 @@
       <div class="cards-modal-mask" id="cardsNameMask" hidden>
         <div class="cards-modal">
           <div class="cards-modal-head"><strong id="cardsNameTitle">新建分组</strong><button class="cards-menu-close" id="cardsNameClose" aria-label="关闭">×</button></div>
-          <input class="cards-modal-input" id="cardsNameInput" maxlength="24" autocomplete="off" placeholder="分组名称">
+          <input class="cards-modal-input" id="cardsNameInput" maxlength="24" autocomplete="off" aria-label="分组名称" placeholder="分组名称">
           <div class="cards-modal-hint" id="cardsNameHint">名字会显示在分组列表里</div>
           <div class="cards-modal-row">
             <button type="button" class="soft-btn" id="cardsNameCancel">取消</button>
@@ -6476,11 +6532,11 @@
         <div class="xn-pane" data-xn-pane="free" role="tabpanel" hidden>
           <div class="ap-sec">
             <div class="ap-sec-t">自由配色</div>
-            <div class="ap-color-row"><span>页面底色</span><input type="color" id="xnFreePage" class="ap-color" value="#fcfcfc" aria-label="心讯页面底色"><span class="ap-color-reset" id="xnFreePageRst" title="恢复默认">×</span></div>
-            <div class="ap-color-row"><span>卡面底色</span><input type="color" id="xnFreeCardBg" class="ap-color" value="#ffffff" aria-label="心讯卡面底色"><span class="ap-color-reset" id="xnFreeCardBgRst" title="恢复默认">×</span></div>
-            <div class="ap-color-row"><span>卡面边线</span><input type="color" id="xnFreeCardLine" class="ap-color" value="#e6e6ea" aria-label="心讯卡面边线色"><span class="ap-color-reset" id="xnFreeCardLineRst" title="恢复默认">×</span></div>
-            <div class="ap-color-row"><span>卡面字色</span><input type="color" id="xnFreeCardInk" class="ap-color" value="#2c2c2e" aria-label="心讯卡面字色"><span class="ap-color-reset" id="xnFreeCardInkRst" title="恢复默认">×</span></div>
-            <div class="ap-color-row"><span>脚注字色</span><input type="color" id="xnFreeMeta" class="ap-color" value="#8e8e93" aria-label="心讯脚注字色"><span class="ap-color-reset" id="xnFreeMetaRst" title="恢复默认">×</span></div>
+            <div class="ap-color-row"><span>页面底色</span><input type="color" id="xnFreePage" class="ap-color" value="#fcfcfc" aria-label="心讯页面底色"><span class="ap-color-reset" role="button" tabindex="0" id="xnFreePageRst" title="恢复默认" aria-label="恢复默认">×</span></div>
+            <div class="ap-color-row"><span>卡面底色</span><input type="color" id="xnFreeCardBg" class="ap-color" value="#ffffff" aria-label="心讯卡面底色"><span class="ap-color-reset" role="button" tabindex="0" id="xnFreeCardBgRst" title="恢复默认" aria-label="恢复默认">×</span></div>
+            <div class="ap-color-row"><span>卡面边线</span><input type="color" id="xnFreeCardLine" class="ap-color" value="#e6e6ea" aria-label="心讯卡面边线色"><span class="ap-color-reset" role="button" tabindex="0" id="xnFreeCardLineRst" title="恢复默认" aria-label="恢复默认">×</span></div>
+            <div class="ap-color-row"><span>卡面字色</span><input type="color" id="xnFreeCardInk" class="ap-color" value="#2c2c2e" aria-label="心讯卡面字色"><span class="ap-color-reset" role="button" tabindex="0" id="xnFreeCardInkRst" title="恢复默认" aria-label="恢复默认">×</span></div>
+            <div class="ap-color-row"><span>脚注字色</span><input type="color" id="xnFreeMeta" class="ap-color" value="#8e8e93" aria-label="心讯脚注字色"><span class="ap-color-reset" role="button" tabindex="0" id="xnFreeMetaRst" title="恢复默认" aria-label="恢复默认">×</span></div>
           </div>
           <div class="ap-sec">
             <div class="ap-sec-t">版式与字体</div>
@@ -7430,14 +7486,14 @@
        
       <div class="qf-sec" data-qf="face">
         <div class="qf-hd"><span class="qf-t">面</span><span class="qf-sub">底 ∕ 边 ∕ 竖条</span></div>
-        <div class="ap-color-row"><span>底色</span><input type="color" id="qfBg" class="ap-color" value="#ffffff" aria-label="引用块底色"><span class="ap-color-reset" id="qfBgRst" title="恢复默认">×</span></div>
+        <div class="ap-color-row"><span>底色</span><input type="color" id="qfBg" class="ap-color" value="#ffffff" aria-label="引用块底色"><span class="ap-color-reset" role="button" tabindex="0" id="qfBgRst" title="恢复默认" aria-label="恢复默认">×</span></div>
         <label class="ap-knob"><span>底色透明度</span><input type="range" id="qfAlpha" min="0" max="100" step="1" value="100" aria-label="底色透明度"><output id="qfAlphaOut">100%</output></label>
         <div class="ap-row"><span>边框</span><div class="contact-chip-row" id="qfBorderRow"><button type="button" class="contact-chip" data-v="none">无</button><button type="button" class="contact-chip" data-v="solid">实线</button><button type="button" class="contact-chip" data-v="dashed">虚线</button><button type="button" class="contact-chip" data-v="dotted">点线</button></div></div>
         <label class="ap-knob"><span>边框粗细</span><input type="range" id="qfBorderW" min="1" max="4" step="1" value="1" aria-label="边框粗细"><output id="qfBorderWOut">1px</output></label>
-        <div class="ap-color-row"><span>边框色</span><input type="color" id="qfBorderColor" class="ap-color" value="#e6e6ea" aria-label="边框颜色"><span class="ap-color-reset" id="qfBorderColorRst" title="恢复默认">×</span></div>
+        <div class="ap-color-row"><span>边框色</span><input type="color" id="qfBorderColor" class="ap-color" value="#e6e6ea" aria-label="边框颜色"><span class="ap-color-reset" role="button" tabindex="0" id="qfBorderColorRst" title="恢复默认" aria-label="恢复默认">×</span></div>
         <div class="ap-row"><span>左侧竖条</span><div class="contact-chip-row" id="qfBarStyleRow"><button type="button" class="contact-chip" data-v="solid">实线</button><button type="button" class="contact-chip" data-v="dashed">虚线</button><button type="button" class="contact-chip" data-v="dotted">点线</button><button type="button" class="contact-chip" data-v="none">不画</button></div></div>
         <label class="ap-knob"><span>竖条粗细</span><input type="range" id="qfBarW" min="0" max="6" step="1" value="0" aria-label="竖条粗细"><output id="qfBarWOut">默认</output></label>
-        <div class="ap-color-row"><span>竖条颜色</span><input type="color" id="qfBar" class="ap-color" value="#616162" aria-label="竖条颜色"><span class="ap-color-reset" id="qfBarRst" title="恢复默认">×</span></div>
+        <div class="ap-color-row"><span>竖条颜色</span><input type="color" id="qfBar" class="ap-color" value="#616162" aria-label="竖条颜色"><span class="ap-color-reset" role="button" tabindex="0" id="qfBarRst" title="恢复默认" aria-label="恢复默认">×</span></div>
         <label class="ap-knob"><span>圆角</span><input type="range" id="qfRadius" min="0" max="24" step="1" value="12" aria-label="圆角"><output id="qfRadiusOut">跟随</output></label>
         <label class="ap-knob"><span>内距</span><input type="range" id="qfPad" min="0" max="16" step="1" value="6" aria-label="内距"><output id="qfPadOut">默认</output></label>
         <div class="ap-row"><span>阴影</span><div class="contact-chip-row" id="qfShadowRow"><button type="button" class="contact-chip" data-v="none">无</button><button type="button" class="contact-chip" data-v="soft">柔影</button></div></div>
@@ -7447,7 +7503,7 @@
       <div class="qf-sec" data-qf="ink">
         <div class="qf-hd"><span class="qf-t">字</span></div>
         <div class="ap-row"><span>字号</span><div class="contact-chip-row" id="qfFsRow"><button type="button" class="contact-chip" data-v="follow">跟随气泡</button><button type="button" class="contact-chip" data-v="xs">更小</button><button type="button" class="contact-chip" data-v="sm">小</button><button type="button" class="contact-chip" data-v="md">标准</button><button type="button" class="contact-chip" data-v="lg">大</button></div></div>
-        <div class="ap-color-row"><span>字色</span><input type="color" id="qfInk" class="ap-color" value="#717174" aria-label="引用文字颜色"><span class="ap-color-reset" id="qfInkRst" title="恢复默认">×</span></div>
+        <div class="ap-color-row"><span>字色</span><input type="color" id="qfInk" class="ap-color" value="#717174" aria-label="引用文字颜色"><span class="ap-color-reset" role="button" tabindex="0" id="qfInkRst" title="恢复默认" aria-label="恢复默认">×</span></div>
         <div class="ap-row"><span>行高</span><div class="contact-chip-row" id="qfLhRow"><button type="button" class="contact-chip" data-v="tight">紧</button><button type="button" class="contact-chip" data-v="normal">标准</button><button type="button" class="contact-chip" data-v="loose">松</button></div></div>
         <div class="ap-row"><span>「引用：」前缀</span><div class="contact-chip-row" id="qfLeadRow"><button type="button" class="contact-chip" data-v="auto">显示</button><button type="button" class="contact-chip" data-v="off">不显示</button></div></div>
       </div>

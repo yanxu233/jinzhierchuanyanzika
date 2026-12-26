@@ -4872,7 +4872,7 @@ if (cvb.dataset.pic !== want) return;
 cvb.innerHTML = _plArtHTML(plCur());
 }, { once: true });
 if (plState.full && cvb.animate) {
-try { cvb.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }],
+try { waAnimate(cvb, [{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }],
 { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' }); } catch (e) {}
 } } }
 v.classList.toggle('lrc-on', !!plState.lrc);
@@ -8353,7 +8353,7 @@ let left = els.length;
 const one = () => { if (--left <= 0 && done) done(); };
 els.forEach((el, i) => {
 try {
-const a = el.animate([{ transform: fromArr[i] || 'none' }, { transform: toArr[i] }],
+const a = waAnimate(el, [{ transform: fromArr[i] || 'none' }, { transform: toArr[i] }],
 { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'none' });
 a.onfinish = one;
 } catch (e) { one(); }
@@ -8365,7 +8365,7 @@ animateTo(els, els.map(el => el.style.transform || 'none'), els.map(() => 'trans
 if (r) {
 const y = r.style.transform || 'translateY(0px)';
 try {
-const a = r.animate([{ transform: y }, { transform: 'translateY(0px)' }], { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'none' });
+const a = waAnimate(r, [{ transform: y }, { transform: 'translateY(0px)' }], { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'none' });
 a.onfinish = () => { setY(0); };
 } catch (e) { setY(0); }
 }
@@ -8389,7 +8389,7 @@ const commitV = dy => {
 const r = root(); if (!r) return;
 const h = r.getBoundingClientRect().height || window.innerHeight;
 try {
-const a = r.animate([{ transform: 'translateY(' + dy + 'px)', opacity: 1 }, { transform: 'translateY(' + h + 'px)', opacity: 0 }],
+const a = waAnimate(r, [{ transform: 'translateY(' + dy + 'px)', opacity: 1 }, { transform: 'translateY(' + h + 'px)', opacity: 0 }],
 { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
 const clean = () => { try { a.cancel(); } catch (e) {} setY(0); try { r.style.opacity = ''; } catch (e) {} };
 a.onfinish = () => { clean(); plOpenFull(false); };

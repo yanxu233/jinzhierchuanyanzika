@@ -580,7 +580,7 @@ const k = r[0];
 const inp = mask.querySelector('#cardsPctR-' + k);
 const num = mask.querySelector('#cardsPctN-' + k);
 if (inp && +inp.value !== _cardsPctVals[k]) inp.value = _cardsPctVals[k];
-if (num && document.activeElement !== num && +num.value !== _cardsPctVals[k]) num.value = _cardsPctVals[k];
+if (num && !inputBusy(num) && +num.value !== _cardsPctVals[k]) num.value = _cardsPctVals[k];
 });
 paintWho();
 paintCounts();
@@ -981,6 +981,8 @@ if (cardsBatchMode && !presetOnly) {
 const item = e.target.closest('[data-sel-key]');
 if (item) {
 const k = item.dataset.selKey;
+const kgi = +String(k).split(':')[0];
+if (data.groups[kgi] && data.groups[kgi].preset) return;
 if (cardsBatchSel.has(k)) { cardsBatchSel.delete(k); item.removeAttribute('data-sel'); }
 else { cardsBatchSel.add(k); item.setAttribute('data-sel', '1'); }
 updateBatchBar();
@@ -1345,11 +1347,11 @@ const searching = !!q;
 const keys = [];
 for (let gi = 0; gi < data.groups.length; gi++) {
 const g = data.groups[gi];
-if (g.preset) continue;
-if (cardScope(g) !== currentCardsScope) continue;
+if (!g || g.system || g.preset) continue;
 if (searching) {
 if (PRESET_ONLY_CATEGORIES.includes(g.category || '主字卡')) continue;
 } else {
+if (cardScope(g) !== currentCardsScope) continue;
 if ((g.category || '主字卡') !== currentCardsTab) continue;
 if (!cardsBatchMode && (selectedGroupGi >= 0 ? gi !== selectedGroupGi : (selectedGroupName && g.name !== selectedGroupName))) continue;
 }

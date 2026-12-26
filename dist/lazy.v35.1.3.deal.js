@@ -1735,13 +1735,7 @@ const btn = bar.querySelector('.send-btn');
 if (!btn) return;
 let timer = 0, fired = false, x = 0, y = 0;
 const cancel = () => { if (timer) { window.clearTimeout(timer); timer = 0; } btn.classList.remove('dl-pressing'); };
-btn.addEventListener('pointerdown', e => {
-if (e.pointerType === 'mouse' && e.button !== 0) return;
-if (String(input.value || '').trim()) return;
-cancel();
-x = e.clientX; y = e.clientY;
-btn.classList.add('dl-pressing');
-timer = window.setTimeout(() => {
+const fireLongPress = () => {
 timer = 0;
 btn.classList.remove('dl-pressing');
 if (typeof runShortcut === 'function') { fired = runShortcut('send'); return; }
@@ -1751,7 +1745,21 @@ if (typeof dealHalfLeave === 'function') dealHalfLeave();
 return;
 }
 if (typeof dealOpenHalf === 'function') dealOpenHalf();
-}, DEAL_LP_MS);
+};
+btn.addEventListener('pointerdown', e => {
+if (e.pointerType === 'mouse' && e.button !== 0) return;
+if (String(input.value || '').trim()) return;
+cancel();
+x = e.clientX; y = e.clientY;
+btn.classList.add('dl-pressing');
+timer = window.setTimeout(fireLongPress, DEAL_LP_MS);
+});
+btn.addEventListener('keydown', e => {
+if ((e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && !String(input.value || '').trim()) {
+e.preventDefault();
+cancel();
+fireLongPress();
+}
 });
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => btn.addEventListener(ev, cancel));
 btn.addEventListener('pointermove', e => {

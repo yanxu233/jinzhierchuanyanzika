@@ -891,6 +891,7 @@ if (!cs.length && !topBar) return '';
 const collapsed = !_mmCmtOpen[m.id] && cs.length > MM_CMT_PREVIEW;
 const cut = collapsed ? cs.length - MM_CMT_PREVIEW : 0;
 const rows = cs.slice(cut).map(c => {
+const cid = escapeHTML(String(c.id));
 const who = momentName(c.author);
 const reply = c.replyTo ? (() => { const r = cs.find(x => String(x.id) === String(c.replyTo)); return r ? `<i>回复 ${escapeHTML(momentName(r.author))}</i>` : ''; })() : '';
 const body = (c.sticker ? `<img class="mp-cimg" src="${escapeHTML(c.sticker)}" alt="表情包" loading="lazy" decoding="async">` : '') + _mmSearchHl(screenSafeText(c.text || ''));
@@ -901,14 +902,15 @@ const cMine = cl.includes('me');
 const cN = cl.length;
 const likeHtml = (c.author === 'me')
 ? (cN ? `<span class="mp-clike-n">♪ ${cN}</span>` : '')
-: `<button type="button" class="mp-clike${cMine ? ' on' : ''}" data-clike="${m.id}" data-clike-cid="${c.id}" aria-label="${cMine ? '取消赞' : '赞这条评论'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/></svg>${cN ? ' ' + cN : ''}</button>`;
-const row = `<div class="mp-cmt" data-cid="${c.id}"><span class="mp-cwho">${escapeHTML(who)}</span>${reply}<span class="mp-ctx">${body}</span>${likeHtml}${when}<button type="button" class="mp-creply" data-comment-btn="${m.id}" aria-label="回复 ${escapeHTML(who)}">回复</button></div>`;
+: `<button type="button" class="mp-clike${cMine ? ' on' : ''}" data-clike="${escapeHTML(String(m.id))}" data-clike-cid="${cid}" aria-label="${cMine ? '取消赞' : '赞这条评论'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/></svg>${cN ? ' ' + cN : ''}</button>`;
+const row = `<div class="mp-cmt" data-cid="${cid}"><span class="mp-cwho">${escapeHTML(who)}</span>${reply}<span class="mp-ctx">${body}</span>${likeHtml}${when}<button type="button" class="mp-creply" data-comment-btn="${escapeHTML(String(m.id))}" aria-label="回复 ${escapeHTML(who)}">回复</button></div>`;
 const bar = draft && draft.cid && String(draft.cid) === String(c.id) ? _mmCmtBarHtml(m, c) : '';
 return row + bar;
 }).join('');
+const midEsc = escapeHTML(String(m.id));
 const more = draft ? '' : (collapsed
-? `<button type="button" class="mp-cmore" data-cmore="${m.id}">查看全部 ${cs.length} 条评论</button>`
-: (cut === 0 && cs.length > MM_CMT_PREVIEW ? `<button type="button" class="mp-cmore" data-cmore="${m.id}">只看最近 ${MM_CMT_PREVIEW} 条</button>` : ''));
+? `<button type="button" class="mp-cmore" data-cmore="${midEsc}">查看全部 ${cs.length} 条评论</button>`
+: (cut === 0 && cs.length > MM_CMT_PREVIEW ? `<button type="button" class="mp-cmore" data-cmore="${midEsc}">只看最近 ${MM_CMT_PREVIEW} 条</button>` : ''));
 return `<div class="mp-comments">${rows}${more}${topBar}</div>`;
 }
 function _mmPostHtml(m) {
@@ -920,18 +922,19 @@ const cap = _mmSearchHl(text);
 const cmtN = (m.comments || []).length;
 const stkN = _mmStickersOf(m).length;
 const picking = _mmPicking(m);
+const midEsc = escapeHTML(String(m.id));
 const acts = `<div class="mp-acts">
-      <button type="button" class="mp-act${liked ? ' on' : ''}" data-like="${m.id}" aria-label="${liked ? '取消赞' : '赞'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/></svg><span>赞</span></button>
-      <button type="button" class="mp-act" data-comment-btn="${m.id}" aria-label="评论"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4v8z"/><circle cx="8.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>评论</span>${cmtN ? `<span class="mp-act-n">${cmtN}</span>` : ''}</button>
-      <button type="button" class="mp-act${picking ? ' on' : ''}" data-sticker="${m.id}" aria-label="贴纸"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="9.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="1" fill="currentColor" stroke="none"/></svg><span>贴纸</span>${stkN ? `<span class="mp-act-n">${stkN}</span>` : ''}</button>
+      <button type="button" class="mp-act${liked ? ' on' : ''}" data-like="${midEsc}" aria-label="${liked ? '取消赞' : '赞'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/></svg><span>赞</span></button>
+      <button type="button" class="mp-act" data-comment-btn="${midEsc}" aria-label="评论"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4v8z"/><circle cx="8.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>评论</span>${cmtN ? `<span class="mp-act-n">${cmtN}</span>` : ''}</button>
+      <button type="button" class="mp-act${picking ? ' on' : ''}" data-sticker="${midEsc}" aria-label="贴纸"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="9.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="1" fill="currentColor" stroke="none"/></svg><span>贴纸</span>${stkN ? `<span class="mp-act-n">${stkN}</span>` : ''}</button>
       <span class="mp-acts-end">
-        ${m.author === 'me' ? `<button type="button" class="mp-act${m.pin === true ? ' on' : ''}" data-pin="${m.id}" aria-label="${m.pin === true ? '取消置顶' : '置顶这条'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg><span>置顶</span></button>` : ''}
-        ${m.author === 'me' ? `<button type="button" class="mp-act" data-edit="${m.id}" aria-label="编辑这条动态"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg><span>编辑</span></button>` : ''}
-        <button type="button" class="mp-act${_mmCollected(m) ? ' on' : ''}" data-collect="${m.id}" aria-label="${_mmCollected(m) ? '取消收藏' : '收藏'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/></svg><span>收藏</span></button>
-        <button type="button" class="mp-act mp-del" data-del="${m.id}" aria-label="删除这条动态"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+        ${m.author === 'me' ? `<button type="button" class="mp-act${m.pin === true ? ' on' : ''}" data-pin="${midEsc}" aria-label="${m.pin === true ? '取消置顶' : '置顶这条'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg><span>置顶</span></button>` : ''}
+        ${m.author === 'me' ? `<button type="button" class="mp-act" data-edit="${midEsc}" aria-label="编辑这条动态"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg><span>编辑</span></button>` : ''}
+        <button type="button" class="mp-act${_mmCollected(m) ? ' on' : ''}" data-collect="${midEsc}" aria-label="${_mmCollected(m) ? '取消收藏' : '收藏'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/></svg><span>收藏</span></button>
+        <button type="button" class="mp-act mp-del" data-del="${midEsc}" aria-label="删除这条动态"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
       </span>
     </div>`;
-return `<div class="moment-post" data-mid="${m.id}">
+return `<div class="moment-post" data-mid="${midEsc}">
       <div class="mp-top"><span class="mp-av" data-who="${escapeHTML(m.author)}" role="button" aria-label="看 ${escapeHTML(name)} 的全部">${avatarHTML(momentAvatar(m.author), name)}</span><span class="mp-nm"><b data-who="${escapeHTML(m.author)}">${escapeHTML(name)}</b><span class="mp-when">${escapeHTML(_mmAgo(_mmTs(m)))}</span></span></div>
       ${text ? `<div class="mp-cap"><span class="mp-cap-t">${cap}</span></div>` : ''}
       ${picking ? `<div class="mm-pick-bar"><span>点配图上的位置放下这张贴纸</span><button type="button" data-stk-cancel>取消</button></div>` : ''}
@@ -979,7 +982,7 @@ return (Array.isArray(m && m.stickers) ? m.stickers : []).filter(s => s && (s.sr
 }
 function _mmTs(m) {
 if (typeof m.ts === 'number' && isFinite(m.ts)) return m.ts;
-if (typeof m.date === 'string') { const d = new Date(m.date + ' ' + (m.time || '12:00')); const t = d.getTime(); if (isFinite(t)) return t; }
+if (typeof m.date === 'string') { const t = localDateTimeMs(m.date, m.time || '12:00'); if (isFinite(t)) return t; }
 return 0;
 }
 function _mmCollected(m) {
@@ -1402,7 +1405,7 @@ return;
 const token = ++_mmGridToken;
 grid.innerHTML = '';
 _mmGridFill(grid, _mmCmtStkItems.map((it, i) => it.emoji
-? `<button type="button" class="mp-cmt-stk-cell mp-cmt-stk-word" data-cmt-stk-pick="${i}">${escapeHTML(it.emoji)}</button>`
+? `<button type="button" class="mp-cmt-stk-cell mp-cmt-stk-word is-emoji" data-cmt-stk-pick="${i}">${escapeHTML(it.emoji)}</button>`
 : `<button type="button" class="mp-cmt-stk-cell" data-cmt-stk-pick="${i}"><img src="${escapeHTML(it.src)}" alt="表情包" loading="lazy" decoding="async"></button>`), token);
 grid.hidden = false;
 }
@@ -1550,7 +1553,7 @@ chips.innerHTML = [{ n: '', t: '全部 ' + total }]
 }
 body.innerHTML = '';
 _mmGridFill(body, _mmStkItems.map((it, i) => it.emoji
-? `<button type="button" class="mm-stk-cell mm-stk-word" data-stk-pick="${i}">${escapeHTML(it.emoji)}</button>`
+? `<button type="button" class="mm-stk-cell mm-stk-word is-emoji" data-stk-pick="${i}">${escapeHTML(it.emoji)}</button>`
 : `<button type="button" class="mm-stk-cell" data-stk-pick="${i}"><img src="${escapeHTML(it.src)}" alt="贴纸" loading="lazy" decoding="async"></button>`), token);
 body.scrollTop = keep;
 }

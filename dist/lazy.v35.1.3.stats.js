@@ -32,8 +32,9 @@ return all;
 function _statsStreak(daySet) {
 const dayNo = [];
 for (const k of daySet) {
-const d = new Date(String(k).replace(/-/g, '/'));
-if (isNaN(d.getTime())) continue;
+const ts = localDateTimeMs(String(k));
+if (!Number.isFinite(ts)) continue;
+const d = new Date(ts);
 dayNo.push(Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000));
 }
 if (!dayNo.length) return 0;
@@ -152,7 +153,7 @@ const d = Math.max(0, Math.floor((Date.now() - new Date(_annDated.date + 'T00:00
 const who = _annDated.contactId ? `（和 ${escapeHTML(annContactName(_annDated.contactId))}）` : '';
 accompany = `自${who}纪念日 <b>${d}</b> 天以来，「${escapeHTML(partnerName())}」一直陪在你身边`;
 } else if (first) {
-const _firstTs = new Date(String(first).replace(/-/g, '/')).getTime();
+const _firstTs = localDateTimeMs(String(first));
 const _days = Math.floor((Date.now() - _firstTs) / 86400000);
 accompany = Number.isFinite(_days) && _days >= 0
 ? `从第一条消息（<b>${escapeHTML(first)}</b>）收录的 <b>${_days}</b> 天前起，「${escapeHTML(partnerName())}」被你收进心里了`
@@ -339,7 +340,7 @@ const kinds = Object.keys(freq).length;
 _statsRankFill(el, rows, lib, kinds > rows.length ? `<div class="stats-note">仅显示前 ${rows.length} 张，共 ${kinds} 种</div>` : '');
 }
 function _tsOf(dateStr, timeStr) {
-const t = new Date(`${dateStr || ''} ${timeStr || ''}`).getTime();
+const t = localDateTimeMs(dateStr || '', timeStr || '');
 return isFinite(t) ? t : 0;
 }
 function _statsTimelineHTML(tsList) {
@@ -410,7 +411,7 @@ const fmt = ts => { const d = new Date(ts); return `${d.getFullYear()}.${d.getMo
 const days = firstMsg ? Math.floor((Date.now() - firstMsg) / 86400000) + 1 : 0;
 let html = _statsTrendHTML(tsList || []) + `<div class="tl-head">相伴第 <b>${days}</b> 天 · 说过 <b>${totalMsgs}</b> 句${reached.length ? ' · 已跨过 ' + reached.join('/') + ' 句' : ''}</div>`;
 if (!items.length) return html + '<div class="tl-empty">时间线会随着你们的记录慢慢长出来</div>';
-html += '<div class="stats-tl">' + items.map(it => `<div class="tl-item"><span class="tl-dot"></span><div class="tl-main"><div class="tl-date">${fmt(it.ts)}</div><div class="tl-label">${it.label}</div>${it.detail ? `<div class="tl-detail">${escapeHTML(it.detail)}</div>` : ''}</div></div>`).join('') + '</div>';
+html += '<div class="stats-tl">' + items.map(it => `<div class="tl-item"><span class="tl-dot"></span><div class="tl-main"><div class="tl-date">${fmt(it.ts)}</div><div class="tl-label">${escapeHTML(it.label)}</div>${it.detail ? `<div class="tl-detail">${escapeHTML(it.detail)}</div>` : ''}</div></div>`).join('') + '</div>';
 return html;
 }
 (window.__CHUNK_OK__ = window.__CHUNK_OK__ || {})['stats'] = true;

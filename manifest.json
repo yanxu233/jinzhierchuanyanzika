@@ -1,6 +1,8 @@
 {
+  "id": "./",
   "name": "言字卡",
   "short_name": "言字卡",
+  "description": "本地存储的私人聊天与字卡记录：模拟与一位虚拟伙伴的对话、字卡库、信箱、日历与纪念日；无后端、可离线使用。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
