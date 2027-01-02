@@ -3322,6 +3322,18 @@ _qaSubmit();
 });
 const btn = document.getElementById('cardsQuickSave');
 if (btn) btn.addEventListener('click', e => { e.preventDefault(); _qaSubmit(); });
+const bbtn = document.getElementById('cardsQuickBatch');
+if (bbtn) bbtn.addEventListener('click', e => {
+e.preventDefault(); e.stopPropagation();
+const seed = document.getElementById('cardsQuickInput');
+const txt = seed ? String(seed.value || '').trim() : '';
+_clOpen((_qaGi >= 0 && _clGroup(_qaGi)) ? _qaGi : -1);
+if (txt) {
+const ti = document.getElementById('cardLinesInput');
+if (ti) ti.value = txt;
+if (seed) seed.value = '';
+}
+});
 const tgt = document.getElementById('cardsQuickTarget');
 if (tgt) tgt.addEventListener('click', e => {
 e.preventDefault(); e.stopPropagation();

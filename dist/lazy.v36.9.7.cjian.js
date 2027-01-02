@@ -2164,13 +2164,13 @@ return `
         <span class="cj-set-k"><b>概率的活法</b><i>出厂「自然」· 全站一枚</i></span>
       </div>
       <p class="sx-rng">原来各处都是一个钉死的百分数：同一位、同一天、每一次机会都一样。开起来之后，每位联系人各有自己的快慢（建档抽一次），每天有各自的气氛（同一天内稳定、隔天换），还会一阵想靠近、一阵想安静；状态停得越久越可能忽然靠近。以上都是「概率本身」在变，抽签结果与时间线照旧。</p>
-      <div class="cj-chips cj-card-prob">${chips}</div>
+      <div class="cj-chips cj-card-prob cj-seg">${chips}</div>
       <p class="cj-card-note">${note}「固定」＝回到旧算法，方便对照。</p>
     </div>`;
 }
 function _cjSetCardHTML() {
 const cid = _cjSel;
-if (!cid || _cjIsGroup(cid) || !_cjContact(cid)) return '';
+if (!cid || _cjIsGroup(cid) || !_cjContact(cid)) return '<div class="sx-sec"><p class="sx-rng">还没有可选的单聊联系人，先建一位再回来调感知卡。</p></div>';
 const en = _cjEntry(cid);
 const cur = _cjCardProbOf(en);
 const chips = [[0, '关'], [20, '少'], [CJ_CARD_PROB_DEF, '适中'], [65, '勤']].map(([v, n]) =>
@@ -2182,8 +2182,8 @@ return `
         <span class="cj-set-k"><b>感知卡</b><i>把此刻发进聊天</i></span>
       </div>
       <p class="sx-rng">大约每 1.5–5 小时看一次机会，抽中就把「${_cjEsc(_cjName(cid))}」此刻的感知（TA 侧六行＋「TA 读到的你」）发成一张卡落进聊天；连着三次没抽中，第四次必定发一张。夜深（23:00–07:00）与「主动消息管理」里关掉的那位，这段时间一次机会都不掷，等白天回来接着掷。档位只对这一位生效，每位各记各的。</p>
-      <div class="cj-chips cj-card-prob">${chips}</div>
-      <p class="cj-card-note">现在：${now}精确数值也可以去「聊天设置 → 主动 → 感知卡」填 0–100。</p>
+      <div class="cj-chips cj-card-prob cj-seg">${chips}</div>
+      <p class="cj-card-note">现在：${now}四档是快捷值；换一位各记各的。</p>
       <div class="cj-card-foot"><button type="button" class="cj-btn cj-btn-sec" id="cjCardSend">现在发一张</button><span class="cj-card-foot-note">只发这一位 · 随时可关</span></div>
     </div>`;
 }
@@ -2206,8 +2206,10 @@ const hideTime = cjHideTimeOnOf();
 const talkOn = r.talkBlinkOn !== false, talkProb = _cjTalkBlinkProbOf(r);
 const talkProbRow = talkOn ? `
       <div class="sx-sec">
-        <div class="sx-lb"><span>触发概率</span><i>${talkProb}%</i></div>
-        <div class="cj-set-prob"><input type="number" id="cjTalkBlinkProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${talkProb}"><span class="cj-tb-u">%</span></div>
+        <div class="cj-set-row cj-set-prow">
+          <span class="cj-set-k"><b>触发概率</b><i>0 ~ 100 · 出厂 5%</i></span>
+          <span class="cj-set-prob"><input type="number" id="cjTalkBlinkProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${talkProb}" aria-label="TA 开口时状态可能变的触发概率"><span class="cj-tb-u">%</span></span>
+        </div>
         <p class="sx-rng">0 ~ 100，出厂 5%。TA 主动发消息或回复你时，有小概率顺手换一档「此刻在做」；已读不回、多久来找你也跟着新的一档走。刚换过档的几分钟内不会再换。</p>
       </div>` : '';
 const talkSec = `
@@ -2221,8 +2223,10 @@ const talkSec = `
 const moodAskOn = r.moodAskOn !== false, moodAskProb = _cjMoodAskProbOf(r);
 const moodAskProbRow = moodAskOn ? `
       <div class="sx-sec">
-        <div class="sx-lb"><span>TA 请你换心情的概率</span><i>${moodAskProb}%</i></div>
-        <div class="cj-set-prob"><input type="number" id="cjMoodAskProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${moodAskProb}"><span class="cj-tb-u">%</span></div>
+        <div class="cj-set-row cj-set-prow">
+          <span class="cj-set-k"><b>TA 请你换心情的概率</b><i>0 ~ 100 · 出厂 25%</i></span>
+          <span class="cj-set-prob"><input type="number" id="cjMoodAskProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${moodAskProb}" aria-label="TA 请你换心情的概率"><span class="cj-tb-u">%</span></span>
+        </div>
         <p class="sx-rng">0 ~ 100，出厂 25%。TA 每次开口（主动发消息或回复你）时，若你正停在这一会话，按这个概率请你重新说说「你」现在的心情；问过一次后 30 分钟内不会再问。你选好之后，TA 读到的你（情绪感知卡里「你」那一行）就换成你选的，那条自动读你的钟也会重新计时。</p>
       </div>` : '';
 const moodAskSec = `
@@ -2236,20 +2240,24 @@ const moodAskSec = `
 const hideRows = on ? `
     <div class="sx-sec">
       <div class="sx-lb"><span>收起范围（可多选）</span><i>${scopeState && scopeTime ? '状态 + 时间' : (scopeState ? '只收状态' : (scopeTime ? '只收时间' : '都没选＝不收起'))}</i></div>
-      <div class="cj-chips cj-card-prob">
+      <div class="cj-chips cj-card-prob cj-seg cj-seg2">
         <button type="button" class="cj-chip-set${scopeState ? ' on' : ''}" data-cj-hidescope="state" aria-pressed="${scopeState ? 'true' : 'false'}">状态</button>
         <button type="button" class="cj-chip-set${scopeTime ? ' on' : ''}" data-cj-hidescope="time" aria-pressed="${scopeTime ? 'true' : 'false'}">时间</button>
       </div>
       <p class="sx-rng">状态＝此刻／方位／情绪等 TA 自己那一侧收起；时间＝TA 那边的时刻、时辰、日期暂时写「暂隐」（天气照旧）；两者都选＝一起收起、一起恢复。不管怎么选都共用同一条机会钟与一个触发概率，连空三格下一格必收起；暂停中点「感知此刻／感知方位」可掷唤醒，状态和时间一起叫回来。</p>
     </div>
     <div class="sx-sec">
-      <div class="sx-lb"><span>每次机会触发概率</span><i>${prob}%</i></div>
-      <div class="cj-set-prob"><input type="number" id="cjHideProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${prob}"><span class="cj-tb-u">%</span></div>
+      <div class="cj-set-row cj-set-prow">
+        <span class="cj-set-k"><b>每次机会触发概率</b><i>0 ~ 100 · 出厂 10%</i></span>
+        <span class="cj-set-prob"><input type="number" id="cjHideProb" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${prob}" aria-label="每次机会触发概率"><span class="cj-tb-u">%</span></span>
+      </div>
       <p class="sx-rng">0 ~ 100。0＝TA 不再主动收起；出厂 10%。每位联系人各自一条机会钟，大约每 2–6 小时看一次；夜里更容易收起，白天更容易露出来，正聊着不会突然消失（被拦超过 6 小时会改低倍率兜底）。收起后 15 分钟到 6 小时不等，到点自己回来。</p>
     </div>
     <div class="sx-sec">
-      <div class="sx-lb"><span>暂停中点感知的唤醒概率</span><i>${wake}%</i></div>
-      <div class="cj-set-prob"><input type="number" id="cjHideWake" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${wake}"><span class="cj-tb-u">%</span></div>
+      <div class="cj-set-row cj-set-prow">
+        <span class="cj-set-k"><b>暂停中点感知的唤醒概率</b><i>0 ~ 100 · 出厂 55%</i></span>
+        <span class="cj-set-prob"><input type="number" id="cjHideWake" class="cj-tb-num cj-set-num" min="0" max="100" step="1" inputmode="numeric" value="${wake}" aria-label="暂停中点感知的唤醒概率"><span class="cj-tb-u">%</span></span>
+      </div>
       <p class="sx-rng">0 ~ 100。0＝只能等 TA 自己回来；出厂 55%。第一次没叫应，第二次会更容易些，第三次一定回来。感知方位也算主动叫他；时间暂隐同样可以用感知叫回来。</p>
     </div>
     <div class="sx-sec">
@@ -2259,20 +2267,16 @@ const hideRows = on ? `
     <div class="sx-sec">
       <p class="sx-rng">现在已经关掉：TA 不会再主动收起状态或时间，当前若有暂停也已经结束。重新打开就照出厂节奏继续。</p>
     </div>`;
-return `<div class="cj-pane" data-cj-set-pane="time">
-    <p class="sx-pane-lead">这一位 TA 那边的时间要不要显示——按联系人各记各的，关掉只收起显示，不改 TA 的作息。</p>
+return `<div class="cj-pane" id="cjSetPane-time" role="tabpanel" aria-labelledby="cjSetTab-time" data-cj-set-pane="time">
     ${timeSec}
   </div>
-  <div class="cj-pane" data-cj-set-pane="talk">
-    <p class="sx-pane-lead">TA 开口（主动发消息或回复你）时，会不会顺手换一档「此刻在做」。</p>
+  <div class="cj-pane" id="cjSetPane-talk" role="tabpanel" aria-labelledby="cjSetTab-talk" data-cj-set-pane="talk">
     ${talkSec}
   </div>
-  <div class="cj-pane" data-cj-set-pane="mood">
-    <p class="sx-pane-lead">TA 开口时会不会请你重新说说「你」现在的心情。</p>
+  <div class="cj-pane" id="cjSetPane-mood" role="tabpanel" aria-labelledby="cjSetTab-mood" data-cj-set-pane="mood">
     ${moodAskSec}
   </div>
-  <div class="cj-pane" data-cj-set-pane="hide">
-    <p class="sx-pane-lead">TA 会不会偶尔把自己那一侧收起来；收什么、多容易收、暂停中怎么叫回来都在这一档。</p>
+  <div class="cj-pane" id="cjSetPane-hide" role="tabpanel" aria-labelledby="cjSetTab-hide" data-cj-set-pane="hide">
     <div class="sx-sec">
       <div class="cj-set-row">
         <span class="cj-set-k"><b>TA 会偶尔收起</b><i>出厂开启 · 状态与时间共用一条机会钟</i></span>
@@ -2282,16 +2286,13 @@ return `<div class="cj-pane" data-cj-set-pane="time">
     </div>
     ${hideRows}
   </div>
-  <div class="cj-pane" data-cj-set-pane="card">
-    <p class="sx-pane-lead">TA 偶尔把「此刻」发成一张卡落进聊天；档位按联系人各记各的。</p>
+  <div class="cj-pane" id="cjSetPane-card" role="tabpanel" aria-labelledby="cjSetTab-card" data-cj-set-pane="card">
     ${_cjSetCardHTML()}
   </div>
-  <div class="cj-pane" data-cj-set-pane="luck">
-    <p class="sx-pane-lead">各处概率是钉死的百分数，还是会按这一位的性子与当天的气氛浮动。</p>
+  <div class="cj-pane" id="cjSetPane-luck" role="tabpanel" aria-labelledby="cjSetTab-luck" data-cj-set-pane="luck">
     ${_cjLuckHTML()}
   </div>
-  <div class="cj-pane" data-cj-set-pane="pool">
-    <p class="sx-pane-lead">出厂十七池只能停用不能加词；你自己写的台词住在独立一页。</p>
+  <div class="cj-pane" id="cjSetPane-pool" role="tabpanel" aria-labelledby="cjSetTab-pool" data-cj-set-pane="pool">
     ${(typeof featOff === 'function' && featOff('cjown')) ? '' : `<div class="sx-sec">
       <div class="cj-set-row">
         <span class="cj-set-k"><b>TA 心里话 · 自设池</b><i>17 池 · 你自己填的台词</i></span>
@@ -2300,19 +2301,31 @@ return `<div class="cj-pane" data-cj-set-pane="time">
       <p class="sx-rng">出厂那十七池（情绪 ∶ 示软 ∶ 心动 ∶ 说明白 ∶ 干扰 ∶ 距离 ∶ 方位 ∶ 时辰 ∶ 在做 ∶ 感知 ∶ 读你 ＋ 状态签名 ∶ 天气 ∶ 体感 ∶ 梦境 ∶ 回忆引子 ∶ 触感）只能停用不能加词；你自己填的台词另有独立一页——填进去的和出厂一起抽，也能整池只用你的。出厂池一个字不动。</p>
     </div>`}
   </div>
-  <div class="sx-sec">
+  <div class="sx-sec cj-set-reset">
     <button type="button" class="cj-btn cj-btn-sec" id="cjHideReset">恢复这一页的出厂</button>
   </div>`;
 }
 var CJ_SET_TABS = ['time', 'talk', 'mood', 'hide', 'card', 'luck', 'pool'];
 var _cjSetTab = 'time';
 function _cjSetTabPaint() {
+const poolOff = typeof featOff === 'function' && featOff('cjown');
+const tabs = document.getElementById('cjSetTabs');
+if (tabs) {
+let n = 0;
+Array.prototype.forEach.call(tabs.querySelectorAll('[data-cj-set]'), b => {
+const hide = poolOff && b.dataset.cjSet === 'pool';
+b.hidden = hide;
+if (!hide) n++;
+});
+tabs.style.gridTemplateColumns = 'repeat(' + Math.max(1, n) + ',minmax(0,1fr))';
+}
 Array.prototype.forEach.call(document.querySelectorAll('#cjSetBody [data-cj-set-pane]'), p => {
 p.hidden = p.dataset.cjSetPane !== _cjSetTab;
 });
 }
 function _cjSetTabSet(k) {
-const key = CJ_SET_TABS.indexOf(k) >= 0 ? k : 'time';
+const poolOff = typeof featOff === 'function' && featOff('cjown');
+const key = (CJ_SET_TABS.indexOf(k) >= 0 && !(poolOff && k === 'pool')) ? k : 'time';
 _cjSetTab = key;
 const tabs = document.getElementById('cjSetTabs');
 if (tabs) {
